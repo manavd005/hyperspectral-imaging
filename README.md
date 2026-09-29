@@ -1,0 +1,2 @@
+# hyperspectral-imaging
+minor project
