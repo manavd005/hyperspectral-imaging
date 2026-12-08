@@ -1,0 +1,872 @@
+{
+  "task": "Task 6.4 \u2014 Multi-Date SWIR Annotation Consistency and Calibration Readiness Audit",
+  "elapsed_seconds": 175.44,
+  "strict_metadata_audit": {
+    "raw_data_description_rows": 279,
+    "duplicate_dd_leaf_keys": [],
+    "dd_key_conflicts": [],
+    "pot_side_confidence_variations": [
+      {
+        "pot": 15,
+        "side": "G",
+        "group_id": "15_G",
+        "leaf_confidences": {
+          "1": 2,
+          "2": 1
+        }
+      },
+      {
+        "pot": 16,
+        "side": "G",
+        "group_id": "16_G",
+        "leaf_confidences": {
+          "1": 1,
+          "2": 2,
+          "3": 1
+        }
+      },
+      {
+        "pot": 44,
+        "side": "D",
+        "group_id": "44_D",
+        "leaf_confidences": {
+          "1": 1,
+          "2": 2,
+          "3": 1
+        }
+      }
+    ],
+    "duplicate_sensor_table_pots": [],
+    "vnir_vs_swir_table_differences": [
+      {
+        "pot": 13,
+        "side": "D",
+        "group_id": "13_D",
+        "dpi": -1,
+        "swir_expected": 2,
+        "vnir_expected": 1
+      },
+      {
+        "pot": 13,
+        "side": "D",
+        "group_id": "13_D",
+        "dpi": 7,
+        "swir_expected": 2,
+        "vnir_expected": 3
+      },
+      {
+        "pot": 13,
+        "side": "G",
+        "group_id": "13_G",
+        "dpi": -1,
+        "swir_expected": 1,
+        "vnir_expected": 2
+      },
+      {
+        "pot": 13,
+        "side": "G",
+        "group_id": "13_G",
+        "dpi": 7,
+        "swir_expected": 3,
+        "vnir_expected": 2
+      },
+      {
+        "pot": 20,
+        "side": "D",
+        "group_id": "20_D",
+        "dpi": 4,
+        "swir_expected": 2,
+        "vnir_expected": 3
+      },
+      {
+        "pot": 20,
+        "side": "D",
+        "group_id": "20_D",
+        "dpi": 7,
+        "swir_expected": 3,
+        "vnir_expected": 2
+      },
+      {
+        "pot": 20,
+        "side": "G",
+        "group_id": "20_G",
+        "dpi": 4,
+        "swir_expected": 3,
+        "vnir_expected": 2
+      },
+      {
+        "pot": 20,
+        "side": "G",
+        "group_id": "20_G",
+        "dpi": 7,
+        "swir_expected": 2,
+        "vnir_expected": 3
+      },
+      {
+        "pot": 23,
+        "side": "G",
+        "group_id": "23_G",
+        "dpi": 10,
+        "swir_expected": "NA",
+        "vnir_expected": 3
+      },
+      {
+        "pot": 25,
+        "side": "D",
+        "group_id": "25_D",
+        "dpi": -1,
+        "swir_expected": 2,
+        "vnir_expected": 3
+      },
+      {
+        "pot": 25,
+        "side": "G",
+        "group_id": "25_G",
+        "dpi": -1,
+        "swir_expected": 3,
+        "vnir_expected": 2
+      },
+      {
+        "pot": 47,
+        "side": "G",
+        "group_id": "47_G",
+        "dpi": 10,
+        "swir_expected": 3,
+        "vnir_expected": "NA"
+      }
+    ],
+    "technical_na_entries": [
+      {
+        "pot": 23,
+        "side": "G",
+        "dpi": 10,
+        "swir": "NA",
+        "vnir": 3
+      },
+      {
+        "pot": 47,
+        "side": "G",
+        "dpi": 10,
+        "swir": 3,
+        "vnir": "NA"
+      }
+    ]
+  },
+  "temporal_coverage": [
+    {
+      "sensor": "SWIR",
+      "acquisition_folder": "20210311SWIR",
+      "acquisition_date": "2021-03-11",
+      "dpi": -1,
+      "expected_groups_scheduled": 96,
+      "available_groups_on_disk": 96,
+      "clean_groups": 93,
+      "rejected_groups": 3,
+      "expected_leaves_table": 259,
+      "available_leaf_csvs": 259,
+      "valid_leaf_csvs": 259,
+      "missing_or_rejected_annotations": 0,
+      "epo_67_groups": 48,
+      "epo_68_groups": 48,
+      "infected_groups": 48,
+      "non_infected_groups": 48,
+      "conf_1_leaves": 226,
+      "conf_2_leaves": 33,
+      "rejected_group_ids": "13_D;18_D;25_G",
+      "notes": ""
+    },
+    {
+      "sensor": "SWIR",
+      "acquisition_folder": "20210320SWIR",
+      "acquisition_date": "2021-03-20",
+      "dpi": 8,
+      "expected_groups_scheduled": 72,
+      "available_groups_on_disk": 72,
+      "clean_groups": 72,
+      "rejected_groups": 0,
+      "expected_leaves_table": 203,
+      "available_leaf_csvs": 203,
+      "valid_leaf_csvs": 203,
+      "missing_or_rejected_annotations": 0,
+      "epo_67_groups": 36,
+      "epo_68_groups": 36,
+      "infected_groups": 36,
+      "non_infected_groups": 36,
+      "conf_1_leaves": 170,
+      "conf_2_leaves": 33,
+      "rejected_group_ids": "",
+      "notes": ""
+    },
+    {
+      "sensor": "SWIR",
+      "acquisition_folder": "20210324SWIR",
+      "acquisition_date": "2021-03-24",
+      "dpi": 12,
+      "expected_groups_scheduled": 60,
+      "available_groups_on_disk": 60,
+      "clean_groups": 60,
+      "rejected_groups": 0,
+      "expected_leaves_table": 172,
+      "available_leaf_csvs": 172,
+      "valid_leaf_csvs": 172,
+      "missing_or_rejected_annotations": 0,
+      "epo_67_groups": 30,
+      "epo_68_groups": 30,
+      "infected_groups": 30,
+      "non_infected_groups": 30,
+      "conf_1_leaves": 142,
+      "conf_2_leaves": 30,
+      "rejected_group_ids": "",
+      "notes": ""
+    },
+    {
+      "sensor": "SWIR",
+      "acquisition_folder": "20210330SWIR",
+      "acquisition_date": "2021-03-30",
+      "dpi": 18,
+      "expected_groups_scheduled": 36,
+      "available_groups_on_disk": 36,
+      "clean_groups": 36,
+      "rejected_groups": 0,
+      "expected_leaves_table": 102,
+      "available_leaf_csvs": 102,
+      "valid_leaf_csvs": 102,
+      "missing_or_rejected_annotations": 0,
+      "epo_67_groups": 18,
+      "epo_68_groups": 18,
+      "infected_groups": 18,
+      "non_infected_groups": 18,
+      "conf_1_leaves": 83,
+      "conf_2_leaves": 19,
+      "rejected_group_ids": "",
+      "notes": ""
+    },
+    {
+      "sensor": "VNIR",
+      "acquisition_folder": "20210311VNIR",
+      "acquisition_date": "2021-03-11",
+      "dpi": -1,
+      "expected_groups_scheduled": 96,
+      "available_groups_on_disk": 92,
+      "clean_groups": 82,
+      "rejected_groups": 14,
+      "expected_leaves_table": 259,
+      "available_leaf_csvs": 236,
+      "valid_leaf_csvs": 223,
+      "missing_or_rejected_annotations": 36,
+      "epo_67_groups": 45,
+      "epo_68_groups": 47,
+      "infected_groups": 47,
+      "non_infected_groups": 45,
+      "conf_1_leaves": 208,
+      "conf_2_leaves": 28,
+      "rejected_group_ids": "09_G;10_G;16_G;17_G;18_G;19_G;20_G;21_G;22_G;23_G;24_G;25_G;26_G;32_G",
+      "notes": "Baseline reference only; post-inoculation VNIR not downloaded locally."
+    }
+  ],
+  "temporal_identity_summary": {
+    "total_distinct_leaf_ids": 276,
+    "total_distinct_pot_sides": 96,
+    "total_distinct_pots": 48,
+    "complete_4date_leaf_ids": 94,
+    "partial_multidate_leaf_ids": 107,
+    "single_date_only_leaf_ids": 75,
+    "complete_4date_pot_sides": 36,
+    "partial_multidate_pot_sides": 36,
+    "complete_4date_pots": 36,
+    "partial_multidate_pots": 0,
+    "metadata_identity_matched_leaves": 193,
+    "plausible_biological_match_leaves": 190,
+    "independently_verified_physical_leaves": 0,
+    "leaf_sequence_patterns": {
+      "-1": 72,
+      "-1,12,18": 1,
+      "-1,8": 29,
+      "-1,8,12": 63,
+      "-1,8,12,18": 94,
+      "8": 3,
+      "8,12": 7,
+      "8,12,18": 7
+    },
+    "classification_counts": {
+      "single_date_only": 75,
+      "conflicting_or_ambiguous": 8,
+      "plausible_pot_side_tracking": 190,
+      "metadata_match_only": 3
+    },
+    "complete_4date_pot_side_ids": [
+      "POT13_G",
+      "POT14_G",
+      "POT15_G",
+      "POT16_G",
+      "POT17_G",
+      "POT18_G",
+      "POT19_G",
+      "POT20_G",
+      "POT21_G",
+      "POT22_G",
+      "POT23_G",
+      "POT24_G",
+      "POT25_G",
+      "POT26_G",
+      "POT27_G",
+      "POT28_G",
+      "POT29_G",
+      "POT30_G",
+      "POT31_G",
+      "POT32_G",
+      "POT33_G",
+      "POT34_G",
+      "POT35_G",
+      "POT36_G",
+      "POT37_G",
+      "POT38_G",
+      "POT39_G",
+      "POT40_G",
+      "POT41_G",
+      "POT42_G",
+      "POT43_G",
+      "POT44_G",
+      "POT45_G",
+      "POT46_G",
+      "POT47_G",
+      "POT48_G"
+    ]
+  },
+  "coordinate_consistency_by_date": {
+    "2021-03-11": {
+      "acquisition_folder": "20210311SWIR",
+      "dpi": -1,
+      "groups_total": 96,
+      "integrity_rejected": 3,
+      "status_counts": {
+        "AMBIGUOUS": 64,
+        "PARTIALLY_VERIFIED": 4,
+        "QC_FAILED": 23,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "dc_fit_supported_values": [
+        -13,
+        -5,
+        -13,
+        -13
+      ],
+      "dc_fit_supported_min": -13,
+      "dc_fit_supported_max": -5,
+      "val_rmse_median_supported": 0.3841,
+      "leaves_total": 253,
+      "leaves_cond_geo_ready": 9,
+      "contamination_risk": {
+        "MEDIUM": 40,
+        "LOW": 168,
+        "HIGH": 45
+      },
+      "duplicate_coord_leaves": 0,
+      "oob_coord_leaves": 0
+    },
+    "2021-03-20": {
+      "acquisition_folder": "20210320SWIR",
+      "dpi": 8,
+      "groups_total": 72,
+      "integrity_rejected": 0,
+      "status_counts": {
+        "AMBIGUOUS": 51,
+        "QC_FAILED": 16,
+        "INSUFFICIENT_EVIDENCE": 1,
+        "PARTIALLY_VERIFIED": 4
+      },
+      "dc_fit_supported_values": [
+        -6,
+        -9,
+        -2,
+        0
+      ],
+      "dc_fit_supported_min": -9,
+      "dc_fit_supported_max": 0,
+      "val_rmse_median_supported": 0.3284,
+      "leaves_total": 203,
+      "leaves_cond_geo_ready": 9,
+      "contamination_risk": {
+        "LOW": 173,
+        "MEDIUM": 12,
+        "HIGH": 18
+      },
+      "duplicate_coord_leaves": 0,
+      "oob_coord_leaves": 0
+    },
+    "2021-03-24": {
+      "acquisition_folder": "20210324SWIR",
+      "dpi": 12,
+      "groups_total": 60,
+      "integrity_rejected": 0,
+      "status_counts": {
+        "AMBIGUOUS": 42,
+        "QC_FAILED": 13,
+        "PARTIALLY_VERIFIED": 4,
+        "INSUFFICIENT_EVIDENCE": 1
+      },
+      "dc_fit_supported_values": [
+        -6,
+        -13,
+        -4,
+        -9
+      ],
+      "dc_fit_supported_min": -13,
+      "dc_fit_supported_max": -4,
+      "val_rmse_median_supported": 0.3373,
+      "leaves_total": 172,
+      "leaves_cond_geo_ready": 11,
+      "contamination_risk": {
+        "LOW": 155,
+        "MEDIUM": 11,
+        "HIGH": 6
+      },
+      "duplicate_coord_leaves": 0,
+      "oob_coord_leaves": 0
+    },
+    "2021-03-30": {
+      "acquisition_folder": "20210330SWIR",
+      "dpi": 18,
+      "groups_total": 36,
+      "integrity_rejected": 0,
+      "status_counts": {
+        "AMBIGUOUS": 21,
+        "QC_FAILED": 14,
+        "INSUFFICIENT_EVIDENCE": 1
+      },
+      "dc_fit_supported_values": [],
+      "dc_fit_supported_min": null,
+      "dc_fit_supported_max": null,
+      "val_rmse_median_supported": null,
+      "leaves_total": 102,
+      "leaves_cond_geo_ready": 0,
+      "contamination_risk": {
+        "HIGH": 12,
+        "MEDIUM": 23,
+        "LOW": 67
+      },
+      "duplicate_coord_leaves": 0,
+      "oob_coord_leaves": 0
+    }
+  },
+  "calibration_readiness": {
+    "overall_status": "Partially available",
+    "can_convert_dn_to_reflectance": false,
+    "hdr_consistency_by_date": {
+      "2021-03-11": {
+        "hdr_count": 95,
+        "integration_times": [
+          "12000"
+        ],
+        "frameperiods": [
+          "17400"
+        ],
+        "number_of_background_frames": [
+          "200"
+        ],
+        "calib_available_flag": [
+          "1"
+        ],
+        "fpa_temp_states": [
+          "0\\204",
+          "0\\205",
+          "0\\206"
+        ],
+        "data_ignore_values": [
+          16383.0
+        ],
+        "hyspex_set_files": [
+          "SWIR_320me_SN3518_30cm_1x_2016-10-14T145358.set"
+        ]
+      },
+      "2021-03-20": {
+        "hdr_count": 72,
+        "integration_times": [
+          "12000"
+        ],
+        "frameperiods": [
+          "17400"
+        ],
+        "number_of_background_frames": [
+          "200"
+        ],
+        "calib_available_flag": [
+          "1"
+        ],
+        "fpa_temp_states": [
+          "0\\204",
+          "0\\205"
+        ],
+        "data_ignore_values": [
+          16383.0
+        ],
+        "hyspex_set_files": [
+          "SWIR_320me_SN3518_30cm_1x_2016-10-14T145358.set"
+        ]
+      },
+      "2021-03-24": {
+        "hdr_count": 60,
+        "integration_times": [
+          "12000"
+        ],
+        "frameperiods": [
+          "17400"
+        ],
+        "number_of_background_frames": [
+          "200"
+        ],
+        "calib_available_flag": [
+          "1"
+        ],
+        "fpa_temp_states": [
+          "0\\203",
+          "0\\204",
+          "0\\205",
+          "0\\206"
+        ],
+        "data_ignore_values": [
+          16383.0
+        ],
+        "hyspex_set_files": [
+          "SWIR_320me_SN3518_30cm_1x_2016-10-14T145358.set"
+        ]
+      },
+      "2021-03-30": {
+        "hdr_count": 36,
+        "integration_times": [
+          "12000"
+        ],
+        "frameperiods": [
+          "17400"
+        ],
+        "number_of_background_frames": [
+          "200"
+        ],
+        "calib_available_flag": [
+          "1"
+        ],
+        "fpa_temp_states": [
+          "0\\203",
+          "0\\204",
+          "0\\205",
+          "0\\206"
+        ],
+        "data_ignore_values": [
+          16383.0
+        ],
+        "hyspex_set_files": [
+          "SWIR_320me_SN3518_30cm_1x_2016-10-14T145358.set"
+        ]
+      }
+    },
+    "in_scene_bright_strip_detected": {
+      "2021-03-11": {
+        "cubes_with_top_bright_strip": 93,
+        "strip_height_rows_min": 35,
+        "strip_height_rows_max": 51,
+        "band100_median_dn": 9900.5,
+        "band100_min_dn": 9663.0,
+        "band100_max_dn": 10039.0
+      },
+      "2021-03-20": {
+        "cubes_with_top_bright_strip": 72,
+        "strip_height_rows_min": 20,
+        "strip_height_rows_max": 61,
+        "band100_median_dn": 10106.5,
+        "band100_min_dn": 9891.0,
+        "band100_max_dn": 10289.0
+      },
+      "2021-03-24": {
+        "cubes_with_top_bright_strip": 60,
+        "strip_height_rows_min": 29,
+        "strip_height_rows_max": 55,
+        "band100_median_dn": 10113.0,
+        "band100_min_dn": 9912.0,
+        "band100_max_dn": 10291.0
+      },
+      "2021-03-30": {
+        "cubes_with_top_bright_strip": 36,
+        "strip_height_rows_min": 32,
+        "strip_height_rows_max": 51,
+        "band100_median_dn": 9933.0,
+        "band100_min_dn": 9717.0,
+        "band100_max_dn": 10156.0
+      }
+    },
+    "blocking_gaps": [
+      "No documented Spectralon SRS99 reflectance spectrum R_panel(lambda) or calibrated panel ROI mask coordinates in dataverse_files/.",
+      "No radiometric conversion script or documented dark/RE calibration protocol shipped with the dataset.",
+      "Observed ~2% inter-date shift in top bright-strip median DN (9984 -> 10171.5 -> 10191 -> 10011.8) confirms Raw DN cannot be directly pooled as physical reflectance across dates."
+    ]
+  },
+  "spectral_qc_by_date": [
+    {
+      "acquisition_date": "2021-03-11",
+      "dpi": -1,
+      "cubes_audited": 93,
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)",
+      "integration_time": "12000",
+      "fpa_temps_unique": "0\\204;0\\205;0\\206",
+      "ignore_16383_frac_max": 0.0,
+      "val_65535_frac_median": 0.00011,
+      "val_65535_frac_max": 0.000602,
+      "gt_ignore_lt_65535_frac_max": 2.59e-06,
+      "zero_frac_median": 0.000627,
+      "zero_frac_max": 0.003346,
+      "top_strip_rows_min": 36,
+      "top_strip_rows_max": 51,
+      "top_strip_b1650_median_dn": 11042.0,
+      "top_strip_b1650_iqr_dn": 114.0,
+      "tray_p10_b1650_median_dn": 454.0,
+      "scene_p50_b1650_median_dn": 644.0,
+      "scene_p99_b1650_median_dn": 11246.0,
+      "scene_mean_b1000_median_dn": 661.6,
+      "top_strip_med_b1000_median_dn": 2726.0,
+      "scene_mean_b1200_median_dn": 1706.9,
+      "top_strip_med_b1200_median_dn": 7345.0,
+      "scene_mean_b1450_median_dn": 1923.4,
+      "top_strip_med_b1450_median_dn": 9233.0,
+      "scene_mean_b1650_median_dn": 2391.7,
+      "top_strip_med_b1650_median_dn": 11042.0,
+      "scene_mean_b1930_median_dn": 1638.9,
+      "top_strip_med_b1930_median_dn": 9059.0,
+      "scene_mean_b2200_median_dn": 1084.4,
+      "top_strip_med_b2200_median_dn": 5667.0
+    },
+    {
+      "acquisition_date": "2021-03-20",
+      "dpi": 8,
+      "cubes_audited": 72,
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)",
+      "integration_time": "12000",
+      "fpa_temps_unique": "0\\204;0\\205",
+      "ignore_16383_frac_max": 0.0,
+      "val_65535_frac_median": 0.00011,
+      "val_65535_frac_max": 0.00058,
+      "gt_ignore_lt_65535_frac_max": 1.7e-07,
+      "zero_frac_median": 0.000138,
+      "zero_frac_max": 0.000507,
+      "top_strip_rows_min": 20,
+      "top_strip_rows_max": 61,
+      "top_strip_b1650_median_dn": 11301.5,
+      "top_strip_b1650_iqr_dn": 159.5,
+      "tray_p10_b1650_median_dn": 444.5,
+      "scene_p50_b1650_median_dn": 648.5,
+      "scene_p99_b1650_median_dn": 11523.5,
+      "scene_mean_b1000_median_dn": 664.6,
+      "top_strip_med_b1000_median_dn": 2694.5,
+      "scene_mean_b1200_median_dn": 1734.1,
+      "top_strip_med_b1200_median_dn": 7345.5,
+      "scene_mean_b1450_median_dn": 1988.1,
+      "top_strip_med_b1450_median_dn": 9400.5,
+      "scene_mean_b1650_median_dn": 2499.0,
+      "top_strip_med_b1650_median_dn": 11301.5,
+      "scene_mean_b1930_median_dn": 1740.2,
+      "top_strip_med_b1930_median_dn": 9471.0,
+      "scene_mean_b2200_median_dn": 1143.0,
+      "top_strip_med_b2200_median_dn": 5888.0
+    },
+    {
+      "acquisition_date": "2021-03-24",
+      "dpi": 12,
+      "cubes_audited": 60,
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)",
+      "integration_time": "12000",
+      "fpa_temps_unique": "0\\203;0\\204;0\\205;0\\206",
+      "ignore_16383_frac_max": 0.0,
+      "val_65535_frac_median": 0.000134,
+      "val_65535_frac_max": 0.000547,
+      "gt_ignore_lt_65535_frac_max": 7.91e-06,
+      "zero_frac_median": 9.5e-05,
+      "zero_frac_max": 0.000261,
+      "top_strip_rows_min": 30,
+      "top_strip_rows_max": 55,
+      "top_strip_b1650_median_dn": 11320.0,
+      "top_strip_b1650_iqr_dn": 136.8,
+      "tray_p10_b1650_median_dn": 448.5,
+      "scene_p50_b1650_median_dn": 660.5,
+      "scene_p99_b1650_median_dn": 11511.0,
+      "scene_mean_b1000_median_dn": 653.2,
+      "top_strip_med_b1000_median_dn": 2674.5,
+      "scene_mean_b1200_median_dn": 1699.6,
+      "top_strip_med_b1200_median_dn": 7316.5,
+      "scene_mean_b1450_median_dn": 1959.3,
+      "top_strip_med_b1450_median_dn": 9390.5,
+      "scene_mean_b1650_median_dn": 2447.4,
+      "top_strip_med_b1650_median_dn": 11320.0,
+      "scene_mean_b1930_median_dn": 1710.8,
+      "top_strip_med_b1930_median_dn": 9449.5,
+      "scene_mean_b2200_median_dn": 1128.2,
+      "top_strip_med_b2200_median_dn": 5886.5
+    },
+    {
+      "acquisition_date": "2021-03-30",
+      "dpi": 18,
+      "cubes_audited": 36,
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)",
+      "integration_time": "12000",
+      "fpa_temps_unique": "0\\203;0\\204;0\\205;0\\206",
+      "ignore_16383_frac_max": 0.0,
+      "val_65535_frac_median": 0.000109,
+      "val_65535_frac_max": 0.000444,
+      "gt_ignore_lt_65535_frac_max": 7.85e-06,
+      "zero_frac_median": 5.1e-05,
+      "zero_frac_max": 0.003603,
+      "top_strip_rows_min": 32,
+      "top_strip_rows_max": 51,
+      "top_strip_b1650_median_dn": 11135.0,
+      "top_strip_b1650_iqr_dn": 330.0,
+      "tray_p10_b1650_median_dn": 461.0,
+      "scene_p50_b1650_median_dn": 659.5,
+      "scene_p99_b1650_median_dn": 11327.5,
+      "scene_mean_b1000_median_dn": 609.3,
+      "top_strip_med_b1000_median_dn": 2587.5,
+      "scene_mean_b1200_median_dn": 1592.2,
+      "top_strip_med_b1200_median_dn": 7126.2,
+      "scene_mean_b1450_median_dn": 1938.3,
+      "top_strip_med_b1450_median_dn": 9201.5,
+      "scene_mean_b1650_median_dn": 2339.1,
+      "top_strip_med_b1650_median_dn": 11135.0,
+      "scene_mean_b1930_median_dn": 1724.2,
+      "top_strip_med_b1930_median_dn": 9284.0,
+      "scene_mean_b2200_median_dn": 1094.6,
+      "top_strip_med_b2200_median_dn": 5778.0
+    }
+  ],
+  "experimental_label_audit": {
+    "inoculation_treatment_assignment": {
+      "supported": true,
+      "granularity": "pot_side / leaf_id static assignment",
+      "details": "Supported by Data_description.csv, VNIR_data.csv, and SWIR_data.csv (Infected = Z. tritici strain P1a vs Non-infected = water/Tween 20).",
+      "caveat": "Applies equally at dpi=-1 (pre-inoculation) and represents experimental treatment group, not confirmed symptom state on a given dpi."
+    },
+    "observed_disease_symptoms": {
+      "supported": "PARTIAL / UNDATED",
+      "granularity": "static leaf Confidence level (1 or 2) in Data_description.csv",
+      "details": {
+        "Infected": {
+          "1": 125,
+          "2": 14,
+          "other": 0
+        },
+        "Non-infected": {
+          "1": 121,
+          "2": 19,
+          "other": 0
+        }
+      },
+      "caveat": "Confidence level has no date/dpi dimension, appears on both Infected (14) and Non-infected (19) leaves, and differs across leaves of 3 pot-sides (15_G, 16_G, 44_D). Does not record symptom onset date."
+    },
+    "disease_severity": {
+      "supported": false,
+      "details": "No percentage diseased leaf area, lesion score, pycnidia count, or ordinal severity rating exists locally."
+    },
+    "leaf_level_annotations": {
+      "supported": "PARTIAL (ROI CSVs + static treatment)",
+      "details": "Individual _leaf*.csv spatial outlines exist per scan, with PARTIALLY_VERIFIED SWIR horizontal crop offsets (dc in [-13, 0]) and unverified physical leaf re-identification across dates."
+    },
+    "pixel_level_disease_masks": {
+      "supported": false,
+      "details": "Leaf CSVs outline whole leaves (healthy + asymptomatic + symptomatic pixels combined); zero pixel-level lesion masks exist."
+    }
+  },
+  "readiness_matrix": [
+    {
+      "code": "A",
+      "category": "Temporal biological identity tracking",
+      "readiness": "CONDITIONALLY READY",
+      "evidence_summary": "36 pot-sides (G side, Pots 13..48) and 94 leaf_ids have metadata across all 4 dates; 0 genotype/treatment conflicts; SWIR_data vs VNIR_data agree except 2 swapped pot-sides at dpi=-1.",
+      "blocking_reasons": [
+        "Pot-side tracking is plausible only for G-side Pots 13..48; D-side drops by 18 dpi and Pots 01..12 end after 7 dpi.",
+        "Zero (0) individual leaves have independently verified physical leaf continuity across dates due to tray re-mounting shifts and 17 non-monotonic leaf-order scans."
+      ],
+      "next_requirements": [
+        "Group ML splits at pot_id / plant_id level rather than assuming independent tracking of individual leaf numbers L1/L2/L3."
+      ]
+    },
+    {
+      "code": "B",
+      "category": "Leaf-level annotation correspondence",
+      "readiness": "NOT READY",
+      "evidence_summary": "Observed leaf vertical centroids shift up to >100 px between dates, leaf counts fluctuate within pot-sides, and 17 SWIR scans show non-monotonic (L1, L2, L3) vertical order including cross-date rank swaps (e.g. POT21_G).",
+      "blocking_reasons": [
+        "Physical leaf re-identification across dates is unproven (`physical_leaf_correspondence_verified = False`).",
+        "SWIR_data vs disk count mismatches at dpi=-1 (`13_G`, `13_D`, `25_G`, `25_D`) and skipped indices (`[1,3]`, `[2,3]`)."
+      ],
+      "next_requirements": [
+        "Obtain original experimental protocol documentation clarifying whether individual leaves carried physical tags across imaging days."
+      ]
+    },
+    {
+      "code": "C",
+      "category": "Geometric coordinate registration",
+      "readiness": "NOT READY",
+      "evidence_summary": "Across 264 SWIR groups on 4 dates, independent landmark validation passes only 12/264 at PARTIALLY_VERIFIED, while 178 are AMBIGUOUS and 66 are QC_FAILED.",
+      "blocking_reasons": [
+        "SWIR crop offset dc in [-13, 0] remains undocumented (no VERIFIED provenance).",
+        "Coarse 0.75 mm/px sampling causes horizontal offset ambiguity across >65% of scans and elevated QC failures at 18 dpi."
+      ],
+      "next_requirements": [
+        "Recover exact cropping origin/script from dataset authors or perform explicit human-verified panel/tray fiducial alignment."
+      ]
+    },
+    {
+      "code": "D",
+      "category": "Radiometric calibration",
+      "readiness": "NOT READY",
+      "evidence_summary": "Overall status: Partially available. Header exposure settings are constant and top-row bright strips appear in all cubes, but Spectralon SRS99 reflectance curves, ROI bounds, and scripts are absent.",
+      "blocking_reasons": [
+        "No documented Spectralon SRS99 reflectance spectrum R_panel(lambda) or calibrated panel ROI mask coordinates in dataverse_files/.",
+        "No radiometric conversion script or documented dark/RE calibration protocol shipped with the dataset.",
+        "Observed ~2% inter-date shift in top bright-strip median DN (9984 -> 10171.5 -> 10191 -> 10011.8) confirms Raw DN cannot be directly pooled as physical reflectance across dates."
+      ],
+      "next_requirements": [
+        "Acquire Spectralon SRS99 panel reflectance curve and documented dark/white radiometric calibration workflow."
+      ]
+    },
+    {
+      "code": "E",
+      "category": "Exploratory temporal spectral analysis",
+      "readiness": "CONDITIONALLY READY",
+      "evidence_summary": "263/264 SWIR cubes (100% of 8, 12, 18 dpi; 95/96 baseline) have intact uint16 BIL payloads, identical 256 wavelengths (964.18\u20132494.39 nm), zero 16383 ignore-values, and consistent acquisition parameters.",
+      "blocking_reasons": [
+        "Cubes hold Raw DN with ~2% inter-date bright-strip drift; analysis must stay strictly non-diagnostic / scene-level QC without claiming reflectance disease changes."
+      ],
+      "next_requirements": [
+        "Apply documented Spectralon + dark calibration before biological spectral comparisons."
+      ]
+    },
+    {
+      "code": "F",
+      "category": "Supervised leaf-level ML",
+      "readiness": "NOT READY",
+      "evidence_summary": "Blocked simultaneously by uncalibrated Raw DN radiometry, PARTIALLY_VERIFIED SWIR ROI crop offsets (only a tiny fraction pass geometric QC), lack of date-specific symptom/severity ground truth, and missing 8/12/18 dpi VNIR.",
+      "blocking_reasons": [
+        "Export of labelled leaf spectra remains policy-disabled (`labelled_pixel_export_allowed=False`).",
+        "Treatment assignment != confirmed symptomatic state at 8/12/18 dpi."
+      ],
+      "next_requirements": [
+        "Resolve geometric crop provenance (or use uncropped tray-level metadata if published), calibrate reflectance, and align with symptom onset metadata."
+      ]
+    },
+    {
+      "code": "G",
+      "category": "Pixel-level disease classification",
+      "readiness": "NOT READY",
+      "evidence_summary": "Zero pixel-level lesion/disease masks exist anywhere in the dataset.",
+      "blocking_reasons": [
+        "Annotations outline whole leaves (mixing healthy and infected tissue under one pot-side inoculation label).",
+        "Plus unresolved SWIR crop offsets (-13..0 px), Raw DN units, and edge-shadow background risk on narrow leaves."
+      ],
+      "next_requirements": [
+        "Do not attempt supervised pixel-level disease segmentation from leaf-level inoculation labels."
+      ]
+    }
+  ],
+  "overall_ml_recommendation": "NO-GO (Critical geometric provenance, calibration, and dated symptom-ground-truth requirements remain unresolved)",
+  "visualizations": [
+    "01_temporal_coverage_and_sequences.png",
+    "02_coordinate_consistency_and_shifts.png",
+    "03_spectral_qc_and_calibration_drift.png"
+  ]
+}

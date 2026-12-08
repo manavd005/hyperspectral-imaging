@@ -1,0 +1,148 @@
+{
+  "task": "Task 6.6B-R1 \u2014 Controlled VNIR Acquisition and Validation (2021-03-24, 12 dpi)",
+  "dataset_doi": "10.57745/WVP0FJ",
+  "repository_url": "https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/WVP0FJ",
+  "acquisition_date": "2021-03-24",
+  "dpi": 12,
+  "sensor": "VNIR",
+  "original_archive": {
+    "file_id": 361481,
+    "filename": "20210324.zip",
+    "official_size_bytes": 25825260883,
+    "official_md5": "095c20cd484ba6c4e6c27276944219f7",
+    "stream_bytes_verified": 25825260883,
+    "stream_md5_verified": "095c20cd484ba6c4e6c27276944219f7",
+    "md5_match": true,
+    "acquisition_method": "single_pass_https_streaming_zip64_to_staging",
+    "local_zip_saved": false
+  },
+  "storage_monitoring": {
+    "initial_statvfs_avail_bytes": 63015886848,
+    "initial_statvfs_avail_gb": 63.016,
+    "peak_task_consumption_bytes": 36660556309,
+    "peak_task_consumption_gb": 36.661,
+    "min_free_observed_bytes": 28117880832,
+    "min_free_observed_gb": 28.118,
+    "final_statvfs_avail_bytes": 28117880832,
+    "final_statvfs_avail_gb": 28.118,
+    "max_budget_gb": 60.0,
+    "min_reserve_gb": 5.0,
+    "budget_ok": true,
+    "reserve_ok": true
+  },
+  "extraction_summary": {
+    "timestamp_utc_start": "2026-12-08T12:47:56Z",
+    "timestamp_utc_end": "2026-12-08T14:51:51Z",
+    "elapsed_seconds": 7435.56,
+    "destination": "/Users/mac/Desktop/Hyperspectral imaging/minor project data/20210324VNIR",
+    "zip_entries_total": 413,
+    "files_extracted": 352,
+    "extracted_bytes": 36660556309,
+    "groups_found": 60
+  },
+  "integrity_summary": {
+    "root_dir": "/Users/mac/Desktop/Hyperspectral imaging/minor project data",
+    "total_groups_audited": 60,
+    "valid_clean_groups": 60,
+    "missing_groups": [],
+    "missing_hdr_groups": [],
+    "missing_binary_groups": [],
+    "truncated_binary_groups": [],
+    "all_zero_groups": [],
+    "partial_zero_groups": [],
+    "null_byte_csv_count": 0,
+    "missing_annotation_csv_count": 0,
+    "duplicate_coord_csv_count": 0,
+    "out_of_bounds_csv_count": 0,
+    "missing_metadata_count": 0,
+    "misplaced_files": []
+  },
+  "group_issues": [],
+  "sample_cubes_verified": [
+    {
+      "group_id": "13_G",
+      "shape": [
+        1370,
+        1024,
+        216
+      ],
+      "dtype": "uint16",
+      "wl_count": 216,
+      "wl_min": 411.360017,
+      "wl_max": 993.172149,
+      "data_ignore_value": 4095.0,
+      "ignore_value_frac": 2.1e-05,
+      "has_nan_inf": false,
+      "acquisition_date": "2021-03-24",
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    },
+    {
+      "group_id": "14_G",
+      "shape": [
+        1370,
+        1024,
+        216
+      ],
+      "dtype": "uint16",
+      "wl_count": 216,
+      "wl_min": 411.360017,
+      "wl_max": 993.172149,
+      "data_ignore_value": 4095.0,
+      "ignore_value_frac": 2.2e-05,
+      "has_nan_inf": false,
+      "acquisition_date": "2021-03-24",
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    },
+    {
+      "group_id": "15_G",
+      "shape": [
+        1370,
+        1024,
+        216
+      ],
+      "dtype": "uint16",
+      "wl_count": 216,
+      "wl_min": 411.360017,
+      "wl_max": 993.172149,
+      "data_ignore_value": 4095.0,
+      "ignore_value_frac": 1.8e-05,
+      "has_nan_inf": false,
+      "acquisition_date": "2021-03-24",
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    },
+    {
+      "group_id": "16_G",
+      "shape": [
+        1370,
+        1024,
+        216
+      ],
+      "dtype": "uint16",
+      "wl_count": 216,
+      "wl_min": 411.360017,
+      "wl_max": 993.172149,
+      "data_ignore_value": 4095.0,
+      "ignore_value_frac": 2.1e-05,
+      "has_nan_inf": false,
+      "acquisition_date": "2021-03-24",
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    },
+    {
+      "group_id": "17_G",
+      "shape": [
+        1370,
+        1024,
+        216
+      ],
+      "dtype": "uint16",
+      "wl_count": 216,
+      "wl_min": 411.360017,
+      "wl_max": 993.172149,
+      "data_ignore_value": 4095.0,
+      "ignore_value_frac": 2.1e-05,
+      "has_nan_inf": false,
+      "acquisition_date": "2021-03-24",
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    }
+  ]
+}

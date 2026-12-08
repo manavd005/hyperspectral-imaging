@@ -1,0 +1,92 @@
+{
+  "timestamp_utc": "2026-12-08T02:09:50Z",
+  "date_raw": "20210320",
+  "iso_date": "2021-03-20",
+  "dpi": 8,
+  "zip_filename": "20210320.zip",
+  "zip_bytes": 3533622676,
+  "zip_md5_verified": "920eae2f573345946c25d1017e0097c2",
+  "exact_uncompressed_bytes": 5107129213,
+  "extracted_dir": "/Users/mac/Desktop/Hyperspectral imaging/minor project data/20210320SWIR",
+  "extracted_bytes": 5107129213,
+  "extracted_gb": 5.107,
+  "integrity_summary": {
+    "root_dir": "/Users/mac/Desktop/Hyperspectral imaging/minor project data",
+    "total_groups_audited": 72,
+    "valid_clean_groups": 72,
+    "missing_groups": [],
+    "missing_hdr_groups": [],
+    "missing_binary_groups": [],
+    "truncated_binary_groups": [],
+    "all_zero_groups": [],
+    "partial_zero_groups": [],
+    "null_byte_csv_count": 0,
+    "missing_annotation_csv_count": 0,
+    "duplicate_coord_csv_count": 0,
+    "out_of_bounds_csv_count": 0,
+    "missing_metadata_count": 0,
+    "misplaced_files": []
+  },
+  "sample_cubes_verified": [
+    {
+      "group_id": "13_G",
+      "shape": [
+        420,
+        320,
+        256
+      ],
+      "dtype": "uint16",
+      "wl_min": 964.18128,
+      "wl_max": 2494.388419,
+      "ignore_value": 16383.0,
+      "acquisition_date": "2021-03-20",
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    },
+    {
+      "group_id": "13_D",
+      "shape": [
+        420,
+        320,
+        256
+      ],
+      "dtype": "uint16",
+      "wl_min": 964.18128,
+      "wl_max": 2494.388419,
+      "ignore_value": 16383.0,
+      "acquisition_date": "2021-03-20",
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    },
+    {
+      "group_id": "14_G",
+      "shape": [
+        420,
+        320,
+        256
+      ],
+      "dtype": "uint16",
+      "wl_min": 964.18128,
+      "wl_max": 2494.388419,
+      "ignore_value": 16383.0,
+      "acquisition_date": "2021-03-20",
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    }
+  ],
+  "group_issues": [],
+  "storage_before_cleanup": {
+    "statvfs_avail_bytes": 40404951040,
+    "statvfs_avail_gb": 40.405,
+    "added_by_task_6_3b_bytes": 8640751889,
+    "added_by_task_6_3b_gb": 8.641,
+    "conservative_non_purgeable_avail_bytes": 26359248111,
+    "conservative_non_purgeable_avail_gb": 26.359
+  },
+  "zip_deleted_after_verification": true,
+  "storage_after_cleanup": {
+    "statvfs_avail_bytes": 43945631744,
+    "statvfs_avail_gb": 43.946,
+    "added_by_task_6_3b_bytes": 5107129213,
+    "added_by_task_6_3b_gb": 5.107,
+    "conservative_non_purgeable_avail_bytes": 29892870787,
+    "conservative_non_purgeable_avail_gb": 29.893
+  }
+}

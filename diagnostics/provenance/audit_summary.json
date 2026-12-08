@@ -1,0 +1,86 @@
+{
+  "task": "Task 6.5 — Original Dataset Provenance, Calibration Documentation and Experimental Protocol Investigation",
+  "sources_investigated": [
+    {
+      "title": "Early detection of Zymoseptoria tritici infection on wheat leaves using hyperspectral imaging data (Data in Brief, Vol. 59, Article 111404)",
+      "doi": "10.1016/j.dib.2025.111404",
+      "urls": [
+        "https://doi.org/10.1016/j.dib.2025.111404",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11919375/",
+        "https://hal.science/hal-04959064"
+      ]
+    },
+    {
+      "title": "Early detection of septoria infection on wheat leaves using hyperspectral imaging data (Recherche Data Gouv / Data INRAE repository)",
+      "doi": "10.57745/WVP0FJ",
+      "urls": [
+        "https://doi.org/10.57745/WVP0FJ",
+        "https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/WVP0FJ"
+      ]
+    },
+    {
+      "title": "Local dataset files & ENVI/HySpex metadata (minor project data/)",
+      "files": [
+        "minor project data/dataverse_files/MANIFEST.TXT",
+        "minor project data/dataverse_files/Data annotation/Data_description.csv",
+        "minor project data/dataverse_files/Data annotation/SWIR_data.csv",
+        "minor project data/dataverse_files/Data annotation/VNIR_data.csv",
+        "diagnostics/acquisition/dataverse_metadata_raw.json",
+        "local .hdr and .hyspex binary headers across 20210311VNIR and 20210311/20/24/30SWIR"
+      ]
+    }
+  ],
+  "coordinate_provenance": {
+    "vnir_cropped_dims_documented": "1370x781 px in MATLAB R2021a (matches col1 in [1..781])",
+    "swir_cropped_dims_documented_vs_observed": "Paper states 420x306 px; local _leaf*.csv span col1 in [1..307] (307 cols, consistent with 1-based inclusive MATLAB indexing)",
+    "swir_jpg_exact_provenance_corr": 0.99934,
+    "swir_jpg_band_documented": "994 nm (band index 5 = 994.185 nm; np.rot90(..., k=1) flips horizontal sample axis)",
+    "vnir_jpg_bands_documented": "446 nm (B), 535 nm (G), 627 nm (R); transpose(1,0,2) matches .jpg at r=0.9696",
+    "target_zone_documented": "8 cm brush-inoculated adaxial section of first ligulated leaf, explicitly ink-marked",
+    "vnir_final_date_resolution_note": "2021-04-01 (20 dpi) VNIR captured at 2740x2048 px instead of 1370x1024 px, explaining 61.8 GB archive anomaly",
+    "crop_offset_dc_status": "PARTIALLY_VERIFIED (unresolved per-image crop start indices; zero MATLAB code in WVP0FJ)"
+  },
+  "calibration_provenance": {
+    "dark_current_documented": "Paper states raw .hyspex files already have dark current Id(lambda) subtracted (Number of background = 200)",
+    "calib_available_flag": "CalibAvailable = 1 denotes internal camera calibration presence in HySpex header, NOT reflectance output",
+    "embedded_binary_header_refs": [
+      "mct320x256.ccf",
+      "SWIR_320me_SN3518_30cm_1x_2016-10-14T145358.set"
+    ],
+    "exposure_constant_across_4_swir_dates": {
+      "integration_time": 12000,
+      "frameperiod": 17400,
+      "number_of_avg": 5,
+      "number_of_background": 200
+    },
+    "spectralon_srs99_in_scene": true,
+    "reflectance_equation_in_paper": "R(lambda) = (I(lambda) - Id(lambda)) / (I0(lambda) - Id(lambda))",
+    "can_convert_to_calibrated_reflectance": false,
+    "blocking_calibration_gaps": [
+      "Spectralon SRS99 panel reflectance curve R_panel(lambda) not in repository",
+      "Panel ROI bounds per cube not documented",
+      "No MATLAB calibration scripts or RE coefficients hosted in WVP0FJ",
+      "Clarification needed on 65535 detector flags (~0.011%) vs hdr ignore=16383"
+    ]
+  },
+  "experimental_protocol_and_leaf_tracking": {
+    "pots_total": 48,
+    "plants_per_pot": "6 (3 on G left side, 3 on D right side; first ligulated leaf imaged)",
+    "group_reduction_explanation": "Progressive destructive leaf sampling for biomolecular/pathological validation at 4, 7, 10, 14, 17 dpi",
+    "physical_leaf_tags_documented": false,
+    "pot13_and_pot25_minus1dpi_swap_confirmed": true,
+    "confidence_level_explanation": "Introduced in Data_description.csv because early senescence coincided with symptom onset and could mimic leaf blotch (Lb)",
+    "symptom_timeline_in_paper": "Visual necrosis begins around 7 dpi followed by pycnidia; biomolecular confirmations collected on 4, 7, 10, 14, 17 dpi",
+    "date_resolved_severity_table_in_repo": false
+  },
+  "readiness_unchanged_summary": {
+    "A_temporal_biological_identity": "CONDITIONALLY READY (pot/pot-side level only; G-side Pots 13..48)",
+    "B_leaf_level_correspondence": "NOT READY",
+    "C_geometric_coordinate_registration": "NOT READY (PARTIALLY_VERIFIED only; no MATLAB crop offsets)",
+    "D_radiometric_calibration": "NOT READY (Partially available; dark-subtracted Raw DN + in-scene SRS99, missing certificate/ROI/scripts)",
+    "E_exploratory_spectral_qc": "CONDITIONALLY READY (non-diagnostic acquisition QC only)",
+    "F_supervised_leaf_ml": "NOT READY",
+    "G_pixel_disease_classification": "NOT READY",
+    "overall_recommendation": "NO-GO"
+  }
+}

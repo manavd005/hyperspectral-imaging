@@ -1,0 +1,13 @@
+# Pinned tested environment snapshot (Python 3.13.1 on macOS)
+# Install reproducibly via: pip install -r requirements-lock.txt
+numpy==2.4.4
+scipy==1.18.0
+rasterio==1.4.3
+tifffile==2026.9.20
+pillow==12.2.0
+matplotlib==3.10.9
+streamlit==1.65.0
+pandas==3.0.5
+scikit-learn==1.9.0
+scikit-image==0.26.0
+pytest==9.1.1

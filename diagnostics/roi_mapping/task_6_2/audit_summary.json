@@ -1,0 +1,125 @@
+{
+  "elapsed_s": 176.64,
+  "integrity": {
+    "root_dir": "minor project data",
+    "total_groups_audited": 192,
+    "valid_clean_groups": 172,
+    "missing_groups": [
+      "VNIR:18_G",
+      "VNIR:21_G",
+      "VNIR:22_G",
+      "VNIR:23_G"
+    ],
+    "missing_hdr_groups": [
+      "SWIR:18_D",
+      "VNIR:17_G",
+      "VNIR:20_G",
+      "VNIR:24_G",
+      "VNIR:26_G",
+      "VNIR:32_G"
+    ],
+    "missing_binary_groups": [
+      "SWIR:18_D",
+      "VNIR:24_G",
+      "VNIR:32_G"
+    ],
+    "truncated_binary_groups": [],
+    "all_zero_groups": [
+      "VNIR:15_G",
+      "VNIR:17_G",
+      "VNIR:19_G",
+      "VNIR:20_G",
+      "VNIR:25_G",
+      "VNIR:26_G"
+    ],
+    "partial_zero_groups": [
+      "VNIR:09_G",
+      "VNIR:10_G",
+      "VNIR:13_G",
+      "VNIR:14_G",
+      "VNIR:16_G"
+    ],
+    "null_byte_csv_count": 13,
+    "missing_annotation_csv_count": 10,
+    "duplicate_coord_csv_count": 0,
+    "out_of_bounds_csv_count": 0,
+    "missing_metadata_count": 0,
+    "misplaced_files": [
+      "SWIR/18_G/18_D.hdr",
+      "SWIR/18_G/18_D.hyspex",
+      "SWIR/18_G/18_D.jpg",
+      "VNIR/31_G/32_G.hdr",
+      "VNIR/31_G/32_G.hyspex",
+      "VNIR/31_G/32_G.jpg",
+      "VNIR/31_G/32_G_leaf1.csv"
+    ]
+  },
+  "by_sensor": {
+    "VNIR": {
+      "total_groups": 96,
+      "valid_cube_groups": 79,
+      "independent_registration_status_counts": {
+        "PARTIALLY_VERIFIED": 22,
+        "AMBIGUOUS": 34,
+        "QC_FAILED": 21,
+        "INSUFFICIENT_EVIDENCE": 19
+      },
+      "confidence_counts": {
+        "HIGH_GEOMETRIC": 11,
+        "LOW_AMBIGUOUS": 34,
+        "FAILED": 21,
+        "MODERATE_GEOMETRIC": 11,
+        "INSUFFICIENT_EVIDENCE": 19
+      },
+      "supported_groups_count": 22,
+      "rejected_registration_groups_count": 74,
+      "dc_fit_range_supported": [
+        96,
+        114
+      ],
+      "val_rmse_median_px": 0.3997,
+      "val_max_err_median_px": 1.0,
+      "total_leaf_csvs_audited": 236,
+      "conditional_geometrically_ready_leaves": 59,
+      "labelled_pixel_export_allowed_leaves": 0,
+      "contamination_risk_counts": {
+        "LOW": 210,
+        "MEDIUM": 4,
+        "UNKNOWN": 22
+      }
+    },
+    "SWIR": {
+      "total_groups": 96,
+      "valid_cube_groups": 95,
+      "independent_registration_status_counts": {
+        "AMBIGUOUS": 65,
+        "PARTIALLY_VERIFIED": 4,
+        "QC_FAILED": 23,
+        "INSUFFICIENT_EVIDENCE": 4
+      },
+      "confidence_counts": {
+        "LOW_AMBIGUOUS": 65,
+        "MODERATE_GEOMETRIC": 4,
+        "FAILED": 23,
+        "INSUFFICIENT_EVIDENCE": 4
+      },
+      "supported_groups_count": 4,
+      "rejected_registration_groups_count": 92,
+      "dc_fit_range_supported": [
+        -13,
+        -5
+      ],
+      "val_rmse_median_px": 0.4421,
+      "val_max_err_median_px": 1.0,
+      "total_leaf_csvs_audited": 259,
+      "conditional_geometrically_ready_leaves": 9,
+      "labelled_pixel_export_allowed_leaves": 0,
+      "contamination_risk_counts": {
+        "MEDIUM": 40,
+        "LOW": 171,
+        "HIGH": 45,
+        "UNKNOWN": 3
+      }
+    }
+  }
+}

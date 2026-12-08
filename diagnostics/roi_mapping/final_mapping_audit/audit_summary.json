@@ -1,0 +1,57 @@
+{
+  "VNIR": {
+    "n_groups": 14,
+    "jpg_corr_min": 0.7776,
+    "jpg_corr_max": 0.7934,
+    "row_dr_all": [
+      -1,
+      0
+    ],
+    "best_dc_range": [
+      95,
+      120
+    ],
+    "best_dc_median": 103.0,
+    "dm_best_dc_range": [
+      95,
+      129
+    ],
+    "dm_best_dc_median": 106.0,
+    "best_rmse_y_mean": 0.566,
+    "fixed_rmse_y_mean": 0.718,
+    "best_rmse_dm_mean": 0.422,
+    "fixed_rmse_dm_mean": 0.461,
+    "fixed_bias_y_mean": 0.437,
+    "win_corr_y_mean": 0.9873,
+    "win_corr_w_mean": 0.892,
+    "alt_corr_y_mean": -0.7121,
+    "alt_rmse_y_mean": 18.43
+  },
+  "SWIR": {
+    "n_groups": 14,
+    "jpg_corr_min": 0.9649,
+    "jpg_corr_max": 0.9758,
+    "row_dr_all": [
+      0
+    ],
+    "best_dc_range": [
+      -13,
+      0
+    ],
+    "best_dc_median": 0.0,
+    "dm_best_dc_range": [
+      -9,
+      0
+    ],
+    "dm_best_dc_median": 0.0,
+    "best_rmse_y_mean": 0.916,
+    "fixed_rmse_y_mean": 0.976,
+    "best_rmse_dm_mean": 0.721,
+    "fixed_rmse_dm_mean": 0.726,
+    "fixed_bias_y_mean": -0.432,
+    "win_corr_y_mean": 0.9123,
+    "win_corr_w_mean": 0.6376,
+    "alt_corr_y_mean": -0.6824,
+    "alt_rmse_y_mean": 5.562
+  }
+}

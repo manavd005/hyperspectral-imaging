@@ -1,0 +1,55 @@
+{
+  "task": "Task 6.6B — Controlled VNIR Acquisition and Validation (12 dpi only)",
+  "final_status": "STOPPED",
+  "stop_reason": "Mandatory pre-acquisition storage gate failed: available filesystem space (53.423 GB statvfs including purgeable space) is insufficient for 2021-03-24 VNIR archive (25.825 GB) + expected extracted footprint (34.529 GB) + mandatory 10.000 GB free-space reserve = 70.354 GB required (deficit -16.931 GB vs statvfs; peak extraction projected -6.931 GB even before applying the 10 GB reserve).",
+  "scope": {
+    "sensor": "VNIR",
+    "date": "2021-03-24",
+    "dpi": 12,
+    "downloaded_any_files": false,
+    "extracted_any_files": false
+  },
+  "storage_gate": {
+    "volume": "/dev/disk1s1 (/System/Volumes/Data)",
+    "total_capacity_bytes": 250790436864,
+    "total_capacity_gb": 250.79,
+    "statvfs_available_bytes": 53423067136,
+    "statvfs_available_gb": 53.423,
+    "df_k_available_1024_blocks": 52201764,
+    "purgeable_note": "statvfs/df includes APFS purgeable space; Finder/diskutil/Swift APIs were sandbox-blocked for exact purgeable split, making guaranteed non-purgeable free space <= 53.423 GB.",
+    "existing_minor_project_data_du_kib": 66723116,
+    "existing_minor_project_data_logical_bytes": 74308851745,
+    "target_archive_bytes": 25825260883,
+    "target_archive_gb": 25.825,
+    "expected_extracted_bytes_ratio_1_337x": 34528897999,
+    "expected_extracted_gb": 34.529,
+    "mandatory_reserve_bytes": 10000000000,
+    "mandatory_reserve_gb": 10.0,
+    "required_conservative_bytes": 70354158882,
+    "required_conservative_gb": 70.354,
+    "projected_peak_temp_bytes": 60354158882,
+    "projected_peak_temp_gb": 60.354,
+    "projected_free_at_peak_statvfs_gb": -6.931,
+    "reserve_deficit_statvfs_gb": -16.931
+  },
+  "official_archive_metadata": {
+    "dataset_doi": "10.57745/WVP0FJ",
+    "repository_url": "https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/WVP0FJ",
+    "directory_label": "Data/VNIR",
+    "filename": "20210324.zip",
+    "file_id": 361481,
+    "filesize_bytes": 25825260883,
+    "checksum_type": "MD5",
+    "checksum_value": "095c20cd484ba6c4e6c27276944219f7",
+    "scheduled_groups": 60,
+    "scheduled_leaves": 172
+  },
+  "regression_tests": {
+    "command": "/usr/local/bin/python3 -m pytest -q",
+    "total": 132,
+    "passed": 132,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 10
+  }
+}

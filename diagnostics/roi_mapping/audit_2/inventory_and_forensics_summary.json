@@ -1,0 +1,455 @@
+{
+  "vnir_counts": {
+    "expected_groups": 96,
+    "existing_group_folders": 92,
+    "missing_group_folders": 4,
+    "hdr_files_in_own_folder": 87,
+    "hyspex_files_in_own_folder": 90,
+    "complete_hdr_hyspex_pairs_own_folder": 87,
+    "valid_non_zero_payloads": 79,
+    "zero_or_partial_zero_payloads": 8,
+    "missing_hdr_with_hyspex": 3,
+    "missing_jpg_in_own_folder": 11,
+    "misplaced_groups_count": 1,
+    "total_expected_leaves_dpi0": 270,
+    "valid_leaf_csvs": 223,
+    "unreadable_null_leaf_csvs": 13,
+    "missing_leaf_csvs": 38
+  },
+  "swir_counts": {
+    "expected_groups": 96,
+    "existing_group_folders": 96,
+    "missing_group_folders": 0,
+    "hdr_files_in_own_folder": 95,
+    "hyspex_files_in_own_folder": 95,
+    "complete_hdr_hyspex_pairs_own_folder": 95,
+    "valid_non_zero_payloads": 95,
+    "zero_or_partial_zero_payloads": 0,
+    "missing_hdr_with_hyspex": 0,
+    "missing_jpg_in_own_folder": 1,
+    "misplaced_groups_count": 1,
+    "total_expected_leaves_dpi0": 270,
+    "valid_leaf_csvs": 259,
+    "unreadable_null_leaf_csvs": 0,
+    "missing_leaf_csvs": 16
+  },
+  "problematic_vnir": [
+    {
+      "group_id": "09_G",
+      "issue_category": "zero_filled_payload",
+      "hdr_exists": true,
+      "hyspex_exists": true,
+      "jpg_exists": false,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": 1326,
+      "zero_lines_pct": 96.79,
+      "nonzero_line_range": "0..43",
+      "nonzero_region_valid_spectra": "Non-zero region (lines 0..43) has finite DN (mean=13385.5, max=26833)",
+      "leaf_csv_status": "leaf1:missing(0); leaf2:missing(0); leaf3:valid(28002)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "TRAILING_ZERO_CORRUPT_NO_LEAF_COVERAGE",
+      "recommendation": "Exclude and re-download .hyspex (all leaf ROI lines fall inside zero-filled region)."
+    },
+    {
+      "group_id": "10_G",
+      "issue_category": "zero_filled_payload",
+      "hdr_exists": true,
+      "hyspex_exists": true,
+      "jpg_exists": false,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": 629,
+      "zero_lines_pct": 45.91,
+      "nonzero_line_range": "0..740",
+      "nonzero_region_valid_spectra": "Non-zero region (lines 0..740) has finite DN (mean=607.1, max=1415)",
+      "leaf_csv_status": "leaf1:null_bytes(231333/231333)(0); leaf2:missing(0); leaf3:null_bytes(281934/281934)(0)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "TRAILING_ZERO_CORRUPT_NO_LEAF_COVERAGE",
+      "recommendation": "Exclude and re-download .hyspex (all leaf ROI lines fall inside zero-filled region)."
+    },
+    {
+      "group_id": "13_G",
+      "issue_category": "zero_filled_payload",
+      "hdr_exists": true,
+      "hyspex_exists": true,
+      "jpg_exists": false,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": 947,
+      "zero_lines_pct": 69.12,
+      "nonzero_line_range": "0..422",
+      "nonzero_region_valid_spectra": "Non-zero region (lines 0..422) has finite DN (mean=686.1, max=1620)",
+      "leaf_csv_status": "leaf1:valid(29619); leaf2:valid(28294); leaf3:missing(0)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "TRAILING_ZERO_CORRUPT_NO_LEAF_COVERAGE",
+      "recommendation": "Exclude and re-download .hyspex (all leaf ROI lines fall inside zero-filled region)."
+    },
+    {
+      "group_id": "14_G",
+      "issue_category": "zero_filled_payload",
+      "hdr_exists": true,
+      "hyspex_exists": true,
+      "jpg_exists": true,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": 1019,
+      "zero_lines_pct": 74.38,
+      "nonzero_line_range": "0..350",
+      "nonzero_region_valid_spectra": "Non-zero region (lines 0..350) has finite DN (mean=599.8, max=1818)",
+      "leaf_csv_status": "leaf1:valid(31954); leaf2:valid(28684); leaf3:valid(24620)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "TRAILING_ZERO_CORRUPT_NO_LEAF_COVERAGE",
+      "recommendation": "Exclude and re-download .hyspex (all leaf ROI lines fall inside zero-filled region)."
+    },
+    {
+      "group_id": "15_G",
+      "issue_category": "zero_filled_payload",
+      "hdr_exists": true,
+      "hyspex_exists": true,
+      "jpg_exists": false,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": 1370,
+      "zero_lines_pct": 100.0,
+      "nonzero_line_range": "None",
+      "nonzero_region_valid_spectra": "All zero (no signal)",
+      "leaf_csv_status": "leaf1:valid(30661); leaf2:valid(22467); leaf3:missing(0)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "ENTIRE_PAYLOAD_ZERO_CORRUPT",
+      "recommendation": "Exclude and re-download .hyspex (100% zero-filled despite nominal byte size)."
+    },
+    {
+      "group_id": "16_G",
+      "issue_category": "zero_filled_payload",
+      "hdr_exists": true,
+      "hyspex_exists": true,
+      "jpg_exists": false,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": 1347,
+      "zero_lines_pct": 98.32,
+      "nonzero_line_range": "0..22",
+      "nonzero_region_valid_spectra": "Non-zero region (lines 0..22) has finite DN (mean=13285.5, max=26514)",
+      "leaf_csv_status": "leaf1:null_bytes(202271/202271)(0); leaf2:valid(21683); leaf3:null_bytes(104591/104591)(0)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "TRAILING_ZERO_CORRUPT_NO_LEAF_COVERAGE",
+      "recommendation": "Exclude and re-download .hyspex (all leaf ROI lines fall inside zero-filled region)."
+    },
+    {
+      "group_id": "19_G",
+      "issue_category": "zero_filled_payload",
+      "hdr_exists": true,
+      "hyspex_exists": true,
+      "jpg_exists": false,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": 1370,
+      "zero_lines_pct": 100.0,
+      "nonzero_line_range": "None",
+      "nonzero_region_valid_spectra": "All zero (no signal)",
+      "leaf_csv_status": "leaf1:missing(0); leaf2:null_bytes(188303/188303)(0); leaf3:missing(0)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "ENTIRE_PAYLOAD_ZERO_CORRUPT",
+      "recommendation": "Exclude and re-download .hyspex (100% zero-filled despite nominal byte size)."
+    },
+    {
+      "group_id": "25_G",
+      "issue_category": "zero_filled_payload",
+      "hdr_exists": true,
+      "hyspex_exists": true,
+      "jpg_exists": false,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": 1370,
+      "zero_lines_pct": 100.0,
+      "nonzero_line_range": "None",
+      "nonzero_region_valid_spectra": "All zero (no signal)",
+      "leaf_csv_status": "leaf1:null_bytes(254384/254384)(0); leaf2:missing(0); leaf3:missing(0)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "ENTIRE_PAYLOAD_ZERO_CORRUPT",
+      "recommendation": "Exclude and re-download .hyspex (100% zero-filled despite nominal byte size)."
+    },
+    {
+      "group_id": "17_G",
+      "issue_category": "missing_hdr",
+      "hdr_exists": false,
+      "hyspex_exists": true,
+      "jpg_exists": false,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": "all_zero(1370/1370)",
+      "zero_lines_pct": "",
+      "nonzero_line_range": "all_zero(1370/1370)",
+      "nonzero_region_valid_spectra": "Cannot verify wavelengths without .hdr",
+      "leaf_csv_status": "leaf1:null_bytes(190916/190916); leaf2:missing; leaf3:null_bytes(112949/112949)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "TRUNCATED_OR_MISSING_METADATA_REDOWNLOAD",
+      "recommendation": "Re-download .hdr (and verify/re-download .hyspex & leaf CSVs)."
+    },
+    {
+      "group_id": "20_G",
+      "issue_category": "missing_hdr",
+      "hdr_exists": false,
+      "hyspex_exists": true,
+      "jpg_exists": true,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": "all_zero(1370/1370)",
+      "zero_lines_pct": "",
+      "nonzero_line_range": "all_zero(1370/1370)",
+      "nonzero_region_valid_spectra": "Cannot verify wavelengths without .hdr",
+      "leaf_csv_status": "leaf1:missing; leaf2:missing; leaf3:missing",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "TRUNCATED_OR_MISSING_METADATA_REDOWNLOAD",
+      "recommendation": "Re-download .hdr (and verify/re-download .hyspex & leaf CSVs)."
+    },
+    {
+      "group_id": "26_G",
+      "issue_category": "missing_hdr",
+      "hdr_exists": false,
+      "hyspex_exists": true,
+      "jpg_exists": false,
+      "actual_bytes": 609591296,
+      "expected_bytes": 609591296,
+      "size_matches_hdr": true,
+      "total_lines": 1370,
+      "zero_lines_count": "all_zero(1370/1370)",
+      "zero_lines_pct": "",
+      "nonzero_line_range": "all_zero(1370/1370)",
+      "nonzero_region_valid_spectra": "Cannot verify wavelengths without .hdr",
+      "leaf_csv_status": "leaf1:null_bytes(247329/247329); leaf2:missing; leaf3:null_bytes(247782/247782)",
+      "leaf_coords_intersect_nonzero_pct": 0.0,
+      "classification": "TRUNCATED_OR_MISSING_METADATA_REDOWNLOAD",
+      "recommendation": "Re-download .hdr (and verify/re-download .hyspex & leaf CSVs)."
+    }
+  ],
+  "missing_and_null_file_search": {
+    "17_G.hdr": [
+      {
+        "path": "minor project data/20210311SWIR/17_G/17_G.hdr",
+        "size_bytes": 4036,
+        "all_null_bytes": false,
+        "contains_null": false
+      }
+    ],
+    "20_G.hdr": [
+      {
+        "path": "minor project data/20210311SWIR/20_G/20_G.hdr",
+        "size_bytes": 4036,
+        "all_null_bytes": false,
+        "contains_null": false
+      }
+    ],
+    "26_G.hdr": [
+      {
+        "path": "minor project data/20210311SWIR/26_G/26_G.hdr",
+        "size_bytes": 4036,
+        "all_null_bytes": false,
+        "contains_null": false
+      }
+    ],
+    "10_G_leaf1.csv": [
+      {
+        "path": "minor project data/20210311SWIR/10_G/10_G_leaf1.csv",
+        "size_bytes": 29415,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/10_G/10_G_leaf1.csv",
+        "size_bytes": 231333,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "10_G_leaf3.csv": [
+      {
+        "path": "minor project data/20210311SWIR/10_G/10_G_leaf3.csv",
+        "size_bytes": 35550,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/10_G/10_G_leaf3.csv",
+        "size_bytes": 281934,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "16_G_leaf1.csv": [
+      {
+        "path": "minor project data/20210311SWIR/16_G/16_G_leaf1.csv",
+        "size_bytes": 26408,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/16_G/16_G_leaf1.csv",
+        "size_bytes": 202271,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "16_G_leaf3.csv": [
+      {
+        "path": "minor project data/20210311SWIR/16_G/16_G_leaf3.csv",
+        "size_bytes": 15411,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/16_G/16_G_leaf3.csv",
+        "size_bytes": 104591,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "17_G_leaf1.csv": [
+      {
+        "path": "minor project data/20210311SWIR/17_G/17_G_leaf1.csv",
+        "size_bytes": 24743,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/17_G/17_G_leaf1.csv",
+        "size_bytes": 190916,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "17_G_leaf3.csv": [
+      {
+        "path": "minor project data/20210311SWIR/17_G/17_G_leaf3.csv",
+        "size_bytes": 16922,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/17_G/17_G_leaf3.csv",
+        "size_bytes": 112949,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "19_G_leaf2.csv": [
+      {
+        "path": "minor project data/20210311SWIR/19_G/19_G_leaf2.csv",
+        "size_bytes": 22921,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/19_G/19_G_leaf2.csv",
+        "size_bytes": 188303,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "24_G_leaf1.csv": [
+      {
+        "path": "minor project data/20210311SWIR/24_G/24_G_leaf1.csv",
+        "size_bytes": 20597,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/24_G/24_G_leaf1.csv",
+        "size_bytes": 165221,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "24_G_leaf2.csv": [
+      {
+        "path": "minor project data/20210311SWIR/24_G/24_G_leaf2.csv",
+        "size_bytes": 26347,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/24_G/24_G_leaf2.csv",
+        "size_bytes": 216209,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "24_G_leaf3.csv": [
+      {
+        "path": "minor project data/20210311SWIR/24_G/24_G_leaf3.csv",
+        "size_bytes": 27415,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/24_G/24_G_leaf3.csv",
+        "size_bytes": 236664,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "25_G_leaf1.csv": [
+      {
+        "path": "minor project data/20210311SWIR/25_G/25_G_leaf1.csv",
+        "size_bytes": 32273,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/25_G/25_G_leaf1.csv",
+        "size_bytes": 254384,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "26_G_leaf1.csv": [
+      {
+        "path": "minor project data/20210311SWIR/26_G/26_G_leaf1.csv",
+        "size_bytes": 31355,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/26_G/26_G_leaf1.csv",
+        "size_bytes": 247329,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ],
+    "26_G_leaf3.csv": [
+      {
+        "path": "minor project data/20210311SWIR/26_G/26_G_leaf3.csv",
+        "size_bytes": 31086,
+        "all_null_bytes": false,
+        "contains_null": false
+      },
+      {
+        "path": "minor project data/20210311VNIR/26_G/26_G_leaf3.csv",
+        "size_bytes": 247782,
+        "all_null_bytes": true,
+        "contains_null": true
+      }
+    ]
+  }
+}

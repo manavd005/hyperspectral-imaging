@@ -1,0 +1,264 @@
+{
+  "manifest_version": "1.0",
+  "dataset_id": "wheat_septoria",
+  "dataset_title": "Early detection of septoria infection on wheat leaves using hyperspectral imaging data",
+  "associated_article_title": "Early detection of Zymoseptoria tritici infection on wheat leaves using hyperspectral imaging data (Data in Brief, Vol. 59, Article 111404)",
+  "dataset_doi": "10.57745/WVP0FJ",
+  "associated_article_doi": "10.1016/j.dib.2025.111404",
+  "associated_article_pmcid": "PMC11919375",
+  "repository_url": "https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/WVP0FJ",
+  "dataverse_api_dataset_url": "https://entrepot.recherche.data.gouv.fr/api/datasets/:persistentId/?persistentId=doi:10.57745/WVP0FJ",
+  "dataverse_api_download_base_url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/",
+  "license": "Etalab Open License 2.0",
+  "default_data_root": "minor project data",
+  "metadata_files": [
+    {
+      "filename": "Data_description.csv",
+      "file_id": 347352,
+      "directory_label": "Data annotation",
+      "relative_target_path": "dataverse_files/Data annotation/Data_description.csv",
+      "bytes": 9415,
+      "checksum_type": "MD5",
+      "checksum": "2efd148e433016da14a3209e6db575df"
+    },
+    {
+      "filename": "SWIR_data.csv",
+      "file_id": 347351,
+      "directory_label": "Data annotation",
+      "relative_target_path": "dataverse_files/Data annotation/SWIR_data.csv",
+      "bytes": 5640,
+      "checksum_type": "MD5",
+      "checksum": "12dc1a89b7f0d648948750247ef488a3"
+    },
+    {
+      "filename": "VNIR_data.csv",
+      "file_id": 347350,
+      "directory_label": "Data annotation",
+      "relative_target_path": "dataverse_files/Data annotation/VNIR_data.csv",
+      "bytes": 5642,
+      "checksum_type": "MD5",
+      "checksum": "181f1f7a63b0434210d57841e3d7d7f8"
+    }
+  ],
+  "sensor_specifications": {
+    "VNIR": {
+      "hdr_sensor_id": "VNIR_1024_SN00601",
+      "lines": 1370,
+      "samples": 1024,
+      "bands": 216,
+      "wavelength_range_nm": [411.360017, 993.172149],
+      "wavelength_units": "nm",
+      "data_type": 12,
+      "numpy_dtype": "uint16",
+      "byte_order": 0,
+      "interleave": "bil",
+      "header_offset_bytes": 3547136,
+      "data_ignore_value": 4095.0,
+      "expected_annotation_width_cols": 781,
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    },
+    "SWIR": {
+      "hdr_sensor_id": "SWIR_320me_SN3518",
+      "lines": 420,
+      "samples": 320,
+      "bands": 256,
+      "wavelength_range_nm": [964.18128, 2494.388419],
+      "wavelength_units": "nm",
+      "data_type": 12,
+      "numpy_dtype": "uint16",
+      "byte_order": 0,
+      "interleave": "bil",
+      "header_offset_bytes": 1974272,
+      "data_ignore_value": 16383.0,
+      "expected_annotation_width_cols": 307,
+      "radiometric_status": "Raw DN (Digital Numbers; not reflectance)"
+    }
+  },
+  "acquisitions": [
+    {
+      "acquisition_id": "20210311VNIR",
+      "sensor": "VNIR",
+      "acquisition_date": "2021-03-11",
+      "date_raw": "20210311",
+      "dpi": -1,
+      "role": "baseline",
+      "filename": "20210311.zip",
+      "file_id": 349086,
+      "directory_label": "Data/VNIR",
+      "zip_top_prefix": "20210311/",
+      "compressed_bytes": 41572335910,
+      "checksum_type": "MD5",
+      "checksum": "376e6a4360657f28a4bbc0eaaea88223",
+      "expected_extracted_bytes": 55583798371,
+      "extracted_dir": "20210311VNIR",
+      "scheduled_groups": 96,
+      "expected_groups_on_disk": 92,
+      "expected_clean_groups": 82,
+      "expected_files_excl_os": 498,
+      "expected_leaf_csvs": 236,
+      "validation_requirements": [
+        "Verify stream/file size == 41,572,335,910 bytes and MD5 == 376e6a4360657f28a4bbc0eaaea88223",
+        "Run audit_wheat_septoria_integrity(data_root, scan_binary_payloads=True, folder_filter=['20210311VNIR'], date_dpi_map={'2021-03-11': -1})",
+        "Reject zero-filled, partial-zero, missing-hdr, missing-binary, and null-byte CSVs automatically"
+      ],
+      "known_caveats": [
+        "Pre-inoculation baseline (-1 dpi); must not be claimed as active infection evidence",
+        "Upstream archive defects documented in Task 6.1/6.2: 4 missing groups (18_G, 21_G, 22_G, 23_G), 6 all-zero payloads, 5 partial-zero payloads, 13 null-byte CSVs, 32_G misplaced inside 31_G/",
+        "Leaf ROI crop offsets (~95..120 px) remain PARTIALLY_VERIFIED; Raw DN not calibrated reflectance"
+      ]
+    },
+    {
+      "acquisition_id": "20210311SWIR",
+      "sensor": "SWIR",
+      "acquisition_date": "2021-03-11",
+      "date_raw": "20210311",
+      "dpi": -1,
+      "role": "baseline",
+      "filename": "20210311.zip",
+      "file_id": 398058,
+      "directory_label": "Data/SWIR",
+      "zip_top_prefix": "20210311/",
+      "compressed_bytes": 4600920431,
+      "checksum_type": "MD5",
+      "checksum": "7ad4e3b5a9a14704af51191269d2e019",
+      "expected_extracted_bytes": 6808965048,
+      "extracted_dir": "20210311SWIR",
+      "scheduled_groups": 96,
+      "expected_groups_on_disk": 96,
+      "expected_clean_groups": 93,
+      "expected_files_excl_os": 547,
+      "expected_leaf_csvs": 259,
+      "validation_requirements": [
+        "Verify stream/file size == 4,600,920,431 bytes and MD5 == 7ad4e3b5a9a14704af51191269d2e019",
+        "Run audit_wheat_septoria_integrity(data_root, scan_binary_payloads=True, folder_filter=['20210311SWIR'], date_dpi_map={'2021-03-11': -1})"
+      ],
+      "known_caveats": [
+        "Pre-inoculation baseline (-1 dpi)",
+        "18_D .hdr/.hyspex/.jpg are misplaced inside 18_G/ in the upstream archive",
+        "SWIR_data.csv swaps G/D leaf counts on Pot 13 and Pot 25 relative to disk CSVs and VNIR_data.csv",
+        "Leaf ROI orientation horizontally flipped (320 - col1 + dc, dc in [-13, 0]); status PARTIALLY_VERIFIED"
+      ]
+    },
+    {
+      "acquisition_id": "20210320SWIR",
+      "sensor": "SWIR",
+      "acquisition_date": "2021-03-20",
+      "date_raw": "20210320",
+      "dpi": 8,
+      "role": "post_inoculation",
+      "filename": "20210320.zip",
+      "file_id": 398071,
+      "directory_label": "Data/SWIR",
+      "zip_top_prefix": "20210320/",
+      "compressed_bytes": 3533622676,
+      "checksum_type": "MD5",
+      "checksum": "920eae2f573345946c25d1017e0097c2",
+      "expected_extracted_bytes": 5107129213,
+      "extracted_dir": "20210320SWIR",
+      "scheduled_groups": 72,
+      "expected_groups_on_disk": 72,
+      "expected_clean_groups": 72,
+      "expected_files_excl_os": 419,
+      "expected_leaf_csvs": 203,
+      "validation_requirements": [
+        "Verify stream/file size == 3,533,622,676 bytes and MD5 == 920eae2f573345946c25d1017e0097c2",
+        "Verify 72/72 clean SWIR groups via audit_wheat_septoria_integrity"
+      ],
+      "known_caveats": [
+        "Pots 01..12 absent due to destructive sampling after 7 dpi",
+        "~2% Raw DN drift vs baseline on stationary bright strip; PARTIALLY_VERIFIED dc in [-13, 0]"
+      ]
+    },
+    {
+      "acquisition_id": "20210324SWIR",
+      "sensor": "SWIR",
+      "acquisition_date": "2021-03-24",
+      "date_raw": "20210324",
+      "dpi": 12,
+      "role": "post_inoculation",
+      "filename": "20210324.zip",
+      "file_id": 398069,
+      "directory_label": "Data/SWIR",
+      "zip_top_prefix": "20210324/",
+      "compressed_bytes": 2961134996,
+      "checksum_type": "MD5",
+      "checksum": "1ca4b396374785949679bd8400abc09c",
+      "expected_extracted_bytes": 4255977987,
+      "extracted_dir": "20210324SWIR",
+      "scheduled_groups": 60,
+      "expected_groups_on_disk": 60,
+      "expected_clean_groups": 60,
+      "expected_files_excl_os": 352,
+      "expected_leaf_csvs": 172,
+      "validation_requirements": [
+        "Verify stream/file size == 2,961,134,996 bytes and MD5 == 1ca4b396374785949679bd8400abc09c",
+        "Verify 60/60 clean SWIR groups via audit_wheat_septoria_integrity"
+      ],
+      "known_caveats": [
+        "Pots 13..24 D-side absent due to destructive sampling schedule",
+        "Raw DN not reflectance; PARTIALLY_VERIFIED crop offsets"
+      ]
+    },
+    {
+      "acquisition_id": "20210324VNIR",
+      "sensor": "VNIR",
+      "acquisition_date": "2021-03-24",
+      "date_raw": "20210324",
+      "dpi": 12,
+      "role": "post_inoculation",
+      "filename": "20210324.zip",
+      "file_id": 361481,
+      "directory_label": "Data/VNIR",
+      "zip_top_prefix": "20210324/",
+      "compressed_bytes": 25825260883,
+      "checksum_type": "MD5",
+      "checksum": "095c20cd484ba6c4e6c27276944219f7",
+      "expected_extracted_bytes": 36660556309,
+      "extracted_dir": "20210324VNIR",
+      "scheduled_groups": 60,
+      "expected_groups_on_disk": 60,
+      "expected_clean_groups": 60,
+      "expected_files_excl_os": 352,
+      "expected_leaf_csvs": 172,
+      "validation_requirements": [
+        "Verify complete wire stream size == 25,825,260,883 bytes and MD5 == 095c20cd484ba6c4e6c27276944219f7",
+        "Verify 60/60 clean VNIR groups via audit_wheat_septoria_integrity and load_envi_cube"
+      ],
+      "known_caveats": [
+        "Recommended single-pass streaming ZIP64 extraction to avoid 62.486 GB simultaneous zip+extracted peak",
+        "Raw DN (Integration time = 6500, Frameperiod = 6600); PARTIALLY_VERIFIED crop offsets",
+        "24_G and 46_D show non-monotonic (L1, L2, L3) vertical leaf ordering"
+      ]
+    },
+    {
+      "acquisition_id": "20210330SWIR",
+      "sensor": "SWIR",
+      "acquisition_date": "2021-03-30",
+      "date_raw": "20210330",
+      "dpi": 18,
+      "role": "post_inoculation",
+      "filename": "20210330.zip",
+      "file_id": 398070,
+      "directory_label": "Data/SWIR",
+      "zip_top_prefix": "20210330/",
+      "compressed_bytes": 1775103546,
+      "checksum_type": "MD5",
+      "checksum": "b0ad3196a83dd47ea9f476d80c445aaa",
+      "expected_extracted_bytes": 2552908991,
+      "extracted_dir": "20210330SWIR",
+      "scheduled_groups": 36,
+      "expected_groups_on_disk": 36,
+      "expected_clean_groups": 36,
+      "expected_files_excl_os": 210,
+      "expected_leaf_csvs": 102,
+      "validation_requirements": [
+        "Verify stream/file size == 1,775,103,546 bytes and MD5 == b0ad3196a83dd47ea9f476d80c445aaa",
+        "Verify 36/36 clean SWIR groups via audit_wheat_septoria_integrity"
+      ],
+      "known_caveats": [
+        "Only G-side of Pots 13..48 remains; all D-sides ended before 18 dpi",
+        "Elevated geometric QC_FAILED rate (14/36) and 0/36 PARTIALLY_VERIFIED independent landmark fits"
+      ]
+    }
+  ]
+}

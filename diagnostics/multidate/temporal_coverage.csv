@@ -1,0 +1,6 @@
+sensor,acquisition_folder,acquisition_date,dpi,expected_groups_scheduled,available_groups_on_disk,clean_groups,rejected_groups,expected_leaves_table,available_leaf_csvs,valid_leaf_csvs,missing_or_rejected_annotations,epo_67_groups,epo_68_groups,infected_groups,non_infected_groups,conf_1_leaves,conf_2_leaves,rejected_group_ids,notes
+SWIR,20210311SWIR,2021-03-11,-1,96,96,93,3,259,259,259,0,48,48,48,48,226,33,13_D;18_D;25_G,
+SWIR,20210320SWIR,2021-03-20,8,72,72,72,0,203,203,203,0,36,36,36,36,170,33,,
+SWIR,20210324SWIR,2021-03-24,12,60,60,60,0,172,172,172,0,30,30,30,30,142,30,,
+SWIR,20210330SWIR,2021-03-30,18,36,36,36,0,102,102,102,0,18,18,18,18,83,19,,
+VNIR,20210311VNIR,2021-03-11,-1,96,92,82,14,259,236,223,36,45,47,47,45,208,28,09_G;10_G;16_G;17_G;18_G;19_G;20_G;21_G;22_G;23_G;24_G;25_G;26_G;32_G,Baseline reference only; post-inoculation VNIR not downloaded locally.

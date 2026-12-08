@@ -1,0 +1,84 @@
+# ==============================================================================
+# Raw Hyperspectral Datasets & Large Binaries (MUST NEVER BE COMMITTED)
+# ==============================================================================
+minor project data/
+minor project data/20210311VNIR/
+minor project data/20210311SWIR/
+minor project data/20210320SWIR/
+minor project data/20210324SWIR/
+minor project data/20210330SWIR/
+minor project data/20210324VNIR/
+minor project data/_staging_*/
+minor project data/_tmp_*/
+/datasets/
+
+# Exploratory legacy sandbox folder containing hsi_env venv & .mat cubes
+Hyperspectral_image/
+Hyperspectral Imagery project workflow.docx
+
+# Hyperspectral binary formats, archives & scientific raw blobs
+*.hyspex
+*.bil
+*.bip
+*.bsq
+*.raw
+*.dat
+*.mat
+*.h5
+*.hdf5
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# ==============================================================================
+# Python Virtual Environments, Caches & Build Artifacts
+# ==============================================================================
+.venv/
+venv/
+env/
+ENV/
+hsi_env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==============================================================================
+# Secrets, Credentials & Local Environment Configuration
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+
+# ==============================================================================
+# OS, IDE & Runtime Temporary Files
+# ==============================================================================
+.DS_Store
+**/.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+*.log
+.vscode/
+.idea/
+.streamlit/secrets.toml
