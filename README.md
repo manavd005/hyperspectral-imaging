@@ -104,6 +104,9 @@ See [docs/DATASET_RECONSTRUCTION.md](docs/DATASET_RECONSTRUCTION.md) for storage
 
 | Document | Purpose |
 | :--- | :--- |
+| [AGENTS.md](AGENTS.md) & [.agents/rules/](.agents/rules/) | Persistent Antigravity workspace instructions & always-on guardrails |
+| [docs/ANTIGRAVITY_HANDOFF.md](docs/ANTIGRAVITY_HANDOFF.md) | Primary 19-section technical handover reference for continuing agents |
+| [docs/ANTIGRAVITY_FIRST_SESSION.md](docs/ANTIGRAVITY_FIRST_SESSION.md) | Ready-to-paste read-only onboarding prompt for fresh Antigravity sessions |
 | [docs/SETUP.md](docs/SETUP.md) | Fresh-laptop installation, OS notes, env config, troubleshooting |
 | [docs/CONTINUATION_GUIDE.md](docs/CONTINUATION_GUIDE.md) | Concise Day-1 developer onboarding & first-day workflow |
 | [docs/DATASET_RECONSTRUCTION.md](docs/DATASET_RECONSTRUCTION.md) | Official source reconstruction (`doi:10.57745/WVP0FJ`) & manifest inventory |

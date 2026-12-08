@@ -31,7 +31,7 @@ Follow the pattern established in [src/datasets/wheat_septoria.py](../src/datase
 ## 3. Modifying Preprocessing, Features, or Validation
 
 - **Preprocessing (`src/preprocessing/`):** Keep the input `HyperspectralCube` immutable (`cube.clone()`), append structured audit metadata to `PreprocessingResult`, and enforce `axis=2` spectral constraints (never blur spatial dimensions unless explicitly documented as spatial preprocessing).
-- **Vegetation Indices (`src/vegetation/indices.py`):** Select bands exclusively via `select_nearest_band()` using calibrated wavelengths + tolerance `±Δλ`; never hardcode integer band indices. Guard against divide-by-zero (`0/0 -> NaN`).
+- **Vegetation Indices (`src/vegetation/indices.py`):** Select bands exclusively via `find_nearest_band()` using calibrated wavelengths + tolerance `±Δλ`; never hardcode integer band indices. Guard against divide-by-zero (`0/0 -> NaN`).
 - **Features (`src/features/`):** Register any new feature block in `build_feature_matrix()` with corresponding `FeatureMetadata` entries, verify exact row alignment (`X.shape[0] == coordinates.shape[0] == int(mask.sum())`), and validate via `validate_feature_matrix()`.
 - **Validation Rules (`src/datasets/dataset_validation.py` / `wheat_septoria_integrity.py`):** Extend checks additively; never weaken zero-line scans, checksum checks, or coordinate QC thresholds to make noisy data pass.
 
