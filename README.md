@@ -20,10 +20,10 @@ A modular, scientifically guarded Python and Streamlit platform for agricultural
 
 ## Technology Stack
 
-- **Language:** Python `>= 3.10` (tested on Python `3.13.1`)
+- **Language:** Python `>= 3.10` (reference macOS `Python 3.13.1`; current suite verified on Windows `Python 3.13.1`)
 - **Scientific & Spectral Computing:** `numpy`, `scipy`, `pandas`, `rasterio`, `tifffile`, `scikit-image`, `scikit-learn`, `matplotlib`, `Pillow`
 - **Interactive UI:** `streamlit`
-- **Testing:** `pytest` (`137` automated tests passing)
+- **Testing:** `pytest` (`139` automated tests passing on Windows `Python 3.13.1`)
 
 ---
 
@@ -46,11 +46,11 @@ A modular, scientifically guarded Python and Streamlit platform for agricultural
 │   ├── vegetation/                     # Dynamic band selection, NDVI/NDRE/GNDVI/SAVI/PRI/NDWI, canopy masking
 │   ├── features/                       # Stats/derivatives, red-edge/REIP, FeatureMatrix, validation, PCA
 │   └── datasets/                       # Schemas, integrity, coordinates, splitting, multidate & reconstruction
-├── tests/                              # 23 automated test suites (137 tests)
+├── tests/                              # 23 automated test suites (139 tests)
 ├── .env.example                        # Safe environment variable template
 ├── pyproject.toml                      # Project metadata & pytest configuration
 ├── requirements.txt                    # Core dependencies
-└── requirements-lock.txt               # Pinned tested environment versions (Python 3.13.1)
+└── requirements-lock.txt               # Pinned environment versions (macOS reference; installed cleanly on Windows Python 3.13.1)
 ```
 
 ---
@@ -58,7 +58,8 @@ A modular, scientifically guarded Python and Streamlit platform for agricultural
 ## Quick Start
 
 ### 1. Environment Setup (Fresh Machine)
-Full platform-specific instructions live in [docs/SETUP.md](docs/SETUP.md). Quick start (macOS / Linux):
+
+Full platform-specific instructions (macOS, Linux, and Windows PowerShell) live in [docs/SETUP.md](docs/SETUP.md). Quick start (macOS / Linux):
 
 ```bash
 git clone https://github.com/manavd005/hyperspectral-imaging.git
@@ -74,7 +75,7 @@ pip install -r requirements-lock.txt
 pytest -v
 ```
 
-*(Latest verified baseline: `137 passed, 0 failed, 0 skipped` with 10 pre-existing `rasterio`/`tifffile` warnings.)*
+_(Latest verified baseline on Windows Python 3.13.1 `.venv`, Task 6.8B–6.8C: `139 passed, 0 failed, 0 skipped` with 10 advisory `rasterio`/`tifffile` warnings — not failures. Earlier historical macOS verification passed `134` tests; the current `139`-test suite has not been freshly verified on macOS.)_
 
 ### 3. Launch the Streamlit Application
 
@@ -82,7 +83,10 @@ pytest -v
 streamlit run app.py
 ```
 
+_(HTTP startup and `sample_data/` end-to-end workflows verified via `streamlit.testing.v1.AppTest`—synthetic fixtures verify software execution only, not biological/disease validity; `streamlit 1.65.0` emits advisory `use_container_width` deprecation warnings, and interactive Chrome browser verification remains incomplete.)_
+
 ### 4. Reconstruct Official Wheat Septoria Acquisitions
+
 Large raw `.hyspex` cubes (~`111 GB` total across 6 acquisitions) are intentionally excluded from Git. Reconstruct individual dates/sensors or the full documented inventory directly from [Recherche Data Gouv (`doi:10.57745/WVP0FJ`)](https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/WVP0FJ):
 
 ```bash
@@ -102,19 +106,19 @@ See [docs/DATASET_RECONSTRUCTION.md](docs/DATASET_RECONSTRUCTION.md) for storage
 
 ## Documentation Index
 
-| Document | Purpose |
-| :--- | :--- |
-| [AGENTS.md](AGENTS.md) & [.agents/rules/](.agents/rules/) | Persistent Antigravity workspace instructions & always-on guardrails |
-| [docs/ANTIGRAVITY_HANDOFF.md](docs/ANTIGRAVITY_HANDOFF.md) | Primary 19-section technical handover reference for continuing agents |
-| [docs/ANTIGRAVITY_FIRST_SESSION.md](docs/ANTIGRAVITY_FIRST_SESSION.md) | Ready-to-paste read-only onboarding prompt for fresh Antigravity sessions |
-| [docs/SETUP.md](docs/SETUP.md) | Fresh-laptop installation, OS notes, env config, troubleshooting |
-| [docs/CONTINUATION_GUIDE.md](docs/CONTINUATION_GUIDE.md) | Concise Day-1 developer onboarding & first-day workflow |
-| [docs/DATASET_RECONSTRUCTION.md](docs/DATASET_RECONSTRUCTION.md) | Official source reconstruction (`doi:10.57745/WVP0FJ`) & manifest inventory |
-| [docs/PROJECT_ARCHITECTURE.md](docs/PROJECT_ARCHITECTURE.md) | Module interactions, data structures, and Streamlit integration |
-| [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) | ENVI formats, cube shapes, ignore values, CSV schemas, and coords |
-| [docs/SCIENTIFIC_METHODOLOGY.md](docs/SCIENTIFIC_METHODOLOGY.md) | Signal-processing, masking, PCA leakage guards, and landmark QC |
-| [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) | Extending datasets, loaders, features, validation rules, and UI |
-| [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) | Unresolved geometric, calibration, leaf-ID, and label blockers |
-| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Readiness matrix (`A–G`), inventory state, and test summary |
-| [docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md) | Chronological record from Task 1 through Task 6.6B-R1 |
-| [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) | Safe development priorities and alternative dataset evaluation |
+| Document                                                               | Purpose                                                                     |
+| :--------------------------------------------------------------------- | :-------------------------------------------------------------------------- |
+| [AGENTS.md](AGENTS.md) & [.agents/rules/](.agents/rules/)              | Persistent Antigravity workspace instructions & always-on guardrails        |
+| [docs/ANTIGRAVITY_HANDOFF.md](docs/ANTIGRAVITY_HANDOFF.md)             | Primary 19-section technical handover reference for continuing agents       |
+| [docs/ANTIGRAVITY_FIRST_SESSION.md](docs/ANTIGRAVITY_FIRST_SESSION.md) | Ready-to-paste read-only onboarding prompt for fresh Antigravity sessions   |
+| [docs/SETUP.md](docs/SETUP.md)                                         | Fresh-laptop installation, OS notes, env config, troubleshooting            |
+| [docs/CONTINUATION_GUIDE.md](docs/CONTINUATION_GUIDE.md)               | Concise Day-1 developer onboarding & first-day workflow                     |
+| [docs/DATASET_RECONSTRUCTION.md](docs/DATASET_RECONSTRUCTION.md)       | Official source reconstruction (`doi:10.57745/WVP0FJ`) & manifest inventory |
+| [docs/PROJECT_ARCHITECTURE.md](docs/PROJECT_ARCHITECTURE.md)           | Module interactions, data structures, and Streamlit integration             |
+| [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)                     | ENVI formats, cube shapes, ignore values, CSV schemas, and coords           |
+| [docs/SCIENTIFIC_METHODOLOGY.md](docs/SCIENTIFIC_METHODOLOGY.md)       | Signal-processing, masking, PCA leakage guards, and landmark QC             |
+| [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md)                 | Extending datasets, loaders, features, validation rules, and UI             |
+| [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)                 | Unresolved geometric, calibration, leaf-ID, and label blockers              |
+| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)                       | Readiness matrix (`A–G`), inventory state, and test summary                 |
+| [docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md)                     | Chronological record from Task 1 through Task 6.6B-R1                       |
+| [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md)                               | Safe development priorities and alternative dataset evaluation              |

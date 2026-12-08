@@ -16,7 +16,6 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
 import json
-import os
 from pathlib import Path, PurePosixPath
 import shutil
 import struct
@@ -385,9 +384,9 @@ def check_storage_budget(
     """Measure filesystem available space and fail explicitly if reserve would be violated."""
     probe = data_root if data_root.exists() else data_root.parent
     probe.mkdir(parents=True, exist_ok=True)
-    st = os.statvfs(probe)
-    avail = int(st.f_bavail * st.f_frsize)
-    total = int(st.f_blocks * st.f_frsize)
+    usage = shutil.disk_usage(probe)
+    avail = int(usage.free)
+    total = int(usage.total)
     projected_free = avail - required_bytes
     ok = projected_free >= min_reserve_bytes
     info = {

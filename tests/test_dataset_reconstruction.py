@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import io
 from pathlib import Path
+from types import SimpleNamespace
 import zipfile
 import numpy as np
 import pytest
@@ -53,6 +54,47 @@ def test_storage_budget_gate_enforces_reserve(tmp_path: Path):
     """check_storage_budget blocks acquisitions exceeding free space minus reserve."""
     with pytest.raises(RuntimeError, match="Storage gate failed"):
         check_storage_budget(tmp_path, required_bytes=10 ** 15, min_reserve_bytes=5_000_000_000)
+
+
+def test_storage_budget_allows_sufficient_space_and_exact_threshold(tmp_path: Path, monkeypatch):
+    """check_storage_budget accepts volumes meeting or exceeding required + reserve."""
+    target = tmp_path / "nested_root"
+    recorded_paths = []
+
+    def fake_disk_usage(path: Path):
+        recorded_paths.append(Path(path))
+        return SimpleNamespace(total=100_000_000_000, used=80_000_000_000, free=20_000_000_000)
+
+    monkeypatch.setattr("src.datasets.wheat_septoria_reconstruct.shutil.disk_usage", fake_disk_usage)
+
+    # Sufficient headroom above reserve (20 GB - 10 GB = 10 GB >= 5 GB)
+    info = check_storage_budget(target, required_bytes=10_000_000_000, min_reserve_bytes=5_000_000_000)
+    assert recorded_paths[-1] == tmp_path
+    assert info == {
+        "volume_total_bytes": 100_000_000_000,
+        "available_bytes": 20_000_000_000,
+        "required_bytes": 10_000_000_000,
+        "min_reserve_bytes": 5_000_000_000,
+        "projected_free_bytes": 10_000_000_000,
+        "reserve_ok": True,
+    }
+
+    # Exact reserve boundary (20 GB - 15 GB = 5 GB == 5 GB) passes
+    boundary_info = check_storage_budget(tmp_path, required_bytes=15_000_000_000, min_reserve_bytes=5_000_000_000)
+    assert recorded_paths[-1] == tmp_path
+    assert boundary_info["projected_free_bytes"] == 5_000_000_000
+    assert boundary_info["reserve_ok"] is True
+
+
+def test_storage_budget_rejects_one_byte_below_reserve(tmp_path: Path, monkeypatch):
+    """check_storage_budget fails deterministically when projected free drops below reserve."""
+    monkeypatch.setattr(
+        "src.datasets.wheat_septoria_reconstruct.shutil.disk_usage",
+        lambda _path: SimpleNamespace(total=50_000_000_000, used=42_000_000_000, free=8_000_000_000),
+    )
+
+    with pytest.raises(RuntimeError, match="Storage gate failed"):
+        check_storage_budget(tmp_path, required_bytes=3_000_000_001, min_reserve_bytes=5_000_000_000)
 
 
 def test_end_to_end_reconstructed_streaming_and_envi_validation(tmp_path: Path):

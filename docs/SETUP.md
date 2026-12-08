@@ -6,14 +6,14 @@ This guide assumes you are starting on a fresh laptop with no prior local setup 
 
 ## 1. Platform Support & Tested Environment
 
-| Platform | Support Status | Notes |
-| :--- | :--- | :--- |
-| **macOS** | **Verified & Tested** | Developed and tested on macOS with **Python `3.13.1`** (`rasterio 1.4.3`, `numpy 2.4.4`, `streamlit 1.65.0`, `pytest 9.1.1`). |
-| **Linux (Ubuntu/Debian/Fedora)** | **Portable / Untested Here** | Pure Python + standard binary wheels (`rasterio`, `scipy`, `scikit-image`). Standard `os.statvfs` storage gating works identically. |
-| **Windows 10/11** | **Portable / Caveat** | Core app, loaders, and tests use `pathlib.Path` cleanly. Note `scripts/reconstruct_dataset.py` uses `os.statvfs` (POSIX-only) for disk reserve checks—on Windows run with WSL2 or adapt `check_storage_budget()` to `shutil.disk_usage()`. |
+| Platform                         | Support Status               | Notes                                                                                                                                                                                                                                                                                                                    |
+| :------------------------------- | :--------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **macOS**                        | **Historical Reference**     | Original reference environment tested on macOS with **Python `3.13.1`** (`134` tests passed in the earlier historical verification; the current `139`-test suite has not been freshly verified on macOS).                                                                                                                |
+| **Linux (Ubuntu/Debian/Fedora)** | **Portable / Untested Here** | Pure Python + standard binary wheels (`rasterio`, `scipy`, `scikit-image`). Storage gating uses cross-platform `shutil.disk_usage()`.                                                                                                                                                                                    |
+| **Windows 10/11**                | **Verified & Tested**        | Verified in an isolated `.venv` on Windows with **Python `3.13.1`** installed from `requirements-lock.txt` (`139/139` `pytest` passing in Task 6.8B–6.8C). `check_storage_budget()` uses cross-platform `shutil.disk_usage()` (archived acquisition scripts under `diagnostics/acquisition/` still retain `os.statvfs`). |
 
-- **Python Requirement:** `>= 3.10` (tested on **`3.13.1`**).
-- **System Dependencies:** Standard binary wheels on PyPI bundle GDAL/PROJ inside `rasterio>=1.4.0`; no separate OS GIS install is normally needed on macOS/Linux x86_64/arm64.
+- **Python Requirement:** `>= 3.10` (macOS historical reference `3.13.1`; current `139`-test suite verified on Windows `Python 3.13.1`).
+- **System Dependencies:** Standard binary wheels on PyPI bundle GDAL/PROJ inside `rasterio>=1.4.0`; prebuilt wheels installed cleanly on macOS (historical reference) and Windows `Python 3.13.1` (Linux untested here).
 
 ---
 
@@ -30,9 +30,10 @@ cd hyperspectral-imaging
 
 ## 3. Create Virtual Environment & Install Dependencies
 
-### Option A — Reproducible Pinned Environment (Recommended on Python 3.13)
+### Option A — Reproducible Pinned Environment (Reference macOS Snapshot; Installed & Verified on Windows Python 3.13.1)
 
 **macOS / Linux:**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -41,6 +42,7 @@ pip install -r requirements-lock.txt
 ```
 
 **Windows (PowerShell):**
+
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -54,7 +56,7 @@ pip install -r requirements-lock.txt
 pip install -r requirements.txt
 ```
 
-*(Optionally editable install via `pip install -e ".[dev]"` using `pyproject.toml`.)*
+_(Optionally editable install via `pip install -e ".[dev]"` using `pyproject.toml`.)_
 
 ---
 
@@ -87,7 +89,7 @@ Verify the installation before downloading large data (all unit tests run withou
 pytest -v
 ```
 
-Expected output: `137 passed` (`0 failed`, `0 skipped`; 10 advisory warnings from `rasterio` and `tifffile` on synthetic GeoTIFF fixtures without geospatial CRS).
+Expected output on Windows `Python 3.13.1` (`.venv`, Task 6.8B–6.8C): `139 passed` (`0 failed`, `0 skipped`; `10` advisory warnings from `rasterio` `NotGeoreferencedWarning` and `tifffile` `DeprecationWarning` on synthetic GeoTIFF fixtures without geospatial CRS — not test failures). _(Note: `134` tests passed in the earlier historical macOS verification; the current `139`-test suite has not been freshly verified on macOS.)_
 
 ---
 
@@ -99,8 +101,9 @@ streamlit run app.py
 
 By default Streamlit opens `http://localhost:8501`.
 
-- **Without raw Wheat Septoria cubes:** Sections 1–4 run immediately on included lightweight fixtures (`sample_data/multiband_drone_cube.tif`, `sample_data/drone_bands/`, or the in-app synthetic canopy generator).
+- **Without raw Wheat Septoria cubes:** Sections 1–4 run immediately on included lightweight fixtures (`sample_data/multiband_drone_cube.tif`, `sample_data/drone_bands/`, or the in-app synthetic canopy generator). Synthetic fixtures verify **software execution only**, not biological or disease-detection validity.
 - **Automatic download safeguard:** Launching `app.py` **never** triggers automatic dataset downloads. Section 5 cleanly shows missing-directory status until you explicitly reconstruct data.
+- **Verification & advisory warnings:** On Windows `Python 3.13.1` (`.venv`), `streamlit run app.py` passed HTTP health/HTML checks (`200 ok`) and `sample_data/` end-to-end workflows passed via `streamlit.testing.v1.AppTest`. Interactive Chrome browser verification remains incomplete (`DevToolsActivePort` unavailable). Under `streamlit 1.65.0`, `app.py` emits advisory `use_container_width` deprecation warnings in logs.
 
 ---
 
@@ -128,10 +131,10 @@ See [DATASET_RECONSTRUCTION.md](DATASET_RECONSTRUCTION.md) for all 6 acquisition
 
 ## 8. Common Setup Issues & Solutions
 
-| Issue | Cause | Fix |
-| :--- | :--- | :--- |
-| `ModuleNotFoundError: No module named 'src'` | Running Python from outside repo root without `PYTHONPATH=.` | Run commands from repository root (`pytest` uses `pyproject.toml` `pythonpath = ["."]`), or `export PYTHONPATH=.` |
-| `rasterio` install failure on very new Python | Missing prebuilt binary wheel for bleeding-edge CPython | Use Python `3.10`–`3.13` and upgrade `pip` first |
-| `Matplotlib created a temporary cache directory` warning | Non-writable `$HOME/.matplotlib` | `export MPLCONFIGDIR=/tmp/matplotlib_cache` |
-| Storage gate failure during `reconstruct_dataset.py` | Target volume lacks uncompressed size + `5 GB` reserve | Point `--data-root` / `WHEAT_SEPTORIA_DATA_DIR` to an external drive or use `--sensor SWIR --date 2021-03-30` (`2.55 GB`) |
-| `os.statvfs` `AttributeError` on native Windows | POSIX-only syscall in `check_storage_budget()` | Run under WSL2 on Windows, or pass custom root inside WSL |
+| Issue                                                             | Cause                                                              | Fix                                                                                                                                                     |
+| :---------------------------------------------------------------- | :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ModuleNotFoundError: No module named 'src'`                      | Running Python from outside repo root without `PYTHONPATH=.`       | Run commands from repository root (`pytest` uses `pyproject.toml` `pythonpath = ["."]`), or `export PYTHONPATH=.`                                       |
+| `rasterio` install failure on very new Python                     | Missing prebuilt binary wheel for bleeding-edge CPython            | Use Python `3.10`–`3.13` and upgrade `pip` first                                                                                                        |
+| `Matplotlib created a temporary cache directory` warning          | Non-writable `$HOME/.matplotlib`                                   | `export MPLCONFIGDIR=/tmp/matplotlib_cache`                                                                                                             |
+| Storage gate failure during `reconstruct_dataset.py`              | Target volume lacks uncompressed size + `5 GB` reserve             | Point `--data-root` / `WHEAT_SEPTORIA_DATA_DIR` to an external drive or use `--sensor SWIR --date 2021-03-30` (`2.55 GB`)                               |
+| `os.statvfs` in historical `diagnostics/acquisition/*.py` scripts | Archived macOS acquisition logs/scripts predate cross-platform fix | Active `check_storage_budget()` in `src/datasets/wheat_septoria_reconstruct.py` uses cross-platform `shutil.disk_usage()` and works natively on Windows |

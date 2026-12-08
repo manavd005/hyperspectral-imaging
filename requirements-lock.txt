@@ -1,4 +1,5 @@
-# Pinned tested environment snapshot (Python 3.13.1 on macOS)
+# Pinned tested environment snapshot (reference: Python 3.13.1 on macOS;
+# successfully installed on Windows Python 3.13.1 in .venv)
 # Install reproducibly via: pip install -r requirements-lock.txt
 numpy==2.4.4
 scipy==1.18.0
