@@ -1,0 +1,201 @@
+{
+  "total_pdf_pages": 26,
+  "chapters": {
+    "C1": {
+      "label": "1. Cover Page",
+      "page": 1
+    },
+    "C2": {
+      "label": "2. Certificate and Student Declaration",
+      "page": 2
+    },
+    "C3": {
+      "label": "3. Acknowledgement",
+      "page": 3
+    },
+    "C4": {
+      "label": "4. Abstract",
+      "page": 3
+    },
+    "C5": {
+      "label": "5. Table of Contents",
+      "page": 4
+    },
+    "C6": {
+      "label": "6. List of Figures and Tables",
+      "page": 5
+    },
+    "C7": {
+      "label": "7. Introduction",
+      "page": 7
+    },
+    "C8": {
+      "label": "8. Problem Statement",
+      "page": 7
+    },
+    "C9": {
+      "label": "9. Objectives and Scope",
+      "page": 8
+    },
+    "C10": {
+      "label": "10. Literature and Technical Background",
+      "page": 8
+    },
+    "C11": {
+      "label": "11. Dataset Description",
+      "page": 9
+    },
+    "C12": {
+      "label": "12. System Requirements and Technology Stack",
+      "page": 10
+    },
+    "C13": {
+      "label": "13. Proposed System Architecture",
+      "page": 11
+    },
+    "C14": {
+      "label": "14. Hyperspectral Data Loading and Preprocessing",
+      "page": 13
+    },
+    "C15": {
+      "label": "15. Spectral Feature Extraction and Vegetation Indices",
+      "page": 14
+    },
+    "C16": {
+      "label": "16. Conservative Vegetation Segmentation",
+      "page": 15
+    },
+    "C17": {
+      "label": "17. Inclusive Vegetation Segmentation",
+      "page": 16
+    },
+    "C18": {
+      "label": "18. Spectral Analysis and Stress-Related Observations",
+      "page": 18
+    },
+    "C19": {
+      "label": "19. Streamlit Application Implementation",
+      "page": 19
+    },
+    "C20": {
+      "label": "20. Testing and Experimental Results",
+      "page": 23
+    },
+    "C21": {
+      "label": "21. Limitations",
+      "page": 24
+    },
+    "C22": {
+      "label": "22. Conclusion",
+      "page": 25
+    },
+    "C23": {
+      "label": "23. Future Scope",
+      "page": 25
+    },
+    "C24": {
+      "label": "24. References",
+      "page": 25
+    }
+  },
+  "figures": {
+    "F1": {
+      "label": "Modular architecture of HyperCrop Health Intelligence showing core library packages (src/), Grapevine POC stack, CLI runners, Streamlit workbench (app.py), and verification layers.",
+      "page": 11
+    },
+    "F2": {
+      "label": "End-to-end Grapevine hyperspectral processing and scientific safeguard pipeline from MD5-authenticated snapshot loading through dual segmentation, supported vegetation indices, Streamlit exploration, and blinded annotation prep.",
+      "page": 12
+    },
+    "F3": {
+      "label": "Mutually-exclusive pixel classification precedence combining the Task 7E+R3 finite-guarded conservative core ({0..4}) with the Task 7E-R2 multi-cue inclusive extension ({0..6}).",
+      "page": 16
+    },
+    "F4": {
+      "label": "Application Section B Overview captured from app.py for sample Fdga1 (Gamay, Couffouleux, flavescence dor\u00e9e): Visible RGB (663.8/548.5/449.4 nm), CIR False-Color (798.8/663.8/548.5 nm), Conservative Mask (69,052 px; 26.34%), and Inclusive Mask (69,318 px; 26.44%).",
+      "page": 20
+    },
+    "F5": {
+      "label": "Application Section B Conservative vs. Inclusive Comparison view captured from app.py for Fdga1, displaying the 5-class baseline, 7-class extension (+266 recovered pixels), and blended overlay highlighting magenta specular glare ridges on the upper blade.",
+      "page": 20
+    },
+    "F6": {
+      "label": "Live sample-switched Section B Overview for Noga1 (Gamay, Couffouleux, water stress): illustrates how conservative NDVI thresholding omits anthocyanin-reddened high-NIR blotches into uncertain (gold), whereas the inclusive pipeline recovers +3,006 leaf pixels (66,966 to 69,972 px).",
+      "page": 20
+    },
+    "F7": {
+      "label": "Section B Conservative vs. Inclusive Comparison for Noga1 showing cyan recovered red leaf blotches (1,154 interior hole + 1,852 lobe pixels) and purple internal leaf-fold shadow separation (710 pixels) cleanly separated from exterior tray shadows.",
+      "page": 21
+    },
+    "F8": {
+      "label": "Application Section C Vegetation Index maps for Fdga1 computed dynamically from actual Specim IQ wavelengths: NDVI (664/799 nm), NDRE (706/799 nm), GNDVI (549/799 nm), SAVI (664/799 nm), and PRI (531/569 nm). Unsupported NDWI (~1240 nm) is omitted.",
+      "page": 21
+    },
+    "F9": {
+      "label": "Section C Vegetation Index maps for Noga1 confirming spatially coherent pigment and red-edge contrast across the water-stressed blade and dark tray background.",
+      "page": 21
+    },
+    "F10": {
+      "label": "Section D Single-Pixel selection crosshair at (col=256, row=256) rendered on the Fdga1 Visible RGB composite inside app.py.",
+      "page": 22
+    },
+    "F11": {
+      "label": "Section D Single-Pixel 204-band calibrated reflectance spectrum (397.32\u20131003.58 nm) at (256, 256) on Fdga1 showing highlighted low-SNR detector edges (<406 nm, >=985 nm) and unclipped reflectance near 1.0.",
+      "page": 22
+    },
+    "F12": {
+      "label": "Section D Rectangular Region selection box (cols [180, 230), rows [180, 230), 2,500 px) overlaid on Fdga1 Visible RGB after switching gv_spec_mode to Rectangular Region.",
+      "page": 23
+    },
+    "F13": {
+      "label": "Section D Rectangular ROI mean reflectance curve and 25th\u201375th percentile IQR band across 2,500 pixels on Fdga1, preserving actual non-uniform Specim IQ wavelengths and physical reflectance ratios.",
+      "page": 23
+    }
+  },
+  "tables": {
+    "T1": {
+      "label": "Approved 8-Sample Grapevine Hyperspectral POC Inventory (DOI: 10.57745/WW7TY7, Acquired 2020-09-10)",
+      "page": 9
+    },
+    "T2": {
+      "label": "System Requirements and Verified Runtime Software Stack (macOS, Python 3.13.1)",
+      "page": 10
+    },
+    "T3": {
+      "label": "Implemented Repository Modules and Responsibilities",
+      "page": 12
+    },
+    "T4": {
+      "label": "Task 7D Whole-Scene Radiometric Quality Summary Across All 8 Grapevine Cubes",
+      "page": 13
+    },
+    "T5": {
+      "label": "Spectral Vegetation Index Specification and Specim IQ Wavelength Selection (\u00b120.0 nm Tolerance)",
+      "page": 14
+    },
+    "T6": {
+      "label": "Conservative 5-Class Mask (Task 7E + Task 7E-R2-R3 Finite Guard) Summary Across All 8 Cubes (262,144 px/cube)",
+      "page": 15
+    },
+    "T7": {
+      "label": "Specular Glare Assessment and NIR Mean Sensitivity (candidate_leaf_all vs. Excl. Glare)",
+      "page": 16
+    },
+    "T8": {
+      "label": "Inclusive 7-Class Mask (Task 7E-R2) Extension, Internal Shadow, and 8-Connectivity Breakdown",
+      "page": 17
+    },
+    "T9": {
+      "label": "Leaf-Level Spectral Reflectance (798.77 nm) and Vegetation Index Means (Conservative \u2192 Inclusive)",
+      "page": 18
+    },
+    "T10": {
+      "label": "Manual Polygon Annotation Protocol Preparation & Hardening Milestones (Tasks 7F \u2013 7F-R4)",
+      "page": 19
+    },
+    "T11": {
+      "label": "Automated Software Regression Suite and All-8-Sample AppTest Verification Results",
+      "page": 24
+    }
+  }
+}

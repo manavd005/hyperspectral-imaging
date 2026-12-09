@@ -1,0 +1,263 @@
+{
+  "model_id": "potato_disease_dl_mlp_20b",
+  "crop": "Potato (Solanum tuberosum)",
+  "dataset_title": "Wageningen UAV Potato Plant Disease Dataset (subset_bands_20b_tiles)",
+  "dataset_doi": "10.4121/ff427e5c-d454-4d03-a090-d504329e3cb3",
+  "license": "CC BY-NC 4.0",
+  "classes": [
+    "HLT",
+    "BLD",
+    "PVY"
+  ],
+  "class_descriptions": {
+    "HLT": "Healthy potato plant canopy",
+    "BLD": "Bacterial blackleg (Erwinia / BLD)",
+    "PVY": "Potato Virus Y (PVY)"
+  },
+  "wavelengths_nm": [
+    420.0,
+    440.0,
+    500.0,
+    510.0,
+    531.0,
+    550.0,
+    570.0,
+    670.0,
+    672.0,
+    680.0,
+    690.0,
+    695.0,
+    700.0,
+    708.0,
+    710.0,
+    770.0,
+    800.0,
+    850.0,
+    900.0,
+    970.0
+  ],
+  "feature_count": 126,
+  "architecture": {
+    "primary_model": "Multi-Layer Neural Network (MLP: 126 -> 256 -> 128 -> 64 -> 3, ReLU, Adam, StandardScaler)",
+    "comparison_baseline": "Balanced Random Forest (200 trees, depth 18)",
+    "task_formulation": "Plant-level YOLO bounding-box spatial-spectral classification over masked 120x120x20 hyperspectral tiles (marker_mask and uncertain_mask excluded)."
+  },
+  "split_protocol": {
+    "method": "Official field cross-validation fold split (zero tile or plot overlap)",
+    "train_folds": [
+      "0",
+      "1",
+      "2"
+    ],
+    "val_fold": "3",
+    "test_fold": "4",
+    "tile_counts": {
+      "train_tiles": 660,
+      "val_tiles": 220,
+      "test_tiles": 220
+    },
+    "box_class_distribution": {
+      "train_folds_0_1_2": {
+        "HLT": 5034,
+        "BLD": 368,
+        "PVY": 394
+      },
+      "val_fold_3": {
+        "HLT": 1658,
+        "BLD": 125,
+        "PVY": 136
+      },
+      "test_fold_4": {
+        "HLT": 1643,
+        "BLD": 133,
+        "PVY": 140
+      }
+    },
+    "total_tiles": 1100,
+    "total_boxes": 9631
+  },
+  "evaluation": {
+    "primary_mlp_validation_fold3": {
+      "accuracy": 0.8828,
+      "balanced_accuracy": 0.7774,
+      "macro_f1": 0.7155,
+      "weighted_f1": 0.8905,
+      "confusion_matrix": [
+        [
+          1508,
+          78,
+          72
+        ],
+        [
+          29,
+          85,
+          11
+        ],
+        [
+          30,
+          5,
+          101
+        ]
+      ],
+      "per_class": {
+        "HLT": {
+          "precision": 0.9623,
+          "recall": 0.9095,
+          "f1_score": 0.9352,
+          "support": 1658
+        },
+        "BLD": {
+          "precision": 0.506,
+          "recall": 0.68,
+          "f1_score": 0.5802,
+          "support": 125
+        },
+        "PVY": {
+          "precision": 0.5489,
+          "recall": 0.7426,
+          "f1_score": 0.6312,
+          "support": 136
+        }
+      },
+      "sample_count": 1919
+    },
+    "primary_mlp_test_fold4": {
+      "accuracy": 0.8987,
+      "balanced_accuracy": 0.7984,
+      "macro_f1": 0.75,
+      "weighted_f1": 0.904,
+      "confusion_matrix": [
+        [
+          1521,
+          71,
+          51
+        ],
+        [
+          29,
+          90,
+          14
+        ],
+        [
+          24,
+          5,
+          111
+        ]
+      ],
+      "per_class": {
+        "HLT": {
+          "precision": 0.9663,
+          "recall": 0.9257,
+          "f1_score": 0.9456,
+          "support": 1643
+        },
+        "BLD": {
+          "precision": 0.5422,
+          "recall": 0.6767,
+          "f1_score": 0.602,
+          "support": 133
+        },
+        "PVY": {
+          "precision": 0.6307,
+          "recall": 0.7929,
+          "f1_score": 0.7025,
+          "support": 140
+        }
+      },
+      "sample_count": 1916
+    },
+    "baseline_rf_validation_fold3": {
+      "accuracy": 0.9093,
+      "balanced_accuracy": 0.6895,
+      "macro_f1": 0.7255,
+      "weighted_f1": 0.905,
+      "confusion_matrix": [
+        [
+          1601,
+          40,
+          17
+        ],
+        [
+          52,
+          68,
+          5
+        ],
+        [
+          57,
+          3,
+          76
+        ]
+      ],
+      "per_class": {
+        "HLT": {
+          "precision": 0.9363,
+          "recall": 0.9656,
+          "f1_score": 0.9507,
+          "support": 1658
+        },
+        "BLD": {
+          "precision": 0.6126,
+          "recall": 0.544,
+          "f1_score": 0.5763,
+          "support": 125
+        },
+        "PVY": {
+          "precision": 0.7755,
+          "recall": 0.5588,
+          "f1_score": 0.6496,
+          "support": 136
+        }
+      },
+      "sample_count": 1919
+    },
+    "baseline_rf_test_fold4": {
+      "accuracy": 0.9144,
+      "balanced_accuracy": 0.7288,
+      "macro_f1": 0.7543,
+      "weighted_f1": 0.9117,
+      "confusion_matrix": [
+        [
+          1585,
+          39,
+          19
+        ],
+        [
+          47,
+          77,
+          9
+        ],
+        [
+          47,
+          3,
+          90
+        ]
+      ],
+      "per_class": {
+        "HLT": {
+          "precision": 0.944,
+          "recall": 0.9647,
+          "f1_score": 0.9542,
+          "support": 1643
+        },
+        "BLD": {
+          "precision": 0.6471,
+          "recall": 0.5789,
+          "f1_score": 0.6111,
+          "support": 133
+        },
+        "PVY": {
+          "precision": 0.7627,
+          "recall": 0.6429,
+          "f1_score": 0.6977,
+          "support": 140
+        }
+      },
+      "sample_count": 1916
+    }
+  },
+  "limitations": [
+    "Trained on a 1,100-tile stratified subset (220 tiles/fold) of `band_subset_20b_tiles`, not the full 6,203-tile archive or RGB 640px spatial fusion.",
+    "Classifies pre-localized YOLO plant bounding boxes (`HLT`, `BLD`, `PVY`) using a PyTorch-free Deep MLP because `torch`/`ultralytics` are not installed in the runtime environment.",
+    "Natural field prevalence is strongly skewed toward healthy (`HLT`) plants; held-out Fold 4 test predictions remain experimental and are NOT confirmed field diagnoses.",
+    "Not trained on Grapevine leaves or UAVINE Korinthos vineyard radiances; predictions apply only to compatible Wageningen 20-band potato tiles."
+  ]
+}

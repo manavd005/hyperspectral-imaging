@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch, Rectangle
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -99,6 +100,25 @@ from src.datasets import (
     load_wheat_septoria_dataset_with_report,
     split_dataset,
     validate_dataset,
+)
+from src.datasets.grapevine import (
+    GRAPEVINE_DATASET_DOI,
+    GRAPEVINE_POC_SAMPLE_MANIFEST,
+    GRAPEVINE_SUPPORTED_INDICES,
+    GrapevineRadiometricConfig,
+)
+from src.datasets.grapevine_dashboard import (
+    DEFAULT_GRAPEVINE_POC_DIR,
+    build_comparison_overlay_rgb,
+    build_conservative_mask_rgb,
+    build_inclusive_mask_rgb,
+    check_grapevine_dataset_availability,
+    compute_grapevine_supported_indices,
+    extract_grapevine_spectrum,
+    get_grapevine_sample_spec,
+    list_grapevine_sample_ids,
+    load_grapevine_sample_cube,
+    run_grapevine_sample_analysis,
 )
 
 # -----------------------------------------------------------------------------
@@ -1888,12 +1908,419 @@ def render_dataset_and_labels():
                 st.error(f"SplitError: {exc}")
 
 
+@st.cache_resource(max_entries=1, show_spinner="Authenticating & loading Specim IQ reflectance cube...")
+def _cached_load_grapevine_cube(sample_id: str, dataset_root: str):
+    """Load only the active MD5-authenticated Grapevine cube (bounded single-cube cache)."""
+    return load_grapevine_sample_cube(sample_id=sample_id, dataset_root=dataset_root)
+
+
+@st.cache_data(max_entries=2, show_spinner="Running Grapevine masks, composites & index suite...")
+def _cached_grapevine_analysis(
+    sample_id: str,
+    dataset_root: str,
+    tolerance_nm: float,
+    savi_l: float,
+):
+    """Cache mask pipelines, composites, and index maps for the currently active cube."""
+    _, cube = _cached_load_grapevine_cube(sample_id, dataset_root)
+    return run_grapevine_sample_analysis(cube, tolerance_nm=tolerance_nm, savi_l=savi_l)
+
+
+def render_grapevine_poc_dashboard():
+    """Render the Task 8A Grapevine Leaf Hyperspectral POC interactive dashboard."""
+    st.header("🍇 Grapevine Leaf Hyperspectral POC Explorer (Task 8A)")
+    st.caption(
+        f"Authenticated Specim IQ Reflectance POC (DOI: `{GRAPEVINE_DATASET_DOI}` | "
+        "`512 × 512 × 204` | `397.32–1003.58 nm`)"
+    )
+
+    st.info(
+        "**Scientific Scope Notice:** Exploratory & technical POC across **8** calibrated grapevine cubes "
+        "(no pixel-level lesion masks and no supervised disease classification). "
+        "Sample condition labels apply at the leaf acquisition level only, reflectance values `> 1.0` "
+        "are preserved unclipped, and Gao `NDWI` (~1240 nm) is omitted as out-of-range for Specim IQ."
+    )
+
+    # -------------------------------------------------------------------------
+    # A. Dataset Selection & Validation
+    # -------------------------------------------------------------------------
+    st.subheader("A. Dataset Selection & Validation")
+    sample_ids = list(list_grapevine_sample_ids())
+    spec_by_id = {entry.image_id: entry for entry in GRAPEVINE_POC_SAMPLE_MANIFEST}
+
+    sel_col1, sel_col2 = st.columns([2, 1])
+    with sel_col1:
+        selected_id = st.selectbox(
+            "Select Approved Grapevine Sample:",
+            options=sample_ids,
+            format_func=lambda sid: (
+                f"{sid} — {spec_by_id[sid].variety} | {spec_by_id[sid].plot_location} | "
+                f"{spec_by_id[sid].symptom}"
+            ),
+            index=0,
+            key="gv_sample_select",
+        )
+    with sel_col2:
+        dataset_root = st.text_input(
+            "Grapevine POC Directory:",
+            value=str(DEFAULT_GRAPEVINE_POC_DIR),
+            key="gv_dataset_root",
+        )
+
+    avail = check_grapevine_dataset_availability(dataset_root)
+    if not avail["root_exists"]:
+        st.error(
+            f"❌ Dataset root `{avail['dataset_root']}` does not exist. "
+            "Place the 8 MD5-authenticated Grapevine sample folders under `datasets/grapevine_poc/`."
+        )
+        return
+    if selected_id not in avail["available_sample_ids"]:
+        st.error(
+            f"❌ Required files for sample `{selected_id}` were not found under `{avail['dataset_root']}`. "
+            f"Available locally: {', '.join(avail['available_sample_ids']) or 'none'}."
+        )
+        return
+
+    entry = get_grapevine_sample_spec(selected_id)
+
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Sample ID", entry.image_id)
+    m2.metric("Variety", entry.variety)
+    m3.metric("Location", entry.plot_location)
+    m4.metric("Condition (Leaf-Level)", entry.symptom)
+
+    try:
+        _, cube = _cached_load_grapevine_cube(selected_id, dataset_root)
+    except Exception as exc:
+        st.error(f"❌ Failed MD5 / ENVI authentication for `{selected_id}`: {exc}")
+        return
+
+    st.success(
+        f"✅ Loaded & MD5-authenticated `{entry.dat_filename}` (`{cube.height} × {cube.width} × {cube.bands}`, "
+        f"`{cube.wavelengths[0]:.2f}–{cube.wavelengths[-1]:.2f} {cube.wavelength_unit}`, "
+        f"`{cube.radiometric_status}`)"
+    )
+
+    # Sidebar / compact analysis controls
+    ctrl_col1, ctrl_col2, ctrl_col3 = st.columns(3)
+    with ctrl_col1:
+        tol_nm = st.slider(
+            "Band Matching Tolerance (± nm):",
+            min_value=5.0,
+            max_value=30.0,
+            value=20.0,
+            step=1.0,
+            key="gv_tolerance_nm",
+        )
+    with ctrl_col2:
+        savi_l = st.slider(
+            "SAVI Soil Factor (L):",
+            min_value=0.1,
+            max_value=1.0,
+            value=0.5,
+            step=0.05,
+            key="gv_savi_l",
+        )
+    with ctrl_col3:
+        stats_scope = st.selectbox(
+            "Index Statistics Region:",
+            options=[
+                "Inclusive Leaf Total {3,4,5}",
+                "Conservative Leaf Total {3,4}",
+                "Full Valid Scene",
+            ],
+            index=0,
+            key="gv_stats_scope",
+        )
+
+    analysis = _cached_grapevine_analysis(selected_id, dataset_root, float(tol_nm), float(savi_l))
+    cons_res = analysis["conservative"]
+    inc_res = analysis["inclusive"]
+    composites = analysis["composites"]
+    index_results = analysis["index_results"]
+
+    # -------------------------------------------------------------------------
+    # B. Image Visualization & Mask Comparison
+    # -------------------------------------------------------------------------
+    st.markdown("---")
+    st.subheader("B. Image Visualization & Leaf Segmentation Comparison")
+
+    rgb = composites["rgb"]
+    cir = composites["cir"]
+    cons_rgb = build_conservative_mask_rgb(cons_res)
+    inc_rgb = build_inclusive_mask_rgb(inc_res)
+    blend_rgb = build_comparison_overlay_rgb(rgb, inc_res)
+
+    vis_tab1, vis_tab2 = st.tabs(["Overview (4 Views)", "Conservative vs. Inclusive Comparison"])
+
+    with vis_tab1:
+        fig_b, axes_b = plt.subplots(1, 4, figsize=(17.0, 4.4), dpi=130)
+        titles_b = [
+            f"Visible RGB\n({composites['rgb_bands_nm'][0]:.1f}/{composites['rgb_bands_nm'][1]:.1f}/{composites['rgb_bands_nm'][2]:.1f} nm)",
+            f"CIR False-Color\n({composites['cir_bands_nm'][0]:.1f}/{composites['cir_bands_nm'][1]:.1f}/{composites['cir_bands_nm'][2]:.1f} nm)",
+            f"Conservative Mask (Task 7E)\nLeaf: {cons_res.stats['candidate_leaf_total_pixels']:,} px ({cons_res.stats['candidate_leaf_total_pct']:.2f}%)",
+            f"Inclusive Mask (Task 7E-R2)\nLeaf: {inc_res.stats['inclusive_leaf_total_pixels']:,} px ({inc_res.stats['inclusive_leaf_total_pct']:.2f}%)",
+        ]
+        for ax, img, ttl in zip(axes_b, [rgb, cir, cons_rgb, inc_rgb], titles_b):
+            ax.imshow(img, origin="upper")
+            ax.set_title(ttl, fontsize=9)
+            ax.set_xticks([0, 255, 511])
+            ax.set_yticks([0, 255, 511])
+
+        legend_handles = [
+            Patch(facecolor=[0.16, 0.20, 0.28], label="background (0)"),
+            Patch(facecolor=[0.55, 0.82, 0.95], label="calibration_puck (1)"),
+            Patch(facecolor=[1.00, 0.78, 0.05], label="uncertain (2)"),
+            Patch(facecolor=[0.15, 0.62, 0.28], label="conservative_leaf (3)"),
+            Patch(facecolor=[0.00, 0.88, 0.96], label="inclusive_extension (4)"),
+            Patch(facecolor=[0.95, 0.12, 0.58], label="specular_glare"),
+            Patch(facecolor=[0.48, 0.25, 0.78], label="internal_shadow (6)"),
+        ]
+        fig_b.legend(handles=legend_handles, loc="lower center", ncol=7, fontsize=7.5)
+        fig_b.tight_layout(rect=[0.0, 0.10, 1.0, 1.0])
+        st.pyplot(fig_b, width="stretch")
+        plt.close(fig_b)
+
+    with vis_tab2:
+        fig_cmp, axes_c = plt.subplots(1, 3, figsize=(15.5, 4.8), dpi=130)
+        cmp_panels = [
+            (
+                cons_rgb,
+                f"Conservative Baseline (5-Class)\nLeaf Total: {cons_res.stats['candidate_leaf_total_pixels']:,} px",
+            ),
+            (
+                inc_rgb,
+                f"Inclusive Segmentation (7-Class)\n+Recovered Extension: {inc_res.stats['recovered_pixels']:,} px",
+            ),
+            (
+                blend_rgb,
+                f"Blended Comparison Overlay on RGB\nInternal Shadows: {inc_res.stats['internal_shadow_candidate_pixels']:,} px",
+            ),
+        ]
+        for ax, (img, ttl) in zip(axes_c, cmp_panels):
+            ax.imshow(img, origin="upper")
+            ax.set_title(ttl, fontsize=9.5)
+            ax.set_xticks([0, 255, 511])
+            ax.set_yticks([0, 255, 511])
+        fig_cmp.legend(handles=legend_handles, loc="lower center", ncol=7, fontsize=7.5)
+        fig_cmp.tight_layout(rect=[0.0, 0.10, 1.0, 1.0])
+        st.pyplot(fig_cmp, width="stretch")
+        plt.close(fig_cmp)
+
+    # -------------------------------------------------------------------------
+    # C. Vegetation Analysis (NDVI, NDRE, GNDVI, SAVI, PRI — no NDWI)
+    # -------------------------------------------------------------------------
+    st.markdown("---")
+    st.subheader("C. Vegetation Indices (NDVI, NDRE, GNDVI, SAVI, PRI)")
+    st.caption(
+        "Calculated dynamically from actual Specim IQ wavelengths (`397.32–1003.58 nm`). "
+        "**NDWI (~1240 nm) is omitted / UNAVAILABLE** because SWIR bands beyond `1003.58 nm` do not exist."
+    )
+
+    if stats_scope.startswith("Inclusive"):
+        eval_mask = inc_res.inclusive_leaf_total
+        stats_df = analysis["leaf_index_stats_df"]
+    elif stats_scope.startswith("Conservative"):
+        eval_mask = cons_res.candidate_leaf_total
+        _, stats_df = compute_grapevine_supported_indices(
+            cube, eval_mask=eval_mask, tolerance_nm=float(tol_nm), savi_l=float(savi_l)
+        )
+    else:
+        eval_mask = None
+        stats_df = analysis["full_index_stats_df"]
+
+    fig_idx, axes_idx = plt.subplots(1, 5, figsize=(18.0, 3.8), dpi=130)
+    for ax, idx_name in zip(axes_idx, GRAPEVINE_SUPPORTED_INDICES):
+        idx_res = index_results.get(idx_name)
+        if idx_res is None or not idx_res.is_available or idx_res.index_map is None:
+            ax.set_title(f"{idx_name}\nUnavailable", fontsize=9)
+            ax.axis("off")
+            continue
+        arr = idx_res.index_map
+        vmin, vmax = (-0.25, 0.25) if idx_name == "PRI" else (-0.2, 0.9)
+        cmap_name = "RdBu_r" if idx_name == "PRI" else "RdYlGn"
+        im = ax.imshow(arr, cmap=cmap_name, vmin=vmin, vmax=vmax, origin="upper")
+        wls_txt = "/".join(
+            f"{sel.selected_wavelength:.0f}"
+            for sel in idx_res.band_selections.values()
+            if sel.selected_wavelength is not None
+        )
+        ax.set_title(f"{idx_name} ({wls_txt} nm)", fontsize=9)
+        ax.set_xticks([0, 255, 511])
+        ax.set_yticks([0, 255, 511])
+        plt.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+    fig_idx.tight_layout()
+    st.pyplot(fig_idx, width="stretch")
+    plt.close(fig_idx)
+
+    st.markdown(f"**Descriptive Statistics (`{stats_scope}`):**")
+    st.dataframe(stats_df, width="stretch", hide_index=True)
+
+    # -------------------------------------------------------------------------
+    # D. Spectral Analysis (Pixel / Region Reflectance Explorer)
+    # -------------------------------------------------------------------------
+    st.markdown("---")
+    st.subheader("D. Spectral Reflectance Explorer (204 Bands)")
+
+    spec_mode = st.radio(
+        "Selection Mode:",
+        options=["Single Pixel (col, row)", "Rectangular Region"],
+        horizontal=True,
+        key="gv_spec_mode",
+    )
+    sc1, sc2, sc3 = st.columns([1, 1, 2])
+    if spec_mode.startswith("Single Pixel"):
+        with sc1:
+            sel_col = st.slider("Column (x):", 0, cube.width - 1, cube.width // 2, key="gv_pix_col")
+        with sc2:
+            sel_row = st.slider("Row (y):", 0, cube.height - 1, cube.height // 2, key="gv_pix_row")
+        r0, r1, c0, c1 = sel_row, sel_row + 1, sel_col, sel_col + 1
+    else:
+        with sc1:
+            c0 = st.slider("Col Start:", 0, cube.width - 10, 180, key="gv_roi_c0")
+            c1 = st.slider("Col End:", c0 + 1, cube.width, min(c0 + 40, cube.width), key="gv_roi_c1")
+        with sc2:
+            r0 = st.slider("Row Start:", 0, cube.height - 10, 180, key="gv_roi_r0")
+            r1 = st.slider("Row End:", r0 + 1, cube.height, min(r0 + 40, cube.height), key="gv_roi_r1")
+
+    spec_data = None
+    spec_err = None
+    try:
+        spec_data = extract_grapevine_spectrum(cube, r0, r1, c0, c1)
+    except Exception as exc:
+        spec_err = str(exc)
+
+    sp_col_l, sp_col_r = st.columns([1, 2])
+    with sp_col_l:
+        fig_loc, ax_loc = plt.subplots(figsize=(4.4, 4.4), dpi=130)
+        ax_loc.imshow(rgb, origin="upper")
+        if spec_mode.startswith("Single Pixel"):
+            ax_loc.plot(c0, r0, marker="+", color="#00ffff", markersize=14, markeredgewidth=2)
+            ax_loc.set_title(f"Selected Pixel (col={c0}, row={r0})", fontsize=9)
+        else:
+            rect = Rectangle((c0, r0), c1 - c0, r1 - r0, linewidth=2, edgecolor="#00ffff", facecolor="none")
+            ax_loc.add_patch(rect)
+            ax_loc.set_title(f"ROI cols [{c0}, {c1}), rows [{r0}, {r1})", fontsize=9)
+        ax_loc.set_xticks([0, 255, 511])
+        ax_loc.set_yticks([0, 255, 511])
+        st.pyplot(fig_loc, width="stretch")
+        plt.close(fig_loc)
+
+    with sp_col_r:
+        if spec_err:
+            st.error(f"❌ {spec_err}")
+        elif spec_data is not None:
+            wls = spec_data["wavelengths"]
+            unit = spec_data["wavelength_unit"]
+            mean_sp = spec_data["mean_spectrum"]
+            fig_sp, ax_sp = plt.subplots(figsize=(8.0, 4.4), dpi=130)
+            ax_sp.axvspan(float(wls[0]), 406.0, color="#fef3c7", alpha=0.5, label="Low-SNR blue edge (<406 nm)")
+            ax_sp.axvspan(985.0, float(wls[-1]), color="#fef3c7", alpha=0.5, label="Low-SNR NIR edge (>=985 nm)")
+            if spec_data["mode"] == "single_pixel":
+                class_id = int(inc_res.label_map[r0, c0])
+                ax_sp.plot(wls, mean_sp, color="#15803d", linewidth=2.0, label=f"Pixel ({c0}, {r0}) Reflectance")
+                ax_sp.set_title(
+                    f"Single-Pixel Reflectance Spectrum — ({c0}, {r0}) [Class {class_id}]",
+                    fontsize=10,
+                    fontweight="bold",
+                )
+            else:
+                ax_sp.fill_between(
+                    wls,
+                    spec_data["q25_spectrum"],
+                    spec_data["q75_spectrum"],
+                    color="#22c55e",
+                    alpha=0.22,
+                    label="IQR (25th–75th pct)",
+                )
+                ax_sp.plot(
+                    wls,
+                    mean_sp,
+                    color="#15803d",
+                    linewidth=2.0,
+                    label=f"Region Mean ({spec_data['finite_pixel_count']:,} px)",
+                )
+                ax_sp.set_title(
+                    f"Region Reflectance Spectrum — cols [{c0}, {c1}), rows [{r0}, {r1})",
+                    fontsize=10,
+                    fontweight="bold",
+                )
+            ax_sp.axhline(1.0, color="#94a3b8", linestyle=":", linewidth=1.0, label="Reflectance = 1.0 (unclipped)")
+            ax_sp.set_xlabel(f"Wavelength ({unit})")
+            ax_sp.set_ylabel("Calibrated Reflectance (dimensionless ratio)")
+            ax_sp.grid(True, linestyle="--", alpha=0.35)
+            ax_sp.legend(fontsize=8, loc="upper left")
+            st.pyplot(fig_sp, width="stretch")
+            plt.close(fig_sp)
+
+    # -------------------------------------------------------------------------
+    # E. Summary & Processing Provenance
+    # -------------------------------------------------------------------------
+    st.markdown("---")
+    st.subheader("E. Mask Summary, Comparison & Provenance")
+
+    s1, s2, s3, s4 = st.columns(4)
+    s1.metric(
+        "Conservative Leaf (Task 7E)",
+        f"{cons_res.stats['candidate_leaf_total_pct']:.2f}%",
+        f"{cons_res.stats['candidate_leaf_total_pixels']:,} px",
+    )
+    s2.metric(
+        "Inclusive Leaf (Task 7E-R2)",
+        f"{inc_res.stats['inclusive_leaf_total_pct']:.2f}%",
+        f"+{inc_res.stats['recovered_pixels']:,} recovered px",
+    )
+    s3.metric(
+        "Internal Shadow Candidate (6)",
+        f"{inc_res.stats['internal_shadow_candidate_pct']:.2f}%",
+        f"{inc_res.stats['internal_shadow_candidate_pixels']:,} px",
+    )
+    s4.metric(
+        "Calibration Puck (1)",
+        f"{inc_res.stats['calibration_puck_pct']:.2f}%",
+        f"{inc_res.stats['calibration_puck_pixels']:,} px",
+    )
+
+    st.markdown("**Mask Pixel Counts, Percentages & Conservative vs. Inclusive Differences:**")
+    st.dataframe(analysis["mask_comparison_df"], width="stretch", hide_index=True)
+
+    cfg_info = GrapevineRadiometricConfig()
+    meta_rows = [
+        {"Field": "Dataset DOI", "Value": GRAPEVINE_DATASET_DOI},
+        {"Field": "Sample Directory / File", "Value": f"{entry.directory_name}/{entry.relative_directory}/{entry.dat_filename}"},
+        {"Field": "Acquisition / Collection Date", "Value": f"{entry.acquisition_date} (collected {entry.collection_date})"},
+        {"Field": "Cube Dimensions & Format", "Value": f"{cube.height} × {cube.width} × {cube.bands} | {cube.cube.dtype} | ENVI BIL"},
+        {"Field": "Wavelength Grid", "Value": f"{cube.wavelengths[0]:.2f}–{cube.wavelengths[-1]:.2f} {cube.wavelength_unit} (actual 204 bands)"},
+        {"Field": "Calibration & Illumination", "Value": f"{cfg_info.calibration_standard} | {cfg_info.illumination_setup}"},
+        {"Field": "MD5 Verified (.dat / .hdr)", "Value": f"{entry.dat_md5} / {entry.hdr_md5}"},
+        {"Field": "Leaf-Level Dualex (Chl / Flav / NBI)", "Value": f"{entry.dualex_chl:.2f} / {entry.dualex_flav:.2f} / {entry.dualex_nbi:.2f} (not pixel truth)"},
+        {"Field": "Supported vs. Unsupported Indices", "Value": "Active: NDVI, NDRE, GNDVI, SAVI, PRI | Omitted: NDWI (1240 nm)"},
+    ]
+    with st.expander("📄 Dataset Metadata & Processing Provenance", expanded=True):
+        st.dataframe(pd.DataFrame(meta_rows), width="stretch", hide_index=True)
+
+
 # -----------------------------------------------------------------------------
 # Main Application Flow
 # -----------------------------------------------------------------------------
 def main():
     render_header()
     render_scientific_notice()
+
+    app_mode = st.radio(
+        "Select Workflow Mode:",
+        options=[
+            "Grapevine Leaf Hyperspectral POC (DOI: 10.57745/WW7TY7)",
+            "Generic Hyperspectral Cube & Archived Dataset Tools (Tasks 2–6)",
+        ],
+        index=0,
+        horizontal=True,
+        key="main_app_workflow_mode",
+    )
+
+    if app_mode.startswith("Grapevine"):
+        render_grapevine_poc_dashboard()
+        return
 
     # Step 1: Ingestion
     st.subheader("📥 1. Hyperspectral Image Ingestion (TASK 2)")

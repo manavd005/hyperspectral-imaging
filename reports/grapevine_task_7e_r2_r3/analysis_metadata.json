@@ -1,0 +1,14 @@
+{
+  "task": "Task 7E-R2-R3",
+  "timestamp_utc": "2026-12-09T04:52:43.005198+00:00",
+  "python_version": "3.13.1",
+  "platform": "macOS-12.7.6-x86_64-i386-64bit-Mach-O",
+  "fix_location": "src/datasets/grapevine_leaf_analysis.py:build_grapevine_candidate_leaf_mask",
+  "tests": {
+    "conservative_leaf_analysis": "10 passed",
+    "inclusive_leaf_analysis": "10 passed",
+    "all_grapevine_tests": "41 passed",
+    "full_pytest_ra": "180 passed, 0 failed, 0 skipped, 10 warnings (103.92s)"
+  },
+  "eight_cube_parity": "8/8 exact np.array_equal match with Task 7E and Task 7E-R2 masks"
+}

@@ -1,6 +1,6 @@
-# HyperCrop Health Intelligence — Core Runtime & Test Dependencies
+# HyperCrop Health Intelligence — Core Scientific, Web API & ML Dependencies
 # Tested on Python 3.13.1 (macOS); minimum supported Python >= 3.10
-# For exact tested versions, see requirements-lock.txt
+# For pinned scientific versions see requirements-lock.txt, and FastAPI additions in backend/requirements.txt
 
 numpy>=1.24.0,<3.0
 scipy>=1.10.0
@@ -12,4 +12,9 @@ streamlit>=1.30.0
 pandas>=2.0.0
 scikit-learn>=1.3.0
 scikit-image>=0.21.0
+joblib>=1.3.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.0.0
+httpx>=0.27.0
 pytest>=7.4.0

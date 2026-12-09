@@ -252,3 +252,154 @@ def test_sequential_inclusive_analysis_generates_isolated_outputs_and_preserves_
     assert (ndwi_rows["status"] == "Unavailable").all()
     assert _file_md5(bin_p) == dat_md5_before
     assert _file_md5(hdr_p) == hdr_md5_before
+
+
+def _make_clean_finite_audit_cube() -> HyperspectralCube:
+    """Build a 64x64x204 scene with a large uniform leaf core, inclusive lobe, shadow, glare, and puck."""
+    wls = REAL_SPECIM_IQ_204_WLS.copy()
+    arr = np.full((64, 64, 204), 0.10, dtype=np.float32)
+    arr[:, :, wls >= 700.0] = 0.125
+
+    # Uniform conservative leaf core [8:36, 14:42]
+    arr[8:36, 14:42, wls < 500.0] = 0.07
+    arr[8:36, 14:42, (wls >= 500.0) & (wls < 600.0)] = 0.17
+    arr[8:36, 14:42, (wls >= 600.0) & (wls < 700.0)] = 0.07
+    arr[8:36, 14:42, (wls >= 700.0) & (wls < 730.0)] = 0.30
+    arr[8:36, 14:42, wls >= 730.0] = 0.65
+
+    # Inclusive extension lobe [12:24, 10:14] attached along left margin
+    arr[12:24, 10:14, wls < 500.0] = 0.07
+    arr[12:24, 10:14, (wls >= 500.0) & (wls < 600.0)] = 0.14
+    arr[12:24, 10:14, (wls >= 600.0) & (wls < 700.0)] = 0.20
+    arr[12:24, 10:14, (wls >= 700.0) & (wls < 730.0)] = 0.35
+    arr[12:24, 10:14, wls >= 730.0] = 0.48
+
+    # Enclosed internal shadow patch [27:32, 30:35]
+    arr[27:32, 30:35, wls < 700.0] = 0.01
+    arr[27:32, 30:35, (wls >= 700.0) & (wls < 730.0)] = 0.04
+    arr[27:32, 30:35, wls >= 730.0] = 0.11
+
+    # Multi-band specular glare patch [10:13, 35:39]
+    arr[10:13, 35:39, (wls >= 750.0) & (wls < 970.0)] = 1.12
+
+    # Calibration puck [46:58, 46:58]
+    arr[46:58, 46:58, :] = 0.98
+
+    arr.setflags(write=False)
+    return HyperspectralCube(cube=arr, wavelengths=wls, wavelength_unit="nm")
+
+
+@pytest.mark.parametrize(
+    ("scenario", "rows", "cols", "band_idx", "fill_value", "expected_region"),
+    [
+        ("A_1x1_nan_conservative_core", slice(18, 19), slice(22, 23), 91, np.nan, "conservative"),
+        ("B_1x1_posinf_conservative_core", slice(18, 19), slice(22, 23), 136, np.inf, "conservative"),
+        ("C_1x1_neginf_conservative_core", slice(18, 19), slice(22, 23), 18, -np.inf, "conservative"),
+        ("D_2x2_nan_conservative_core", slice(18, 20), slice(22, 24), 91, np.nan, "conservative"),
+        ("E_2x2_inf_conservative_core", slice(18, 20), slice(22, 24), 136, np.inf, "conservative"),
+        ("F_3x3_nan_conservative_core", slice(17, 20), slice(21, 24), 91, np.nan, "conservative"),
+        ("G_1x1_nan_conservative_boundary", slice(8, 9), slice(22, 23), 52, np.nan, "boundary"),
+        ("H_1x1_inf_inclusive_extension", slice(18, 19), slice(11, 12), 105, np.inf, "extension"),
+    ],
+)
+def test_inclusive_and_conservative_finite_pixel_integrity_scenarios(
+    scenario: str,
+    rows: slice,
+    cols: slice,
+    band_idx: int,
+    fill_value: float,
+    expected_region: str,
+):
+    """Task 7E-R2-R3: verify Scenarios A–H independently keep invalid pixels out of leaf masks."""
+    clean_cube = _make_clean_finite_audit_cube()
+    base_cfg = GrapevineMaskConfig(min_leaf_component_pixels=50, min_puck_component_pixels=20)
+    inc_cfg = GrapevineInclusiveMaskConfig(conservative_config=base_cfg)
+
+    clean_cons = build_grapevine_candidate_leaf_mask(clean_cube, config=base_cfg)
+    clean_inc = build_grapevine_inclusive_candidate_leaf_mask(clean_cube, config=inc_cfg)
+
+    arr = clean_cube.cube.copy()
+    arr[rows, cols, band_idx] = fill_value
+    arr.setflags(write=False)
+    corrupt_cube = HyperspectralCube(
+        cube=arr, wavelengths=clean_cube.wavelengths, wavelength_unit="nm"
+    )
+
+    # 1. Independently verify invalid values exist in the synthetic cube
+    injected = corrupt_cube.cube[rows, cols, band_idx]
+    if np.isnan(fill_value):
+        assert np.all(np.isnan(injected)), scenario
+    elif fill_value > 0:
+        assert np.all(np.isposinf(injected)), scenario
+    else:
+        assert np.all(np.isneginf(injected)), scenario
+
+    raw_before = corrupt_cube.cube.tobytes()
+    cons_res = build_grapevine_candidate_leaf_mask(corrupt_cube, config=base_cfg)
+    inc_res1 = build_grapevine_inclusive_candidate_leaf_mask(corrupt_cube, config=inc_cfg)
+    inc_res2 = build_grapevine_inclusive_candidate_leaf_mask(corrupt_cube, config=inc_cfg)
+
+    # Determinism, immutability, exclusivity & baseline alignment
+    np.testing.assert_array_equal(inc_res1.label_map, inc_res2.label_map)
+    np.testing.assert_array_equal(inc_res1.conservative_leaf_total, cons_res.candidate_leaf_total)
+    cons_res.verify_exclusivity_and_coverage()
+    inc_res1.verify_exclusivity_and_coverage()
+    assert corrupt_cube.cube.flags.writeable is False
+    assert corrupt_cube.cube.tobytes() == raw_before
+
+    invalid_mask = np.zeros((64, 64), dtype=bool)
+    invalid_mask[rows, cols] = True
+
+    # Confirm the baseline region was genuinely leaf before corruption
+    if expected_region == "conservative":
+        assert np.all(clean_cons.candidate_leaf[invalid_mask]), scenario
+        assert np.all(clean_inc.conservative_candidate_leaf[invalid_mask]), scenario
+    elif expected_region == "extension":
+        assert np.all(clean_inc.inclusive_leaf_extension[invalid_mask]), scenario
+
+    # 2. Invalid pixels NEVER enter conservative or inclusive leaf, glare, shadow, or background
+    assert not np.any(cons_res.candidate_leaf_total[invalid_mask]), scenario
+    assert not np.any(cons_res.candidate_leaf[invalid_mask]), scenario
+    assert not np.any(cons_res.potential_specular_glare[invalid_mask]), scenario
+    assert np.all(cons_res.uncertain[invalid_mask]), scenario
+    assert np.all(cons_res.label_map[invalid_mask] == 2), scenario
+
+    assert not np.any(inc_res1.inclusive_leaf_total[invalid_mask]), scenario
+    assert not np.any(inc_res1.conservative_candidate_leaf[invalid_mask]), scenario
+    assert not np.any(inc_res1.inclusive_leaf_extension[invalid_mask]), scenario
+    assert not np.any(inc_res1.potential_specular_glare[invalid_mask]), scenario
+    assert not np.any(inc_res1.internal_shadow_candidate[invalid_mask]), scenario
+    assert not np.any(inc_res1.background[invalid_mask]), scenario
+    assert np.all(inc_res1.uncertain[invalid_mask]), scenario
+    assert np.all(inc_res1.label_map[invalid_mask] == 2), scenario
+
+    # 3. For 3x3 NaN block (F), explicitly verify all four corners
+    if scenario == "F_3x3_nan_conservative_core":
+        for cr, cc in ((17, 21), (17, 23), (19, 21), (19, 23)):
+            assert cons_res.uncertain[cr, cc] and not cons_res.candidate_leaf_total[cr, cc]
+            assert inc_res1.uncertain[cr, cc] and not inc_res1.inclusive_leaf_total[cr, cc]
+
+    # 4. Valid neighboring pixels remain preserved
+    r0, r1 = rows.start, rows.stop
+    c0, c1 = cols.start, cols.stop
+    ring = np.zeros((64, 64), dtype=bool)
+    ring[r0 - 1 : r1 + 1, c0 - 1 : c1 + 1] = True
+    ring &= ~invalid_mask
+    if expected_region == "conservative":
+        assert np.all(cons_res.label_map[ring] == 3), scenario
+        assert np.all(inc_res1.label_map[ring] == 3), scenario
+    elif expected_region == "extension":
+        assert np.all(inc_res1.label_map[ring] == 4), scenario
+    elif expected_region == "boundary":
+        assert inc_res1.label_map[9, 22] == 3
+        assert inc_res1.label_map[8, 21] == 3
+        assert inc_res1.label_map[8, 23] == 3
+
+    # 5. Unrelated classes (puck, internal shadow, glare, background) remain unchanged
+    np.testing.assert_array_equal(inc_res1.calibration_puck, clean_inc.calibration_puck)
+    np.testing.assert_array_equal(inc_res1.internal_shadow_candidate, clean_inc.internal_shadow_candidate)
+    np.testing.assert_array_equal(inc_res1.potential_specular_glare, clean_inc.potential_specular_glare)
+    np.testing.assert_array_equal(inc_res1.background, clean_inc.background)
+    if expected_region != "extension":
+        np.testing.assert_array_equal(inc_res1.inclusive_leaf_extension, clean_inc.inclusive_leaf_extension)
+

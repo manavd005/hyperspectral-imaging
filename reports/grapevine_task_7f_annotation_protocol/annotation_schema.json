@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HyperCrop Grapevine Visible Leaf Boundary Annotation",
+  "description": "Pixel-coordinate (column, row) manual polygon annotations for visible leaf/non-leaf/ambiguous regions on Specim IQ 512x512 reflectance cubes. Not a disease or pixel lesion ground-truth format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_version",
+    "dataset_doi",
+    "sample_id",
+    "directory_name",
+    "region_id",
+    "image_dimensions",
+    "region_bounds",
+    "coordinate_system",
+    "annotator_id",
+    "annotation_date",
+    "notes",
+    "polygons"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "protocol_version": {
+      "type": "string",
+      "const": "7F-1.0"
+    },
+    "dataset_doi": {
+      "type": "string",
+      "const": "10.57745/WW7TY7"
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "directory_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image_dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "height",
+        "width"
+      ],
+      "properties": {
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "region_bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row_start",
+        "row_end",
+        "col_start",
+        "col_end"
+      ],
+      "properties": {
+        "row_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "col_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "col_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "coordinate_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order",
+        "origin",
+        "units",
+        "grid_reference"
+      ],
+      "properties": {
+        "order": {
+          "type": "string",
+          "const": "column_row"
+        },
+        "origin": {
+          "type": "string",
+          "const": "top_left"
+        },
+        "units": {
+          "type": "string",
+          "const": "pixel"
+        },
+        "grid_reference": {
+          "type": "string",
+          "const": "original_cube"
+        }
+      }
+    },
+    "annotator_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "annotation_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "polygons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "polygon_id",
+          "category",
+          "exterior"
+        ],
+        "properties": {
+          "polygon_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "leaf",
+              "non_leaf",
+              "ambiguous"
+            ]
+          },
+          "exterior": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "holes": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "7F-1.0",
+  "dataset_doi": "10.57745/WW7TY7",
+  "sample_id": "Fdga11",
+  "directory_name": "2020-09-10_075",
+  "region_id": "Fdga11_R01",
+  "image_dimensions": {
+    "height": 512,
+    "width": 512
+  },
+  "region_bounds": {
+    "row_start": 190,
+    "row_end": 300,
+    "col_start": 155,
+    "col_end": 265
+  },
+  "coordinate_system": {
+    "order": "column_row",
+    "origin": "top_left",
+    "units": "pixel",
+    "grid_reference": "original_cube"
+  },
+  "annotator_id": "",
+  "annotation_date": "",
+  "notes": "Heavy glossy specular glare across folded Rabastens blade | Expected difficulty: Medium-High: intense surface glare highlights within leaf blade",
+  "polygons": []
+}

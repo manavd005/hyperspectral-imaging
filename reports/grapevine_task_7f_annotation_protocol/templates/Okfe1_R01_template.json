@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "7F-1.0",
+  "dataset_doi": "10.57745/WW7TY7",
+  "sample_id": "Okfe1",
+  "directory_name": "2020-09-10_038",
+  "region_id": "Okfe1_R01",
+  "image_dimensions": {
+    "height": 512,
+    "width": 512
+  },
+  "region_bounds": {
+    "row_start": 145,
+    "row_end": 255,
+    "col_start": 120,
+    "col_end": 230
+  },
+  "coordinate_system": {
+    "order": "column_row",
+    "origin": "top_left",
+    "units": "pixel",
+    "grid_reference": "original_cube"
+  },
+  "annotator_id": "",
+  "annotation_date": "",
+  "notes": "Healthy Fer interior, localized sheen, and deep left sinus | Expected difficulty: Low-Medium: trace deep Fer sinus indentations accurately",
+  "polygons": []
+}

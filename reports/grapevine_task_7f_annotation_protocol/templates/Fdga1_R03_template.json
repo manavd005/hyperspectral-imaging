@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "7F-1.0",
+  "dataset_doi": "10.57745/WW7TY7",
+  "sample_id": "Fdga1",
+  "directory_name": "2020-09-10_003",
+  "region_id": "Fdga1_R03",
+  "image_dimensions": {
+    "height": 512,
+    "width": 512
+  },
+  "region_bounds": {
+    "row_start": 180,
+    "row_end": 280,
+    "col_start": 25,
+    "col_end": 135
+  },
+  "coordinate_system": {
+    "order": "column_row",
+    "origin": "top_left",
+    "units": "pixel",
+    "grid_reference": "original_cube"
+  },
+  "annotator_id": "",
+  "annotation_date": "",
+  "notes": "Calibration puck, dark holder ring, tray, and left leaf margin | Expected difficulty: Medium: dark matte puck holder adjacent to dark background tray",
+  "polygons": []
+}

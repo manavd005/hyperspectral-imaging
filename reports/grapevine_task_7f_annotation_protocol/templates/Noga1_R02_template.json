@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "7F-1.0",
+  "dataset_doi": "10.57745/WW7TY7",
+  "sample_id": "Noga1",
+  "directory_name": "2020-09-10_018",
+  "region_id": "Noga1_R02",
+  "image_dimensions": {
+    "height": 512,
+    "width": 512
+  },
+  "region_bounds": {
+    "row_start": 270,
+    "row_end": 380,
+    "col_start": 205,
+    "col_end": 315
+  },
+  "coordinate_system": {
+    "order": "column_row",
+    "origin": "top_left",
+    "units": "pixel",
+    "grid_reference": "original_cube"
+  },
+  "annotator_id": "",
+  "annotation_date": "",
+  "notes": "Internal dark fold shadow next to discoloured lower leaf lobes | Expected difficulty: High: distinguish dark internal fold shadow from red lamina and cast shadow",
+  "polygons": []
+}

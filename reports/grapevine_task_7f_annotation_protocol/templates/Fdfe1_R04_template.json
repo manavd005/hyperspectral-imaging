@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "7F-1.0",
+  "dataset_doi": "10.57745/WW7TY7",
+  "sample_id": "Fdfe1",
+  "directory_name": "2020-09-10_028",
+  "region_id": "Fdfe1_R04",
+  "image_dimensions": {
+    "height": 512,
+    "width": 512
+  },
+  "region_bounds": {
+    "row_start": 290,
+    "row_end": 395,
+    "col_start": 175,
+    "col_end": 285
+  },
+  "coordinate_system": {
+    "order": "column_row",
+    "origin": "top_left",
+    "units": "pixel",
+    "grid_reference": "original_cube"
+  },
+  "annotator_id": "",
+  "annotation_date": "",
+  "notes": "Lower Fer tip and bottom-tray halogen illumination gradient | Expected difficulty: Medium: halogen-lit tray brightness requires careful margin tracing",
+  "polygons": []
+}

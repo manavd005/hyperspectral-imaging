@@ -1,124 +1,159 @@
 # HyperCrop Health Intelligence
 
-A modular, scientifically guarded Python and Streamlit platform for agricultural hyperspectral cube ingestion, quality diagnostics, preprocessing, wavelength-aware vegetation indexing, leakage-safe feature engineering, and reproducible Wheat Septoria (`doi:10.57745/WVP0FJ`) dataset auditing and reconstruction.
+**Hyperspectral Drone Image Analysis for Crop Health Assessment and Stress Mapping**
 
-> [!IMPORTANT]
-> **Current Scientific Status (`Task 6.6B-R1` Complete):** Supervised disease classification (including HybridSN / pixel-level disease ML) remains **`NO-GO`** pending resolution of horizontal ROI crop provenance (`PARTIALLY_VERIFIED`), physical cross-date leaf tracking (`L1/L2/L3`), `Spectralon SRS99` radiometric reflectance calibration (`Raw DN` on disk), and dated symptom/severity labels. See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) and [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+A scientifically guarded agricultural hyperspectral imaging (`HSI`) platform built with **React + Vite + TypeScript + Tailwind CSS**, **FastAPI**, and a modular **Python** hyperspectral processing core (`src/`), with the original **Streamlit** workbench (`app.py`) preserved alongside it.
+
+> [!NOTE]
+> **New to this repository?** Read **[docs/DEVELOPER_HANDOVER.md](docs/DEVELOPER_HANDOVER.md)** for complete architecture notes, fresh-machine setup, exact dataset reconstruction paths, API documentation, model reproduction steps, and troubleshooting.
 
 ---
 
-## Key Features
+## Core Platform Capabilities
 
-- **Standardized Hyperspectral Cube Model (`src/data/`):** Unified `(height, width, bands)` in-memory representation (`HyperspectralCube`), ascending nanometer wavelength vectors, strict RGB-format rejection (`.jpg`/`.png` previews never loaded as cubes), multiband/folder GeoTIFF ingestion, and zero-copy `np.memmap` ENVI `.hdr` + `.hyspex` BIL/BIP/BSQ loader preserving `uint16` `Raw DN` and `data_ignore_value`.
-- **Quality Inspection & Preprocessing (`src/preprocessing/`):** Four-axis inspection (spatial, spectral, numerical, per-band noise), categorized health validation (`ERROR`/`WARNING`/`VALID`), bad-band detection, 1D spectral Savitzky-Golay smoothing (zero spatial blurring), mathematical scaling explicitly separated from physical reflectance, and provenance tracking.
-- **Wavelength-Aware Vegetation Analysis (`src/vegetation/`):** Nearest-band selection within configurable nanometer tolerances, safe zero-division `NDVI`, `NDRE`, `GNDVI`, `SAVI`, `PRI`, `NDWI`, canopy thresholding + `scikit-image` morphological cleanup, and 1:1 coordinate preservation.
-- **Leakage-Safe Feature Engineering (`src/features/`):** Summary statistics, first/second non-uniform derivatives, red-edge slope & REIP, feature-matrix alignment verification (`validate_feature_matrix`), and `LeakageFreePCATransformer` (`fit_on_train_only` / `global_exploratory`).
-- **Dataset Governance & Audits (`src/datasets/`, `diagnostics/`):** `Data_description.csv` + `VNIR_data.csv` + `SWIR_data.csv` parser, byte-level ENVI + binary zero-line + null-byte CSV auditing, disjoint fitting-vs-validation leaf landmark registration (`PARTIALLY_VERIFIED` safety gates), multi-date biological identity & calibration auditing, group/pot-aware leakage-resistant splitting (`SplitStrategy`), and reproducible ZIP64 streaming acquisition (`scripts/reconstruct_dataset.py`).
-- **Interactive Workbench (`app.py`):** 5-section Streamlit UI covering ingestion, inspection/preprocessing, vegetation indexing, feature engineering, and dataset/split auditing.
+HyperCrop separates three domain-specific workflows backed by separate datasets and radiometric policies (never mixing scales or claiming a universal cross-crop classifier):
+
+1. **UAV Field Monitoring — UAVINE Korinthos Vineyard (`doi:10.5281/zenodo.24440224`)**
+   - Memory-mapped loading of georectified Specim AFX-10 flight lines (`2594 × 2444 × 224` bands, `397.67–1003.82 nm`, `3 cm/px` in UTM Zone 34N).
+   - True-color RGB & Color Infrared (CIR) composites, zero-border swath masking, optical NDVI canopy-density tiers, radiance-ratio maps (`NDVI`, `NDRE`, `GNDVI`, `PRI`; `SAVI` and `1240 nm` `NDWI` excluded), and interactive UTM patch spectral extraction.
+
+2. **Grapevine Leaf-Level Research Explorer (`doi:10.57745/WW7TY7`)**
+   - MD5-authenticated loading of `8` Specim IQ surface reflectance cubes (`512 × 512 × 204` non-uniform bands across `397.32–1003.58 nm`, `Spectralon SRS-40-010`).
+   - 5-class conservative vs. 7-class inclusive leaf segmentation separating unclipped (`>1.0`) specular glare ridges, internal folds, and outer uncertainty from core/chlorotic foliage.
+   - Supported reflectance indices (`NDVI`, `NDRE`, `GNDVI`, `SAVI`, `PRI`; `1240 nm` `NDWI` omitted) plus interactive pixel and rectangular ROI 204-band spectral plotting.
+
+3. **Machine Learning & Disease Detection — Wageningen UAV Potato (`doi:10.4121/ff427e5c-d454-4d03-a090-d504329e3cb3`)**
+   - Supervised spatial-spectral classification of **pre-localized plant bounding boxes** (`HLT`, `BLD`, `PVY`) across masked `120 × 120 × 20` hyperspectral tiles (`420–970 nm`, `1,100`-tile stratified subset, zero-overlap spatial Folds `0–4`).
+   - Committed trained artifacts (`models/potato_disease_dl_artifact.joblib`, `models/potato_disease_metadata.json`) with live Fold 4 tile inference and per-box 20-band inspection.
+   - Includes a compact **Crop Water-Stress Assessment** note documenting that no water-stress ML classifier is trained because raw Pearl Millet cubes (`HSI-PearlMillet-WaterStress`) require institutional IIT Hyderabad TiHAN approval.
+
+4. **5-Step Guided Analysis Workflow (`New Analysis`)**
+   - Step-by-step interactive workflow across local UAVINE and Grapevine datasets with configuration guards, live backend execution, session caching, fullscreen zoomable visualizations, and `Cmd+K` / `Ctrl+K` Command Palette navigation.
 
 ---
 
 ## Technology Stack
 
-- **Language:** Python `>= 3.10` (reference macOS `Python 3.13.1`; current suite verified on Windows `Python 3.13.1`)
-- **Scientific & Spectral Computing:** `numpy`, `scipy`, `pandas`, `rasterio`, `tifffile`, `scikit-image`, `scikit-learn`, `matplotlib`, `Pillow`
-- **Interactive UI:** `streamlit`
-- **Testing:** `pytest` (`139` automated tests passing on Windows `Python 3.13.1`)
+- **Frontend:** React `19`, TypeScript `5.7`, Vite `6`, Tailwind CSS `v4`, `lucide-react`
+- **Backend API:** FastAPI, Uvicorn, Pydantic v2 (`backend/main.py`)
+- **Scientific & ML Core (`Python >= 3.10`, `3.13.1` verified):** `numpy`, `scipy`, `pandas`, `scikit-learn`, `scikit-image`, `joblib`, `rasterio`, `tifffile`, `matplotlib`, `Pillow`
+- **Legacy Workbench & Testing:** `streamlit`, `pytest`
 
 ---
 
-## Repository Structure
+## Architecture Overview
 
 ```text
-├── app.py                              # Streamlit interactive workbench (5 workflow sections)
-├── data/
-│   └── dataset_manifest.json           # Machine-readable Wheat Septoria manifest (6 acquisitions + metadata)
-├── docs/                               # Architecture, setup, reconstruction, methodology, status & history
-├── diagnostics/                        # Reproducible scientific, ROI, multidate & provenance audits + scripts
-├── scripts/
-│   └── reconstruct_dataset.py          # Portable CLI to reconstruct & validate official acquisitions
-├── sample_data/                        # Lightweight synthetic drone GeoTIFF fixtures (safe to distribute)
-│   ├── multiband_drone_cube.tif        # 7-band cube (450–800 nm)
-│   └── drone_bands/                    # 7 single-band spectral TIFFs
-├── src/
-│   ├── data/                           # Cube representation, TIFF/ENVI loaders, validators, wavelengths
-│   ├── preprocessing/                  # Inspection, quality checks, bad bands, smoothing, normalization, pipeline
-│   ├── vegetation/                     # Dynamic band selection, NDVI/NDRE/GNDVI/SAVI/PRI/NDWI, canopy masking
-│   ├── features/                       # Stats/derivatives, red-edge/REIP, FeatureMatrix, validation, PCA
-│   └── datasets/                       # Schemas, integrity, coordinates, splitting, multidate & reconstruction
-├── tests/                              # 23 automated test suites (139 tests)
-├── .env.example                        # Safe environment variable template
-├── pyproject.toml                      # Project metadata & pytest configuration
-├── requirements.txt                    # Core dependencies
-└── requirements-lock.txt               # Pinned environment versions (macOS reference; installed cleanly on Windows Python 3.13.1)
+React + TypeScript (http://127.0.0.1:5173)
+        │  (/api/* Vite proxy)
+        ▼
+FastAPI Server (backend/main.py, http://127.0.0.1:8000)
+  ├── Bounded 1-cube / 1-flight LRU memory cache
+  ├── src/datasets/   (Grapevine POC, segmentation, UAVINE swath, Wheat Septoria audits)
+  ├── src/vegetation/ (Nearest-wavelength band lookup, NDVI/NDRE/GNDVI/SAVI/PRI, masking)
+  ├── src/preprocessing/ & src/features/ & src/data/ (ENVI/GeoTIFF ingestion, SavGol, PCA)
+  └── src/models/potato_disease.py -> models/potato_disease_dl_artifact.joblib
 ```
+
+Visual architecture diagrams and Streamlit verification screenshots are archived in [reports/final_project_report/diagrams/](reports/final_project_report/diagrams/) and [reports/final_application/screenshots/](reports/final_application/screenshots/).
 
 ---
 
-## Quick Start
+## Quick Start (Fresh Machine)
 
-### 1. Environment Setup (Fresh Machine)
-
-Full platform-specific instructions (macOS, Linux, and Windows PowerShell) live in [docs/SETUP.md](docs/SETUP.md). Quick start (macOS / Linux):
-
+### 1. Clone & Install Python Dependencies
 ```bash
 git clone https://github.com/manavd005/hyperspectral-imaging.git
 cd hyperspectral-imaging
+
 python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 2. Install Frontend Dependencies
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+### 3. Start Backend & Frontend
+Run in two terminals from the repository root:
+
+```bash
+# Terminal 1 — FastAPI Backend (http://127.0.0.1:8000)
 source .venv/bin/activate
-pip install -r requirements-lock.txt
+MPLCONFIGDIR=/tmp/mpl_cache python3 -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
-
-### 2. Run the Automated Test Suite
 
 ```bash
-pytest -v
+# Terminal 2 — React Web App (http://127.0.0.1:5173)
+cd frontend
+npm run dev
 ```
 
-_(Latest verified baseline on Windows Python 3.13.1 `.venv`, Task 6.8B–6.8C: `139 passed, 0 failed, 0 skipped` with 10 advisory `rasterio`/`tifffile` warnings — not failures. Earlier historical macOS verification passed `134` tests; the current `139`-test suite has not been freshly verified on macOS.)_
-
-### 3. Launch the Streamlit Application
-
-```bash
-streamlit run app.py
-```
-
-_(HTTP startup and `sample_data/` end-to-end workflows verified via `streamlit.testing.v1.AppTest`—synthetic fixtures verify software execution only, not biological/disease validity; `streamlit 1.65.0` emits advisory `use_container_width` deprecation warnings, and interactive Chrome browser verification remains incomplete.)_
-
-### 4. Reconstruct Official Wheat Septoria Acquisitions
-
-Large raw `.hyspex` cubes (~`111 GB` total across 6 acquisitions) are intentionally excluded from Git. Reconstruct individual dates/sensors or the full documented inventory directly from [Recherche Data Gouv (`doi:10.57745/WVP0FJ`)](https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/WVP0FJ):
-
-```bash
-# List all 6 documented acquisitions, file IDs, sizes, and MD5 checksums
-python scripts/reconstruct_dataset.py --list
-
-# Reconstruct only metadata CSVs + a single SWIR date (~2.55 GB extracted)
-python scripts/reconstruct_dataset.py --sensor SWIR --date 2021-03-30
-
-# Validate already-reconstructed local acquisitions
-python scripts/reconstruct_dataset.py --all --verify-only
-```
-
-See [docs/DATASET_RECONSTRUCTION.md](docs/DATASET_RECONSTRUCTION.md) for storage budgets, ZIP64 streaming extraction, checksum verification, and external-SSD placement via `WHEAT_SEPTORIA_DATA_DIR`.
+Open **`http://127.0.0.1:5173/`** in your browser. Press **`Cmd+K`** (macOS) or **`Ctrl+K`** (Windows/Linux) anywhere to jump across views or samples.
 
 ---
 
-## Documentation Index
+## Datasets (Excluded from Git)
 
-| Document                                                               | Purpose                                                                     |
-| :--------------------------------------------------------------------- | :-------------------------------------------------------------------------- |
-| [AGENTS.md](AGENTS.md) & [.agents/rules/](.agents/rules/)              | Persistent Antigravity workspace instructions & always-on guardrails        |
-| [docs/ANTIGRAVITY_HANDOFF.md](docs/ANTIGRAVITY_HANDOFF.md)             | Primary 19-section technical handover reference for continuing agents       |
-| [docs/ANTIGRAVITY_FIRST_SESSION.md](docs/ANTIGRAVITY_FIRST_SESSION.md) | Ready-to-paste read-only onboarding prompt for fresh Antigravity sessions   |
-| [docs/SETUP.md](docs/SETUP.md)                                         | Fresh-laptop installation, OS notes, env config, troubleshooting            |
-| [docs/CONTINUATION_GUIDE.md](docs/CONTINUATION_GUIDE.md)               | Concise Day-1 developer onboarding & first-day workflow                     |
-| [docs/DATASET_RECONSTRUCTION.md](docs/DATASET_RECONSTRUCTION.md)       | Official source reconstruction (`doi:10.57745/WVP0FJ`) & manifest inventory |
-| [docs/PROJECT_ARCHITECTURE.md](docs/PROJECT_ARCHITECTURE.md)           | Module interactions, data structures, and Streamlit integration             |
-| [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)                     | ENVI formats, cube shapes, ignore values, CSV schemas, and coords           |
-| [docs/SCIENTIFIC_METHODOLOGY.md](docs/SCIENTIFIC_METHODOLOGY.md)       | Signal-processing, masking, PCA leakage guards, and landmark QC             |
-| [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md)                 | Extending datasets, loaders, features, validation rules, and UI             |
-| [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)                 | Unresolved geometric, calibration, leaf-ID, and label blockers              |
-| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)                       | Readiness matrix (`A–G`), inventory state, and test summary                 |
-| [docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md)                     | Chronological record from Task 1 through Task 6.6B-R1                       |
-| [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md)                               | Safe development priorities and alternative dataset evaluation              |
+Large raw cubes are intentionally excluded via `.gitignore`. Place downloaded datasets in their default paths (or override via `.env` copied from [`.env.example`](.env.example)):
+
+| Dataset | Source / DOI | License | Default Local Path |
+|---|---|---|---|
+| **Grapevine Leaf POC (8 cubes)** | [Recherche Data Gouv (`doi:10.57745/WW7TY7`)](https://entrepot.recherche.data.gouv.fr/citation?persistentId=doi:10.57745/WW7TY7) | Etalab 2.0 / CC BY 4.0 | `datasets/grapevine_poc/` |
+| **UAVINE Korinthos Field Line** | [Zenodo (`doi:10.5281/zenodo.24440224`)](https://doi.org/10.5281/zenodo.24440224) & [uavine](https://github.com/aelsaer/uavine) | CC-BY-4.0 / BSD-3-Clause | `datasets/uav_field_poc/` |
+| **Wageningen UAV Potato (20-band)** | [4TU.ResearchData (`doi:10.4121/ff427e5c-d454-4d03-a090-d504329e3cb3`)](https://doi.org/10.4121/ff427e5c-d454-4d03-a090-d504329e3cb3) | CC BY-NC 4.0 | `datasets/potato_disease_poc/` |
+| **Pearl Millet Water Stress** | [HSI-PearlMillet-WaterStress](https://github.com/sankaraug/HSI-PearlMillet-WaterStress) | Gated (IIT-H TiHAN) | Not distributed (`No ML trained`) |
+
+See [docs/DEVELOPER_HANDOVER.md](docs/DEVELOPER_HANDOVER.md#4-dataset-acquisition-and-setup-guide) for exact folder structures, checksums, and partial-availability behavior.
+
+---
+
+## Potato Disease Classification Results (Held-Out Fold 4)
+
+Evaluated strictly on `1,916` pre-localized, annotated plant bounding boxes across `220` unseen Fold 4 tiles (`band_subset_20b_tiles`, `marker_mask` and `uncertain_mask` excluded):
+
+| Model | Overall Accuracy | Balanced Accuracy | Macro F1 | Weighted F1 |
+|---|---:|---:|---:|---:|
+| **Deep MLP (`126→256→128→64→3`)** | **89.87%** | **79.84%** | **0.7500** | **0.9040** |
+| **Balanced Random Forest (`200` trees)** | **91.44%** | **72.88%** | **0.7543** | **0.9117** |
+
+Reproduce training locally from `datasets/potato_disease_poc/`:
+```bash
+python3 -m scripts.train_potato_disease_model
+```
+
+---
+
+## Scientific Limitations & Guardrails
+
+- **Non-diagnostic screening on Grapevine & UAVINE:** Whole-leaf Grapevine notes, Dualex traits, vegetation indices, and NDVI canopy tiers describe optical spectral properties—not automated disease confirmation or pixel lesion ground truth.
+- **Pre-localized Potato bounding boxes:** The Deep MLP and Balanced Random Forest classify `HLT`, `BLD`, and `PVY` inside already-localized plant bounding boxes and are **not** an end-to-end YOLO box detector.
+- **No Pearl Millet ML model:** Supervised water-stress classification awaits institutional TiHAN access approval.
+- **Sensor spectral bounds:** Gao `NDWI (1240 nm)` is strictly omitted on both Specim IQ (`397.32–1003.58 nm`) and Specim AFX-10 (`397.67–1003.82 nm`).
+- **Wheat Septoria (`doi:10.57745/WVP0FJ`):** Archived read-only (`NO-GO` for supervised ML).
+
+---
+
+## Testing & Verification
+
+```bash
+# Full Python test suite (runs cleanly using synthetic/tmp_path fixtures even without raw cubes)
+MPLCONFIGDIR=/tmp/mpl_cache python3 -m pytest -ra
+
+# Frontend TypeScript check & Vite production bundle
+cd frontend && npm run build
+```
+
+---
+
+## Key Documentation
+
+- **[docs/DEVELOPER_HANDOVER.md](docs/DEVELOPER_HANDOVER.md)** — Complete onboarding, architecture, setup, dataset guide, ML reproduction, API reference, troubleshooting, and contribution workflow.
+- **[AGENTS.md](AGENTS.md)** & **[.agents/rules/](.agents/rules/)** — Persistent Antigravity project context and scientific safeguards.
+- **[WEB_APP_README.md](WEB_APP_README.md)** — Focused React + FastAPI quick reference.
+- **[docs/SCIENTIFIC_METHODOLOGY.md](docs/SCIENTIFIC_METHODOLOGY.md)** & **[docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)** — Detailed radiometric, geometric, and anti-leakage rules.

@@ -214,8 +214,8 @@ def build_grapevine_candidate_leaf_mask(
             closing_radius=cfg.closing_radius,
             min_component_size=min_leaf_px,
         )
-        # Ensure morphology never bleeds into calibration_puck
-        candidate_leaf_total = candidate_leaf_total & (~calibration_puck)
+        # Ensure morphology never bleeds into calibration_puck or reintroduces non-finite pixels
+        candidate_leaf_total = candidate_leaf_total & finite_core & (~calibration_puck)
     else:
         candidate_leaf_total = leaf_spectral
 

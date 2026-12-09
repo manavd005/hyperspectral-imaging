@@ -2,66 +2,61 @@
 
 ## 1. Project Identity & Objective
 
-**HyperCrop Health Intelligence** is a scientifically guarded Python and Streamlit framework for agricultural hyperspectral imaging (`HSI`): standardized `(height, width, bands)` cube ingestion, quality/anomaly diagnostics, non-destructive signal preprocessing, wavelength-aware vegetation indexing, leakage-safe feature engineering, and dataset auditing/reconstruction for Wheat Septoria (`doi:10.57745/WVP0FJ`).
+**HyperCrop Health Intelligence** (*Hyperspectral Drone Image Analysis for Crop Health Assessment and Stress Mapping*) is a scientifically guarded Python and Streamlit framework for agricultural hyperspectral imaging (`HSI`): standardized `(height, width, bands)` cube ingestion, quality/anomaly diagnostics, non-destructive signal preprocessing, wavelength-aware vegetation indexing, leaf-level mask/spectral analysis, and strict dataset governance.
 
-- **Current Completed Milestone:** **Task 6.6B-R1** (plus GitHub handover, pinned lockfile, and reproducible dataset manifest).
-- **Overall Supervised Disease ML Status:** **`NO-GO`** on the Wheat Septoria dataset until coordinate registration, physical leaf identity, radiometric calibration, and dated symptom labels are resolved (or a better-documented calibrated dataset is selected).
+- **Active Target Domain (Since Task 7A):** Grapevine Leaf Hyperspectral POC (`doi:10.57745/WW7TY7`, Specim IQ `512 × 512 × 204` `float32` calibrated reflectance cubes across `397.32–1003.58 nm`, `8` approved samples from `2020-09-10`).
+- **Prior Phase Archived (`NO-GO` Preserved):** Wheat Septoria (`doi:10.57745/WVP0FJ`, Tasks `6.1–6.6B-R1`) remains **`NO-GO`** for supervised disease ML due to unverified coordinates/leaf IDs/calibration/symptom labels.
+- **Last Confirmed Completed Task:** **Task 7E-R2-R2 — Targeted Leakage, Connectivity, and Non-Finite Pixel Audit** (Final Decision: **`CONDITIONAL ACCEPTANCE`**).
+- **Next Authorized Task (Await User Approval & Prompt):** **Task 7E-R2-R3 — Post-Morphological Finite-Pixel Integrity Fix** (guard against `morph_closing(disk(1))` reintroducing core `NaN`/`Inf` pixels into leaf masks + independent synthetic regression tests).
+- **Overall Supervised Disease ML Status:** **`NO-GO`** on both Grapevine POC (`8` samples, no pixel lesion masks) and Wheat Septoria.
 
 ---
 
 ## 2. Main Technologies & Architecture
 
-- **Stack:** Python `>=3.10` (`3.13.1` tested), `numpy`, `scipy`, `pandas`, `rasterio`, `tifffile`, `scikit-image`, `scikit-learn`, `matplotlib`, `Pillow`, `streamlit`, `pytest`.
-- **Layered Architecture (`src/`):**
-  - `src/data/` — `HyperspectralCube`, GeoTIFF/band-folder loader, zero-copy `np.memmap` ENVI `.hdr`/`.hyspex` BIL/BIP/BSQ loader, validators, wavelength parser.
+- **Stack:** Python `>=3.10` (`3.13.1` verified on macOS and Windows), `numpy`, `pandas`, `scipy`, `scikit-image`, `scikit-learn`, `rasterio`, `tifffile`, `matplotlib`, `Pillow`, `streamlit`, `pytest`.
+- **Core Pipeline (`src/`):**
+  - `src/data/` — `HyperspectralCube`, GeoTIFF/band-folder loader, ENVI `.hdr`/`.dat`/`.hyspex` BIL/BIP/BSQ loader (`load_envi_cube`, `load_envi_cube_from_handle`), validators, wavelength parser.
   - `src/preprocessing/` — Inspection, categorized quality checks, bad-band masking, spectral-only `axis=2` Savitzky-Golay smoothing, numerical scaling (`NormalizationMethod`), `PreprocessingPipeline`.
-  - `src/vegetation/` — Dynamic nearest-wavelength selection, safe spectral indices (`NDVI`, `NDRE`, `GNDVI`, `SAVI`, `PRI`, `NDWI`), NDVI canopy masking + morphology + `[row, col]` coordinate extraction.
-  - `src/features/` — Per-pixel summary/non-uniform derivative stats, red-edge slope & REIP, `FeatureMatrix`, alignment/collinearity validation, `LeakageFreePCATransformer`.
-  - `src/datasets/` — Metadata schemas, group-aware splitting (`SplitStrategy`), Wheat Septoria integrity/disjoint-landmark QC/multi-date audits, Eschikon schema stub, and ZIP64 streaming acquisition (`wheat_septoria_reconstruct.py` + `scripts/reconstruct_dataset.py`).
-  - `app.py` — 5-section interactive Streamlit workbench (`sample_data/` fixtures built-in).
-  - `diagnostics/` & `data/dataset_manifest.json` — Evidence audits and machine-readable reconstruction manifest.
+  - `src/vegetation/` — Dynamic nearest-wavelength selection (`find_nearest_band`, `extract_band_by_wavelength`), safe spectral indices (`NDVI`, `NDRE`, `GNDVI`, `SAVI`, `PRI`, `NDWI`), `refine_mask_morphology` & canopy masking (`masking.py`).
+  - `src/features/` — Per-pixel summary/non-uniform derivative stats, red-edge slope & REIP, `FeatureMatrix`, validation, `LeakageFreePCATransformer`.
+  - `src/datasets/` — Generic schemas/splitting, Grapevine POC stack (`grapevine.py`, `grapevine_quality.py`, `grapevine_leaf_analysis.py`, `grapevine_inclusive_leaf_analysis.py`), Wheat Septoria (`wheat_septoria*.py`, `wheat_septoria_reconstruct.py`), and `eschikon.py`.
+  - `scripts/` — Grapevine CLI runners (`assess_grapevine_quality.py`, `analyze_grapevine_leaf_spectra.py`, `analyze_grapevine_inclusive_leaf_spectra.py`) & Wheat Septoria reconstruction CLI (`reconstruct_dataset.py`).
+  - `app.py` — 5-section Streamlit UI (`sample_data/` fixtures built-in).
+  - `reports/` & `diagnostics/` — Task 7D–7E-R2-R2 Grapevine audit reports/figures (`reports/grapevine_task_7*`) and Task 6.x Wheat Septoria audits (`diagnostics/`).
 
 ---
 
 ## 3. Mandatory Reading Before Any Significant Work
 
-Read these files in full or relevant scope before proposing changes or writing code:
-
-1. [`docs/ANTIGRAVITY_HANDOFF.md`](docs/ANTIGRAVITY_HANDOFF.md) — Primary technical handover across all modules, tests, audits, and workflows.
-2. [`docs/PROJECT_HISTORY.md`](docs/PROJECT_HISTORY.md) — Chronological engineering log (Task 1 through Task 6.6B-R1).
-3. [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) — Current readiness matrix (`A–G`) and test/inventory snapshot.
-4. [`docs/SCIENTIFIC_METHODOLOGY.md`](docs/SCIENTIFIC_METHODOLOGY.md) — Signal-processing guarantees, disjoint landmark QC, and epistemic guardrails.
-5. [`docs/DATASET_RECONSTRUCTION.md`](docs/DATASET_RECONSTRUCTION.md) — Official source (`doi:10.57745/WVP0FJ`), storage footprints, and CLI reconstruction workflow.
-6. [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) — Authorized immediate priorities and prohibited premature ML work.
-
-Additional references: [`README.md`](README.md), [`docs/PROJECT_ARCHITECTURE.md`](docs/PROJECT_ARCHITECTURE.md), [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md), [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md), [`docs/DEVELOPMENT_GUIDE.md`](docs/DEVELOPMENT_GUIDE.md), [`docs/SETUP.md`](docs/SETUP.md), [`docs/ANTIGRAVITY_FIRST_SESSION.md`](docs/ANTIGRAVITY_FIRST_SESSION.md).
+1. [`docs/ANTIGRAVITY_HANDOFF.md`](docs/ANTIGRAVITY_HANDOFF.md) — Current primary handover covering Grapevine POC (`Tasks 7A–7E-R2-R2`), frozen vs inclusive masks, unresolved non-finite defect, and prior Wheat Septoria modules.
+2. [`docs/research/TASK_7A_DATASET_RESEARCH.md`](docs/research/TASK_7A_DATASET_RESEARCH.md) — Alternative dataset selection rationale promoting Grapevine (`doi:10.57745/WW7TY7`).
+3. [`reports/grapevine_task_7e_r2_r2_audit/TASK_7E_R2_R2_TARGETED_AUDIT.md`](reports/grapevine_task_7e_r2_r2_audit/TASK_7E_R2_R2_TARGETED_AUDIT.md) — Latest audit findings (`CONDITIONAL ACCEPTANCE`) and exact next defect (`Task 7E-R2-R3`).
+4. [`docs/SCIENTIFIC_METHODOLOGY.md`](docs/SCIENTIFIC_METHODOLOGY.md) & [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) — Radiometric, geometric, anti-leakage, and biological guardrails.
+5. [`docs/PROJECT_HISTORY.md`](docs/PROJECT_HISTORY.md) & [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) — Historical Task 1–6.8C baseline context *(note: general README/status docs still contain Task 6.x framing and await a separate doc sync)*.
 
 ---
 
-## 4. Documented Dataset Inventory
+## 4. Documented Dataset Inventories
 
-Large `.hyspex` binaries (`~110.97 GB` uncompressed across 6 local acquisitions) are excluded from Git and live under `$WHEAT_SEPTORIA_DATA_DIR` (default `minor project data/`). Use `python scripts/reconstruct_dataset.py --list` or `sample_data/` synthetic GeoTIFFs on fresh laptops:
-
-- `20210311VNIR` (`-1 dpi`, `55.58 GB`, `82/96` clean baseline) & `20210311SWIR` (`-1 dpi`, `6.81 GB`, `93/96` clean baseline)
-- `20210320SWIR` (`8 dpi`, `5.11 GB`, `72/72` clean) & `20210324SWIR` (`12 dpi`, `4.26 GB`, `60/60` clean)
-- `20210324VNIR` (`12 dpi`, `36.66 GB`, `60/60` clean — acquired via ZIP64 streaming in Task 6.6B-R1)
-- `20210330SWIR` (`18 dpi`, `2.55 GB`, `36/36` clean)
-- Metadata CSVs (`dataverse_files/Data annotation/`): `Data_description.csv`, `VNIR_data.csv`, `SWIR_data.csv`.
+- **Active Grapevine POC (`datasets/grapevine_poc/`, `~1.59 GiB`, excluded via `/datasets/`):** `8` approved Specim IQ `REFLECTANCE_2020-09-10_*.{dat,hdr}` cubes (`Fdga1`, `Okga1`, `Noga1`, `Fdfe1`, `Okfe1`, `Nofe1`, `Fdga11`, `Okga6`) MD5-authenticated via `GRAPEVINE_POC_SAMPLE_MANIFEST`. Technical/descriptive POC only—no supervised classification.
+- **Archived Wheat Septoria (`$WHEAT_SEPTORIA_DATA_DIR`, default `minor project data/`, `~110.97 GB`, excluded):** `6` baseline/post-inoculation acquisitions (`20210311VNIR/SWIR`, `20210320SWIR`, `20210324VNIR/SWIR`, `20210330SWIR`); preserved read-only.
 
 ---
 
-## 5. Scientific Limitations & Mandatory Safeguards
+## 5. Active Scientific & Segmentation Rules
 
-1. **Genuine Hyperspectral Data Only:** Reject `.jpg`/`.png` RGB previews (`validate_file_path` / `load_envi_cube`); never treat visual previews as spectral cubes.
-2. **Raw DN != Reflectance:** `.hyspex` cubes store dark-subtracted detector counts (`uint16`), not calibrated physical reflectance; never invent calibration coefficients or relabel normalized cubes as reflectance.
-3. **Coordinate Provenance Is `PARTIALLY_VERIFIED`:** Missing MATLAB crop offsets keep `labelled_pixel_export_allowed = False`. Never promote registration status to `VERIFIED` or bypass disjoint landmark QC gates.
-4. **Physical Leaf Identity & Symptom Labels Unverified:** `0/276` leaves have verified physical `L1/L2/L3` cross-date tracking; zero per-date symptom severity scores or pixel lesion masks exist; static treatment (`Infected`/`Non-infected`) is not a pixel lesion label; vegetation indices alone do not diagnose disease.
-5. **No Premature Supervised Disease ML & No Leakage:** Do **not** train leaf/pixel disease classifiers or HybridSN on Wheat Septoria until blockers are resolved. Always split datasets by `pot_id`/`plant_id`/`source_image_id` and fit PCA strictly on training partitions.
+1. **No Supervised ML on 8-Cube POC:** Leaf-level diagnoses and Dualex traits are not pixel-level disease masks or severity scores; do not train disease classifiers.
+2. **Preserve Both Mask Pipelines & Mutually-Exclusive 7 Classes:** Keep [`src/datasets/grapevine_leaf_analysis.py`](src/datasets/grapevine_leaf_analysis.py) (frozen conservative baseline `{0..4}`) and [`src/datasets/grapevine_inclusive_leaf_analysis.py`](src/datasets/grapevine_inclusive_leaf_analysis.py) (`{0: background, 1: calibration_puck, 2: uncertain, 3: conservative_candidate_leaf, 4: inclusive_leaf_extension, 5: potential_specular_glare, 6: internal_shadow_candidate}`).
+3. **Strict Spectral & Edge Handling:** Preserve non-uniform `204`-band Specim IQ wavelengths (`397.32–1003.58 nm`); never substitute `np.linspace()`, never silently clip reflectance `> 1.0`, keep glare & internal shadows separate from uncertain/background, and keep Gao `NDWI` (`1240 nm`) `UNAVAILABLE`.
+4. **Known Deferred Defect (`Task 7E-R2-R3`):** Morphological `closing(disk(1))` currently reintroduces interior `1x1`/`2x2`/corner `NaN`/`Inf` pixels into the conservative core before R2. Do NOT fix unprompted; await explicit Task `7E-R2-R3` authorization.
+5. **General HSI Guardrails:** Genuine HSI cubes only (no `.jpg`/`.png` RGB), `Raw DN != Reflectance`, never fabricate calibration or leaf IDs, and enforce group-aware leakage-free splits.
 
 ---
 
-## 6. Data-Integrity & Development Workflow Rules
+## 6. Collaboration & Development Workflow
 
-- **Inspect Existing Code First:** Always inspect relevant `src/`, `tests/`, and `app.py` implementations before designing or editing code; preserve completed working modules unless fixing a verified bug.
-- **Data Integrity:** Never modify, overwrite, or delete original downloaded datasets or metadata CSVs (`SWIR_data.csv` upstream swaps are audited, not edited). Never auto-download large archives during app startup; keep staging cleanup, checksum/storage gates (`--min-reserve-gb`), and `.gitignore` exclusions intact.
-- **Scoped Verification Loop:** Work sequentially in scoped tasks. Add/update self-contained unit tests (no 111 GB dependency in `pytest`), review diffs and test outputs, verify each task passes completely before moving to the next, and never report unverified success.
+The developer drives work via scoped Antigravity task prompts followed by critical review (`ACCEPT` / `CONDITIONAL ACCEPTANCE` / `REJECT`):
+- Inspect existing code before changing it; preserve frozen APIs unless explicitly authorized.
+- Add self-contained synthetic / `tmp_path` regression tests (`pytest -ra` must run without raw cubes).
+- Never delete/modify original datasets or `reports/` outputs, and never commit/push changes or start the next task without explicit authorization.

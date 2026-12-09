@@ -1,0 +1,9 @@
+image_id,directory_name,cons_leaf_total_px,cons_glare_px,cons_puck_px,cons_uncertain_px,cons_background_px,cons_exact_match_task_7e,inc_leaf_total_px,inc_recovered_px,inc_internal_shadow_px,inc_exact_match_task_7e_r2
+Fdga1,2020-09-10_003,69052,2657,2528,5920,184644,True,69318,266,0,True
+Okga1,2020-09-10_013,59948,612,2534,2916,196746,True,59972,24,591,True
+Noga1,2020-09-10_018,66966,124,2696,7745,184737,True,69972,3006,710,True
+Fdfe1,2020-09-10_028,31482,4,2700,4808,223154,True,31511,29,1,True
+Okfe1,2020-09-10_038,33593,54,2652,2957,222942,True,33595,2,7,True
+Nofe1,2020-09-10_043,30374,0,2762,2717,226291,True,31463,1089,0,True
+Fdga11,2020-09-10_075,32296,4870,2374,7112,220362,True,32599,303,20,True
+Okga6,2020-09-10_084,35203,827,2398,2776,221767,True,35440,237,5,True

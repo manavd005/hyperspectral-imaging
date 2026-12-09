@@ -1,0 +1,9 @@
+scenario,injected_pixel_count,cons_leaf_count,cons_uncertain_count,inc_leaf_count,inc_uncertain_count,passed
+A_1x1_nan_conservative_core,1,0,1,0,1,True
+B_1x1_posinf_conservative_core,1,0,1,0,1,True
+C_1x1_neginf_conservative_core,1,0,1,0,1,True
+D_2x2_nan_conservative_core,4,0,4,0,4,True
+E_2x2_inf_conservative_core,4,0,4,0,4,True
+F_3x3_nan_conservative_core,9,0,9,0,9,True
+G_1x1_nan_conservative_boundary,1,0,1,0,1,True
+H_1x1_inf_inclusive_extension,1,0,1,0,1,True

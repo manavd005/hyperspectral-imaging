@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "7F-1.0",
+  "dataset_doi": "10.57745/WW7TY7",
+  "sample_id": "Okga6",
+  "directory_name": "2020-09-10_084",
+  "region_id": "Okga6_R02",
+  "image_dimensions": {
+    "height": 512,
+    "width": 512
+  },
+  "region_bounds": {
+    "row_start": 160,
+    "row_end": 270,
+    "col_start": 60,
+    "col_end": 170
+  },
+  "coordinate_system": {
+    "order": "column_row",
+    "origin": "top_left",
+    "units": "pixel",
+    "grid_reference": "original_cube"
+  },
+  "annotator_id": "",
+  "annotation_date": "",
+  "notes": "Petiole-base necrotic/red spots and near-puck margin | Expected difficulty: High: heterogeneous petiole-base spots near tray and puck edge",
+  "polygons": []
+}

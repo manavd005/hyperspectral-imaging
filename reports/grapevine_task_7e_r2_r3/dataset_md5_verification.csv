@@ -1,0 +1,9 @@
+image_id,directory_name,dat_bytes,hdr_bytes,dat_md5_matches_manifest,hdr_md5_matches_manifest,dat_md5_unchanged_after,hdr_md5_unchanged_after,non_finite_voxels_in_cube
+Fdga1,2020-09-10_003,213909504,2007,True,True,True,True,0
+Okga1,2020-09-10_013,213909504,2007,True,True,True,True,0
+Noga1,2020-09-10_018,213909504,2007,True,True,True,True,0
+Fdfe1,2020-09-10_028,213909504,2007,True,True,True,True,0
+Okfe1,2020-09-10_038,213909504,2007,True,True,True,True,0
+Nofe1,2020-09-10_043,213909504,2007,True,True,True,True,0
+Fdga11,2020-09-10_075,213909504,2007,True,True,True,True,0
+Okga6,2020-09-10_084,213909504,2007,True,True,True,True,0

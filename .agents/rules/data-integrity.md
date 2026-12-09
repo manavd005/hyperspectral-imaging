@@ -1,16 +1,14 @@
 ---
 trigger: always_on
-description: Dataset preservation, storage-budget protection, archive validation, and GitHub safety rules.
+description: Raw dataset preservation (Grapevine & Wheat Septoria), checksum gating, staging, and Git exclusion rules.
 ---
 
 # Data Integrity & Storage Protection Rules
 
-1. **Preserve Original Hyperspectral Datasets:** Treat downloaded `.hdr`, `.hyspex`, `.jpg`, `_leaf*.csv`, and `dataverse_files/Data annotation/*.csv` files as immutable raw artifacts (including upstream metadata anomalies like `SWIR_data.csv` `G/D` swaps).
-2. **Never Overwrite Source Files:** Never rename, edit, re-encode, or silently patch original dataset files on disk. Derived manifests, QC CSVs, and validation JSONs must go into separate `acquisition_manifests/` or `diagnostics/` outputs.
-3. **Validate Archives and Extracted Data:** All reconstructed archives must pass official Dataverse metadata verification, wire-stream `MD5` checksum verification, ZIP64 per-entry `CRC32` + uncompressed-byte checks, path-traversal guards, `audit_wheat_septoria_integrity`, and representative `load_envi_cube` shape/dtype/wavelength checks.
-4. **Use Staging Directories and Safe Commits:** Stream and verify archive contents into isolated `_staging_<id>/` temporary folders first, committing atomically into the destination directory only after extraction and integrity validation succeed.
-5. **Protect Storage Limits:** Always run filesystem-level free-space checks (`--min-reserve-gb` >= `5.0 GB`, or project-authorized reserve) via `check_storage_budget()` before downloading or extracting large hyperspectral archives; abort immediately if storage margins fail.
-6. **Never Download Data Automatically During Normal Application Startup:** Opening the workspace, importing `src/`, running `pytest`, or launching `streamlit run app.py` must remain read-only/local and never initiate network downloads (`doi:10.57745/WVP0FJ` acquisitions happen only via explicit user-approved CLI/script execution).
-7. **Keep Large Datasets Out of GitHub:** Never commit `minor project data/`, `Hyperspectral_image/`, `.hyspex`, `.bil`/`.bip`/`.bsq`, `.zip`, `.mat`, `.env`, keys, or multi-megabyte binary artifacts. Verify `.gitignore` and `git status` before staging/pushing.
-8. **Preserve Provenance and Manifests:** Keep `data/dataset_manifest.json`, `acquisition_manifests/`, and diagnostic audit reports synchronized when validated acquisitions or storage roots (`WHEAT_SEPTORIA_DATA_DIR`) change, without introducing machine-specific home paths into committed code.
-9. **Never Delete Local Data Without Explicit Authorization:** Never run destructive removals against existing `20210311VNIR/`, `20210311SWIR/`, `20210320SWIR/`, `20210324SWIR/`, `20210324VNIR/`, `20210330SWIR/`, `dataverse_files/`, or `diagnostics/` outputs unless explicitly authorized by the developer.
+1. **Preserve Original Hyperspectral Datasets:** Treat downloaded Grapevine `datasets/grapevine_poc/` (`.dat`/`.hdr`) and Wheat Septoria `minor project data/` (`.hdr`, `.hyspex`, `.jpg`, `_leaf*.csv`, metadata CSVs) as immutable raw artifacts.
+2. **Never Overwrite or Mutate Source Files:** Keep original cubes read-only (`use_memmap=False` isolated loading or verified read-only memmap snapshots). Never rename, clip, re-encode, or modify existing cubes or validated `reports/` / `diagnostics/` artifacts unless explicitly instructed.
+3. **Mandatory Official Manifest & MD5 Authentication:** Load verified Grapevine reflectance only via `verify_and_load_grapevine_reflectance_cube()` matching the 8 `GRAPEVINE_POC_SAMPLE_MANIFEST` file IDs (`doi:10.57745/WW7TY7`) and MD5 digests; validate Wheat Septoria archives via official `doi:10.57745/WVP0FJ` MD5/CRC32/ENVI checks.
+4. **Safe Staging & Free-Space Protection:** Check available disk space (`>= 5.0 GB` preferred margin via `shutil.disk_usage()`) before downloads; stage partial transfers cleanly before atomic move and never silently overwrite an existing file that fails verification.
+5. **No Automatic Network Downloads at Startup:** Opening the workspace, importing `src/`, running `pytest`, or launching `streamlit run app.py` must stay offline/read-only and never initiate dataset downloads.
+6. **Keep Raw Data Out of GitHub:** Never commit `datasets/grapevine_poc/`, `minor project data/`, `.dat`/`.hyspex`/`.bil`/`.zip`/`.mat` binaries, `.env`, or secrets. Verify `git check-ignore` and `git ls-files datasets/` cleanly exclude raw cubes.
+7. **Never Delete Local Data Uninvited:** Never delete existing `datasets/grapevine_poc/`, `minor project data/`, `reports/`, or `diagnostics/` outputs without explicit developer authorization.

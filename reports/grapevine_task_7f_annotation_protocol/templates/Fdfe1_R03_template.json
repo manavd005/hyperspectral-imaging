@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "7F-1.0",
+  "dataset_doi": "10.57745/WW7TY7",
+  "sample_id": "Fdfe1",
+  "directory_name": "2020-09-10_028",
+  "region_id": "Fdfe1_R03",
+  "image_dimensions": {
+    "height": 512,
+    "width": 512
+  },
+  "region_bounds": {
+    "row_start": 185,
+    "row_end": 285,
+    "col_start": 50,
+    "col_end": 160
+  },
+  "coordinate_system": {
+    "order": "column_row",
+    "origin": "top_left",
+    "units": "pixel",
+    "grid_reference": "original_cube"
+  },
+  "annotator_id": "",
+  "annotation_date": "",
+  "notes": "Calibration puck and left Fer petiole/margin area | Expected difficulty: Low-Medium: clean separation across tray gap",
+  "polygons": []
+}

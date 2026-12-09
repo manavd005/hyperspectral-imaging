@@ -216,3 +216,82 @@ def test_sequential_leaf_analysis_preserves_source_files(
 
     assert _file_md5(bin_p) == dat_md5_before
     assert _file_md5(hdr_p) == hdr_md5_before
+
+
+@pytest.mark.parametrize(
+    ("case_id", "rows", "cols", "band_idx", "fill_value"),
+    [
+        ("A_1x1_nan_core", slice(14, 15), slice(14, 15), 91, np.nan),
+        ("B_1x1_posinf_core", slice(14, 15), slice(14, 15), 136, np.inf),
+        ("C_1x1_neginf_core", slice(14, 15), slice(14, 15), 91, -np.inf),
+        ("D_2x2_nan_core", slice(14, 16), slice(14, 16), 91, np.nan),
+        ("E_2x2_inf_core", slice(14, 16), slice(14, 16), 136, np.inf),
+        ("F_3x3_nan_core", slice(14, 17), slice(14, 17), 91, np.nan),
+        ("G_1x1_nan_boundary", slice(6, 7), slice(16, 17), 18, np.nan),
+    ],
+)
+def test_conservative_mask_post_closing_rejects_non_finite_core_and_boundary_pixels(
+    case_id: str,
+    rows: slice,
+    cols: slice,
+    band_idx: int,
+    fill_value: float,
+):
+    """Task 7E-R2-R3: morphological closing must never reintroduce NaN/Inf into conservative leaf."""
+    clean_cube = _make_synthetic_scene_cube()
+    cfg = GrapevineMaskConfig(min_leaf_component_pixels=50, min_puck_component_pixels=20)
+    clean_res = build_grapevine_candidate_leaf_mask(clean_cube, config=cfg)
+
+    arr = clean_cube.cube.copy()
+    arr[rows, cols, band_idx] = fill_value
+    arr.setflags(write=False)
+    corrupt_cube = HyperspectralCube(
+        cube=arr, wavelengths=clean_cube.wavelengths, wavelength_unit="nm"
+    )
+
+    # Confirm intended non-finite values exist in the synthetic cube
+    injected_patch = corrupt_cube.cube[rows, cols, band_idx]
+    if np.isnan(fill_value):
+        assert np.all(np.isnan(injected_patch)), case_id
+    elif fill_value > 0:
+        assert np.all(np.isposinf(injected_patch)), case_id
+    else:
+        assert np.all(np.isneginf(injected_patch)), case_id
+
+    raw_before = corrupt_cube.cube.tobytes()
+    res = build_grapevine_candidate_leaf_mask(corrupt_cube, config=cfg)
+    res.verify_exclusivity_and_coverage()
+    assert corrupt_cube.cube.flags.writeable is False
+    assert corrupt_cube.cube.tobytes() == raw_before
+
+    invalid_mask = np.zeros((48, 48), dtype=bool)
+    invalid_mask[rows, cols] = True
+
+    # Invalid pixels must NEVER enter conservative leaf or glare; must route to uncertain (label 2)
+    assert not np.any(res.candidate_leaf_total[invalid_mask]), case_id
+    assert not np.any(res.candidate_leaf[invalid_mask]), case_id
+    assert not np.any(res.potential_specular_glare[invalid_mask]), case_id
+    assert np.all(res.uncertain[invalid_mask]), case_id
+    assert np.all(res.label_map[invalid_mask] == 2), case_id
+
+    # Explicitly verify all 4 corners for 3x3 NaN core block (F)
+    if case_id == "F_3x3_nan_core":
+        for cr, cc in ((14, 14), (14, 16), (16, 14), (16, 16)):
+            assert res.uncertain[cr, cc] and not res.candidate_leaf_total[cr, cc]
+
+    # Immediate valid interior neighbors remain preserved in conservative leaf
+    if case_id != "G_1x1_nan_boundary":
+        r0, r1 = rows.start, rows.stop
+        c0, c1 = cols.start, cols.stop
+        ring_mask = np.zeros((48, 48), dtype=bool)
+        ring_mask[r0 - 1 : r1 + 1, c0 - 1 : c1 + 1] = True
+        ring_mask &= ~invalid_mask
+        assert np.all(res.candidate_leaf[ring_mask]), case_id
+        assert np.all(clean_res.candidate_leaf[ring_mask]), case_id
+    else:
+        assert res.candidate_leaf[7, 16] and res.candidate_leaf[6, 15] and res.candidate_leaf[6, 17]
+
+    # Unrelated calibration puck & background classifications remain untouched
+    np.testing.assert_array_equal(res.calibration_puck, clean_res.calibration_puck)
+    np.testing.assert_array_equal(res.background, clean_res.background)
+    np.testing.assert_array_equal(res.potential_specular_glare, clean_res.potential_specular_glare)

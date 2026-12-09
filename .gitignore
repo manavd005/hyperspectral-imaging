@@ -10,6 +10,7 @@ minor project data/20210330SWIR/
 minor project data/20210324VNIR/
 minor project data/_staging_*/
 minor project data/_tmp_*/
+datasets/
 /datasets/
 
 # Exploratory legacy sandbox folder containing hsi_env venv & .mat cubes
@@ -54,6 +55,11 @@ build/
 .ruff_cache/
 .coverage
 htmlcov/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
 
 # ==============================================================================
 # Secrets, Credentials & Local Environment Configuration

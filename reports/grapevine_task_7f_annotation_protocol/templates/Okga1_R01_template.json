@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "7F-1.0",
+  "dataset_doi": "10.57745/WW7TY7",
+  "sample_id": "Okga1",
+  "directory_name": "2020-09-10_013",
+  "region_id": "Okga1_R01",
+  "image_dimensions": {
+    "height": 512,
+    "width": 512
+  },
+  "region_bounds": {
+    "row_start": 80,
+    "row_end": 190,
+    "col_start": 200,
+    "col_end": 310
+  },
+  "coordinate_system": {
+    "order": "column_row",
+    "origin": "top_left",
+    "units": "pixel",
+    "grid_reference": "original_cube"
+  },
+  "annotator_id": "",
+  "annotation_date": "",
+  "notes": "Healthy upper Gamay blade interior with mild specular ridges | Expected difficulty: Low-Medium: separate healthy specular highlight on green lamina as leaf",
+  "polygons": []
+}
