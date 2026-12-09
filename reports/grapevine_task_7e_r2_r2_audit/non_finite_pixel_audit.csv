@@ -1,0 +1,8 @@
+case_name,non_finite_pixel_count,conservative_reintroduced_count,inclusive_reintroduced_count,retained_uncertain_count,internal_shadow_count,background_count,valid_neighbor_count,valid_neighbors_kept_in_inclusive_leaf,reintroduced_into_leaf,defect_mechanism
+1_single_nan_conservative_core,1,1,1,0,0,0,8,8,True,Task 7E closing(disk(1)) bridges 1-px gap in conservative core
+2_single_inf_conservative_core,1,1,1,0,0,0,8,8,True,Task 7E closing(disk(1)) bridges 1-px gap in conservative core
+3a_2x2_nan_conservative_core,4,4,4,0,0,0,12,12,True,Partial corner closing
+3b_3x3_nan_conservative_core,9,4,4,5,0,0,16,16,True,Partial corner closing
+3c_2x2_nan_extension_hole,4,0,0,4,0,0,12,12,False,None (kept uncertain; >=2x2 or boundary/extension not bridged)
+4a_single_nan_conservative_boundary,1,0,0,1,0,0,5,5,False,None (kept uncertain; >=2x2 or boundary/extension not bridged)
+4b_single_nan_extension_margin,1,0,0,1,0,0,5,5,False,None (kept uncertain; >=2x2 or boundary/extension not bridged)

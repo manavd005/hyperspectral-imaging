@@ -10,9 +10,10 @@ and acquisition metadata without fabricating missing fields or reading JPG previ
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 import re
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, BinaryIO, Dict, Optional, Tuple
 
 import numpy as np
 
@@ -47,6 +48,7 @@ class EnviHeader:
     byte_order: int = 0
     wavelengths: Optional[np.ndarray] = None
     wavelength_units: str = "nm"
+    wavelength_units_explicit: Optional[str] = None
     data_ignore_value: Optional[float] = None
     default_bands: Optional[Tuple[int, ...]] = None
     acquisition_date: Optional[str] = None
@@ -160,14 +162,8 @@ def _try_int(val: Optional[str]) -> Optional[int]:
         return None
 
 
-def parse_envi_header(hdr_path: str | Path) -> EnviHeader:
-    """Parse an ENVI .hdr file into a structured EnviHeader."""
-    path = Path(hdr_path)
-    if not path.exists() or not path.is_file():
-        raise FileNotFoundError(f"ENVI header file not found: {path}")
-
-    text = path.read_text(encoding="utf-8", errors="replace")
-
+def parse_envi_header_text(text: str, hdr_path: str = "<memory>") -> EnviHeader:
+    """Parse ENVI .hdr ASCII text into a structured EnviHeader without re-reading disk."""
     samples = _try_int(_parse_scalar(text, "samples"))
     lines = _try_int(_parse_scalar(text, "lines"))
     bands = _try_int(_parse_scalar(text, "bands"))
@@ -188,13 +184,13 @@ def parse_envi_header(hdr_path: str | Path) -> EnviHeader:
         if val is None
     ]
     if missing:
-        raise ValueError(f"ENVI header '{path}' missing required field(s): {missing}")
+        raise ValueError(f"ENVI header '{hdr_path}' missing required field(s): {missing}")
 
     assert samples is not None and lines is not None and bands is not None and data_type is not None
     interleave = str(interleave_raw).strip().lower()
     if samples <= 0 or lines <= 0 or bands <= 0:
         raise ValueError(
-            f"ENVI header '{path}' has non-positive dimensions: "
+            f"ENVI header '{hdr_path}' has non-positive dimensions: "
             f"lines={lines}, samples={samples}, bands={bands}"
         )
 
@@ -205,10 +201,10 @@ def parse_envi_header(hdr_path: str | Path) -> EnviHeader:
         try:
             wls = np.array([float(t) for t in tokens], dtype=np.float64)
         except ValueError as exc:
-            raise ValueError(f"Failed to parse numeric wavelengths in '{path}': {exc}") from exc
+            raise ValueError(f"Failed to parse numeric wavelengths in '{hdr_path}': {exc}") from exc
         if len(wls) != bands:
             raise ValueError(
-                f"ENVI header '{path}' wavelength count ({len(wls)}) does not match bands ({bands})."
+                f"ENVI header '{hdr_path}' wavelength count ({len(wls)}) does not match bands ({bands})."
             )
         wavelengths = wls
 
@@ -230,7 +226,9 @@ def parse_envi_header(hdr_path: str | Path) -> EnviHeader:
                 k, v = line.split("=", 1)
                 desc_fields[k.strip().rstrip(":")] = v.strip()
 
-    wl_units = (_parse_scalar(text, "wavelength units") or "nm").strip()
+    wl_units_raw = _parse_scalar(text, "wavelength units")
+    wl_units_explicit = wl_units_raw.strip() if wl_units_raw and wl_units_raw.strip() else None
+    wl_units = wl_units_explicit or "nm"
     ignore_val = _try_float(_parse_scalar(text, "data ignore value"))
     acq_date = _parse_scalar(text, "acquisition date")
     acq_time = _parse_scalar(text, "acquisition start time")
@@ -247,6 +245,7 @@ def parse_envi_header(hdr_path: str | Path) -> EnviHeader:
         "header_offset": 0 if header_offset is None else header_offset,
         "byte_order": 0 if byte_order is None else byte_order,
         "wavelength_units": wl_units,
+        "wavelength_units_explicit": wl_units_explicit,
         "data_ignore_value": ignore_val,
         "acquisition_date": acq_date,
         "acquisition_start_time": acq_time,
@@ -256,7 +255,7 @@ def parse_envi_header(hdr_path: str | Path) -> EnviHeader:
     }
 
     return EnviHeader(
-        hdr_path=str(path),
+        hdr_path=hdr_path,
         samples=samples,
         lines=lines,
         bands=bands,
@@ -266,6 +265,7 @@ def parse_envi_header(hdr_path: str | Path) -> EnviHeader:
         byte_order=0 if byte_order is None else byte_order,
         wavelengths=wavelengths,
         wavelength_units=wl_units,
+        wavelength_units_explicit=wl_units_explicit,
         data_ignore_value=ignore_val,
         default_bands=default_bands,
         acquisition_date=acq_date,
@@ -276,6 +276,16 @@ def parse_envi_header(hdr_path: str | Path) -> EnviHeader:
         description_fields=desc_fields,
         raw_metadata=raw_meta,
     )
+
+
+def parse_envi_header(hdr_path: str | Path) -> EnviHeader:
+    """Parse an ENVI .hdr file into a structured EnviHeader."""
+    path = Path(hdr_path)
+    if not path.exists() or not path.is_file():
+        raise FileNotFoundError(f"ENVI header file not found: {path}")
+
+    text = path.read_text(encoding="utf-8", errors="replace")
+    return parse_envi_header_text(text, hdr_path=str(path))
 
 
 def _memmap_shape_and_axes(hdr: EnviHeader) -> Tuple[Tuple[int, int, int], Tuple[int, int, int]]:
@@ -290,6 +300,32 @@ def _memmap_shape_and_axes(hdr: EnviHeader) -> Tuple[Tuple[int, int, int], Tuple
             f"Unsupported ENVI interleave '{hdr.interleave}'. Supported: {sorted(layout.keys())}."
         )
     return layout[hdr.interleave]
+
+
+def _scan_memmap_zero_lines(
+    mm: np.memmap,
+    hdr: EnviHeader,
+    axes: Tuple[int, int, int],
+) -> Tuple[int, int]:
+    """Scan a read-only memmap for zero-filled scan lines; returns (zero_lines, non_zero_lines)."""
+    if hdr.interleave == "bil":
+        # Fast two-pass BIL scan: check mid-spectrum band per line (1 page/line),
+        # then verify any candidate zero lines across ALL bands (zero false positives).
+        mid_band = hdr.bands // 2
+        non_zero_mask = np.any(mm[:, mid_band, :] != 0, axis=1)
+        cand_zero = np.where(~non_zero_mask)[0]
+        if cand_zero.size > 0:
+            non_zero_mask[cand_zero] = np.any(mm[cand_zero, :, :] != 0, axis=(1, 2))
+    else:
+        cube_view = mm.transpose(axes)
+        non_zero_mask = np.zeros(hdr.lines, dtype=bool)
+        chunk = 128
+        for r0 in range(0, hdr.lines, chunk):
+            r1 = min(hdr.lines, r0 + chunk)
+            non_zero_mask[r0:r1] = np.any(cube_view[r0:r1, :, :] != 0, axis=(1, 2))
+    non_zero_lines = int(np.count_nonzero(non_zero_mask))
+    zero_lines = int(hdr.lines - non_zero_lines)
+    return zero_lines, non_zero_lines
 
 
 def inspect_envi_binary(
@@ -340,23 +376,13 @@ def inspect_envi_binary(
     if scan_zero_lines:
         mm_shape, axes = _memmap_shape_and_axes(hdr)
         mm = np.memmap(path, dtype=hdr.numpy_dtype, mode="r", offset=hdr.header_offset, shape=mm_shape)
-        if hdr.interleave == "bil":
-            # Fast two-pass BIL scan: check mid-spectrum band per line (1 page/line),
-            # then verify any candidate zero lines across ALL bands (zero false positives).
-            mid_band = hdr.bands // 2
-            non_zero_mask = np.any(mm[:, mid_band, :] != 0, axis=1)
-            cand_zero = np.where(~non_zero_mask)[0]
-            if cand_zero.size > 0:
-                non_zero_mask[cand_zero] = np.any(mm[cand_zero, :, :] != 0, axis=(1, 2))
-        else:
-            cube_view = mm.transpose(axes)
-            non_zero_mask = np.zeros(hdr.lines, dtype=bool)
-            chunk = 128
-            for r0 in range(0, hdr.lines, chunk):
-                r1 = min(hdr.lines, r0 + chunk)
-                non_zero_mask[r0:r1] = np.any(cube_view[r0:r1, :, :] != 0, axis=(1, 2))
-        non_zero_lines = int(np.count_nonzero(non_zero_mask))
-        zero_lines = int(hdr.lines - non_zero_lines)
+        try:
+            zero_lines, non_zero_lines = _scan_memmap_zero_lines(mm, hdr, axes)
+        finally:
+            mmap_handle = getattr(mm, "_mmap", None)
+            del mm
+            if mmap_handle is not None:
+                mmap_handle.close()
 
     return BinaryPayloadInspection(
         binary_path=str(path),
@@ -374,19 +400,169 @@ def inspect_envi_binary(
     )
 
 
+def _build_envi_hyperspectral_cube(
+    cube_arr: np.ndarray,
+    bin_path: Path,
+    hdr: EnviHeader,
+    zero_lines_count: int,
+    is_partial_zero: bool,
+    is_all_zero: bool,
+    use_memmap: bool,
+    radiometric_status: Optional[str],
+    radiometric_provenance: Optional[Dict[str, Any]],
+    extra_metadata: Optional[Dict[str, Any]] = None,
+) -> HyperspectralCube:
+    """Assemble standardized HyperspectralCube preserving radiometric policy."""
+    resolved_status = "Raw DN (Digital Numbers; not reflectance)"
+    status_source = "default_envi_raw_dn"
+    if radiometric_status is not None:
+        cleaned_status = str(radiometric_status).strip()
+        if not cleaned_status:
+            raise ValueError("radiometric_status must be a non-empty string when explicitly provided.")
+        resolved_status = cleaned_status
+        status_source = "caller_supplied"
+
+    meta = dict(hdr.raw_metadata)
+    meta.update(
+        {
+            "format": "ENVI",
+            "hdr_path": hdr.hdr_path,
+            "binary_path": str(bin_path),
+            "default_bands": hdr.default_bands,
+            "description_fields": dict(hdr.description_fields),
+            "use_memmap": use_memmap,
+            "zero_lines_count": zero_lines_count,
+            "is_partial_zero": is_partial_zero,
+            "is_all_zero": is_all_zero,
+            "radiometric_status_source": status_source,
+        }
+    )
+    if extra_metadata:
+        meta.update(extra_metadata)
+    if radiometric_provenance is not None:
+        meta["radiometric_provenance"] = dict(radiometric_provenance)
+
+    return HyperspectralCube(
+        cube=cube_arr,
+        wavelengths=hdr.wavelengths.copy() if hdr.wavelengths is not None else None,
+        wavelength_unit=hdr.wavelength_units or "nm",
+        metadata=meta,
+        source=str(bin_path),
+        radiometric_status=resolved_status,
+    )
+
+
+def load_envi_cube_from_handle(
+    binary_handle: BinaryIO,
+    hdr: EnviHeader,
+    binary_path: str | Path,
+    use_memmap: bool = True,
+    reject_all_zero: bool = True,
+    reject_partial_zero: bool = False,
+    radiometric_status: Optional[str] = None,
+    radiometric_provenance: Optional[Dict[str, Any]] = None,
+    read_only: bool = True,
+) -> HyperspectralCube:
+    """Load an ENVI cube directly from an already-opened, pre-verified binary handle and parsed EnviHeader.
+
+    Avoids re-opening the binary or header by path so callers performing prior
+    cryptographic authentication eliminate open-time path-substitution races.
+    """
+    bin_path = Path(binary_path)
+    actual_bytes = int(os.fstat(binary_handle.fileno()).st_size)
+    expected_bytes = hdr.expected_file_bytes
+    if actual_bytes != expected_bytes:
+        raise ValueError(
+            f"Binary size mismatch on open handle for '{bin_path.name}': "
+            f"found {actual_bytes} bytes, expected {expected_bytes} bytes."
+        )
+
+    mm_shape, axes = _memmap_shape_and_axes(hdr)
+    mm = np.memmap(
+        binary_handle,
+        dtype=hdr.numpy_dtype,
+        mode="r",
+        offset=hdr.header_offset,
+        shape=mm_shape,
+    )
+    close_mm = not use_memmap
+    cube_view: Optional[np.ndarray] = None
+    try:
+        zero_lines = 0
+        non_zero_lines = hdr.lines
+        if reject_all_zero or reject_partial_zero:
+            zero_lines, non_zero_lines = _scan_memmap_zero_lines(mm, hdr, axes)
+
+        is_all_zero = non_zero_lines == 0
+        is_partial_zero = 0 < zero_lines < hdr.lines
+
+        if reject_all_zero and is_all_zero:
+            close_mm = True
+            raise ValueError(
+                f"Binary cube '{bin_path.name}' contains an all-zero payload "
+                f"({zero_lines}/{hdr.lines} lines are zero)."
+            )
+        if reject_partial_zero and is_partial_zero:
+            close_mm = True
+            raise ValueError(
+                f"Binary cube '{bin_path.name}' contains partially zero-filled scan lines "
+                f"({zero_lines}/{hdr.lines} lines are zero)."
+            )
+
+        if use_memmap:
+            cube_arr = mm.transpose(axes)
+        else:
+            cube_view = mm.transpose(axes)
+            cube_arr = np.array(cube_view, copy=True)
+            if read_only:
+                cube_arr.setflags(write=False)
+
+        return _build_envi_hyperspectral_cube(
+            cube_arr=cube_arr,
+            bin_path=bin_path,
+            hdr=hdr,
+            zero_lines_count=zero_lines,
+            is_partial_zero=is_partial_zero,
+            is_all_zero=is_all_zero,
+            use_memmap=use_memmap,
+            radiometric_status=radiometric_status,
+            radiometric_provenance=radiometric_provenance,
+            extra_metadata={
+                "loaded_from_verified_fd": True,
+                "memmap_mode": "r" if use_memmap else ("ram_copy_readonly" if read_only else "ram_copy"),
+            },
+        )
+    except Exception:
+        close_mm = True
+        raise
+    finally:
+        if close_mm:
+            mmap_handle = getattr(mm, "_mmap", None)
+            del cube_view, mm
+            if mmap_handle is not None:
+                mmap_handle.close()
+
+
 def load_envi_cube(
     binary_path: str | Path,
     hdr_path: Optional[str | Path] = None,
     use_memmap: bool = True,
     reject_all_zero: bool = True,
     reject_partial_zero: bool = False,
+    radiometric_status: Optional[str] = None,
+    radiometric_provenance: Optional[Dict[str, Any]] = None,
 ) -> HyperspectralCube:
-    """Load an ENVI .hdr + .hyspex binary cube into a native HyperspectralCube.
+    """Load an ENVI .hdr + binary cube into a native HyperspectralCube.
 
     Preserves native (height=lines, width=samples, bands=bands) orientation,
-    original uint16/numeric DN dtype, wavelengths, data_ignore_value, and
-    acquisition metadata. Rejects JPG previews, missing headers, truncated
-    binaries, and (by default) zero-filled payloads.
+    original dtype, wavelengths, data_ignore_value, and acquisition metadata.
+    Rejects JPG previews, missing headers, truncated binaries, and (by default)
+    zero-filled payloads.
+
+    Unless the caller explicitly supplies validated ``radiometric_status``
+    metadata, the loader conservatively defaults to
+    ``"Raw DN (Digital Numbers; not reflectance)"`` and never infers reflectance
+    from filenames alone.
     """
     bin_path = Path(binary_path)
     if bin_path.suffix.lower() in _PREVIEW_EXTENSIONS:
@@ -424,30 +600,26 @@ def load_envi_cube(
         offset=hdr.header_offset,
         shape=mm_shape,
     )
-    cube_arr = mm.transpose(axes)
-    if not use_memmap:
-        cube_arr = np.array(cube_arr, copy=True)
+    if use_memmap:
+        cube_arr = mm.transpose(axes)
+    else:
+        cube_view: Optional[np.ndarray] = mm.transpose(axes)
+        try:
+            cube_arr = np.array(cube_view, copy=True)
+        finally:
+            mmap_handle = getattr(mm, "_mmap", None)
+            del cube_view, mm
+            if mmap_handle is not None:
+                mmap_handle.close()
 
-    meta = dict(hdr.raw_metadata)
-    meta.update(
-        {
-            "format": "ENVI",
-            "hdr_path": hdr.hdr_path,
-            "binary_path": str(bin_path),
-            "default_bands": hdr.default_bands,
-            "description_fields": dict(hdr.description_fields),
-            "use_memmap": use_memmap,
-            "zero_lines_count": insp.zero_lines_count,
-            "is_partial_zero": insp.is_partial_zero,
-            "is_all_zero": insp.is_all_zero,
-        }
-    )
-
-    return HyperspectralCube(
-        cube=cube_arr,
-        wavelengths=hdr.wavelengths.copy() if hdr.wavelengths is not None else None,
-        wavelength_unit=hdr.wavelength_units or "nm",
-        metadata=meta,
-        source=str(bin_path),
-        radiometric_status="Raw DN (Digital Numbers; not reflectance)",
+    return _build_envi_hyperspectral_cube(
+        cube_arr=cube_arr,
+        bin_path=bin_path,
+        hdr=hdr,
+        zero_lines_count=insp.zero_lines_count,
+        is_partial_zero=insp.is_partial_zero,
+        is_all_zero=insp.is_all_zero,
+        use_memmap=use_memmap,
+        radiometric_status=radiometric_status,
+        radiometric_provenance=radiometric_provenance,
     )

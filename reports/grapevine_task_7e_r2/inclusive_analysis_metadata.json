@@ -1,0 +1,49 @@
+{
+  "analysis_date_utc": "2026-12-08T20:14:04.772446+00:00",
+  "python_version": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "library_versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "matplotlib": "3.10.9"
+  },
+  "dataset_doi": "10.57745/WW7TY7",
+  "analysis_module": "src/datasets/grapevine_inclusive_leaf_analysis.py",
+  "mask_labels": {
+    "0": "background",
+    "1": "calibration_puck",
+    "2": "uncertain",
+    "3": "conservative_candidate_leaf",
+    "4": "inclusive_leaf_extension",
+    "5": "potential_specular_glare",
+    "6": "internal_shadow_candidate"
+  },
+  "config": {
+    "ext_ndvi_min": 0.25,
+    "ext_nir_min": 0.28,
+    "ext_vis_max": 0.35,
+    "ext_blue_max": 0.22,
+    "ext_red_edge_blue_diff_min": 0.08,
+    "ext_nir_red_diff_min": 0.12,
+    "ext_nir_green_diff_min": 0.15,
+    "ext_max_distance_px": 24.0,
+    "internal_shadow_ndvi_min": 0.4,
+    "internal_shadow_nir_min": 0.02,
+    "internal_shadow_nir_max": 0.28
+  },
+  "figures": {
+    "comparison_8cubes": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\00_conservative_vs_inclusive_8cubes.png",
+    "spectral_grid_8cubes": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\01_spectral_sensitivity_8cubes.png",
+    "per_sample_panels": {
+      "Fdga1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\per_sample_panels\\Fdga1_2020-09-10_003_r2_comparison.png",
+      "Okga1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\per_sample_panels\\Okga1_2020-09-10_013_r2_comparison.png",
+      "Noga1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\per_sample_panels\\Noga1_2020-09-10_018_r2_comparison.png",
+      "Fdfe1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\per_sample_panels\\Fdfe1_2020-09-10_028_r2_comparison.png",
+      "Okfe1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\per_sample_panels\\Okfe1_2020-09-10_038_r2_comparison.png",
+      "Nofe1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\per_sample_panels\\Nofe1_2020-09-10_043_r2_comparison.png",
+      "Fdga11": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\per_sample_panels\\Fdga11_2020-09-10_075_r2_comparison.png",
+      "Okga6": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e_r2\\figures\\per_sample_panels\\Okga6_2020-09-10_084_r2_comparison.png"
+    }
+  }
+}

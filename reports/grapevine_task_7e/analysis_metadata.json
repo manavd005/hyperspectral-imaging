@@ -1,0 +1,72 @@
+{
+  "analysis_date_utc": "2026-12-08T19:50:54.619662+00:00",
+  "python_version": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "library_versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "matplotlib": "3.10.9"
+  },
+  "dataset_doi": "10.57745/WW7TY7",
+  "analysis_module": "src/datasets/grapevine_leaf_analysis.py",
+  "mask_labels": {
+    "0": "background",
+    "1": "calibration_puck",
+    "2": "uncertain",
+    "3": "candidate_leaf",
+    "4": "potential_specular_glare"
+  },
+  "mask_config": {
+    "puck_vis_mean_min": 0.5,
+    "puck_ndvi_max": 0.2,
+    "puck_dilation_radius": 2,
+    "puck_holder_vis_max": 0.08,
+    "puck_holder_dilation_radius": 4,
+    "leaf_ndvi_min": 0.45,
+    "leaf_nir_min": 0.18,
+    "background_ndvi_max": 0.42,
+    "background_nir_max": 0.27,
+    "background_vis_max": 0.35,
+    "opening_radius": 1,
+    "closing_radius": 1,
+    "min_leaf_component_pixels": 100,
+    "glare_interior_band_range_nm": [
+      410.0,
+      985.0
+    ],
+    "glare_min_gt_one_bands": 3,
+    "glare_broadband_vis_min": 0.35,
+    "glare_broadband_nir_min": 0.9,
+    "flagged_edge_bands_nm": {
+      "blue_lt": 406.0,
+      "nir_ge": 985.0
+    }
+  },
+  "transformations_applied": "None (read-only verified reflectance, use_memmap=False, all 204 bands retained)",
+  "exclusions": "None for cubes (0/8 excluded); within each cube, background, calibration_puck, and uncertain pixels excluded from leaf summaries; flagged edge bands (<406 nm, >=985 nm) retained and flagged",
+  "figures": {
+    "eight_sample_mask_comparison": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\00_eight_sample_mask_comparison.png",
+    "per_sample_panels": {
+      "Fdga1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\per_sample_panels\\Fdga1_2020-09-10_003_6panel.png",
+      "Okga1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\per_sample_panels\\Okga1_2020-09-10_013_6panel.png",
+      "Noga1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\per_sample_panels\\Noga1_2020-09-10_018_6panel.png",
+      "Fdfe1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\per_sample_panels\\Fdfe1_2020-09-10_028_6panel.png",
+      "Okfe1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\per_sample_panels\\Okfe1_2020-09-10_038_6panel.png",
+      "Nofe1": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\per_sample_panels\\Nofe1_2020-09-10_043_6panel.png",
+      "Fdga11": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\per_sample_panels\\Fdga11_2020-09-10_075_6panel.png",
+      "Okga6": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\per_sample_panels\\Okga6_2020-09-10_084_6panel.png"
+    },
+    "01_leaf_mean_spectra_all_samples.png": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\01_leaf_mean_spectra_all_samples.png",
+    "02_leaf_median_spectra_all_samples.png": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\02_leaf_median_spectra_all_samples.png",
+    "03_leaf_mean_iqr_grid.png": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\03_leaf_mean_iqr_grid.png",
+    "04_leaf_glare_vs_noglare_grid.png": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\04_leaf_glare_vs_noglare_grid.png",
+    "05_full_scene_vs_leaf_mean_grid.png": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\figures\\05_full_scene_vs_leaf_mean_grid.png"
+  },
+  "outputs": {
+    "candidate_mask_summary_csv": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\candidate_mask_summary.csv",
+    "per_sample_leaf_spectral_statistics_csv": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\per_sample_leaf_spectral_statistics.csv",
+    "per_sample_leaf_index_statistics_csv": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\per_sample_leaf_index_statistics.csv",
+    "glare_assessment_csv": "C:\\Users\\MIlav\\Desktop\\hyperspectral-imaging-git\\reports\\grapevine_task_7e\\glare_assessment.csv"
+  }
+}

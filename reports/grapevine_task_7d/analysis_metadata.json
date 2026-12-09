@@ -1,0 +1,68 @@
+{
+  "analysis_date_utc": "2026-12-08T19:33:42.287653+00:00",
+  "python_version": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "library_versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "scikit_learn": "1.9.0",
+    "matplotlib": "3.10.9"
+  },
+  "dataset_doi": "10.57745/WW7TY7",
+  "manifest_entries": 8,
+  "manifest_checksums": {
+    "2020-09-10_003": {
+      "dat_md5": "f4c84548a5245700a84a41a1ad68982d",
+      "hdr_md5": "7e9fe596a897d9986c435046cbb214a1"
+    },
+    "2020-09-10_013": {
+      "dat_md5": "367888dc8c8a3ebc925019948e1561be",
+      "hdr_md5": "7e9fe596a897d9986c435046cbb214a1"
+    },
+    "2020-09-10_018": {
+      "dat_md5": "8f2fd8f0612fa24cdfe1b17686a0ef04",
+      "hdr_md5": "7e9fe596a897d9986c435046cbb214a1"
+    },
+    "2020-09-10_028": {
+      "dat_md5": "410279e2d80b6cc14a988127fab0942b",
+      "hdr_md5": "7e9fe596a897d9986c435046cbb214a1"
+    },
+    "2020-09-10_038": {
+      "dat_md5": "e7144ae54a2fbff91b5580f5be4f46cf",
+      "hdr_md5": "7e9fe596a897d9986c435046cbb214a1"
+    },
+    "2020-09-10_043": {
+      "dat_md5": "41327e7739196d14545ea14ff7aa2f6e",
+      "hdr_md5": "7e9fe596a897d9986c435046cbb214a1"
+    },
+    "2020-09-10_075": {
+      "dat_md5": "7f27b76612307d29c8fff7a4075ea690",
+      "hdr_md5": "7e9fe596a897d9986c435046cbb214a1"
+    },
+    "2020-09-10_084": {
+      "dat_md5": "be6bddcf061628d2132bb7e40480b968",
+      "hdr_md5": "7e9fe596a897d9986c435046cbb214a1"
+    }
+  },
+  "analysis_module": "src/datasets/grapevine_quality.py",
+  "transformations_applied": "None (raw authenticated float32 reflectance cubes, use_memmap=False, no normalization/clipping/smoothing/interpolation)",
+  "exclusions": "None (all 8/8 cubes included)",
+  "output_files": {
+    "cube_quality_summary_csv": "reports\\grapevine_task_7d\\cube_quality_summary.csv",
+    "per_band_statistics_csv": "reports\\grapevine_task_7d\\per_band_statistics.csv",
+    "gt_one_band_details_csv": "reports\\grapevine_task_7d\\gt_one_band_details.csv",
+    "per_sample_index_statistics_csv": "reports\\grapevine_task_7d\\per_sample_index_statistics.csv",
+    "figures": {
+      "mean_spectra": "reports\\grapevine_task_7d\\figures\\01_mean_spectra_all_samples.png",
+      "median_spectra": "reports\\grapevine_task_7d\\figures\\02_median_spectra_all_samples.png",
+      "mean_iqr_grid": "reports\\grapevine_task_7d\\figures\\03_mean_iqr_spectra_grid.png",
+      "gt_one_fraction": "reports\\grapevine_task_7d\\figures\\04_per_band_gt_one_fraction.png",
+      "zero_fraction": "reports\\grapevine_task_7d\\figures\\05_per_band_zero_fraction.png",
+      "spatial_mean_heatmaps": "reports\\grapevine_task_7d\\figures\\06_spatial_mean_reflectance_heatmaps.png",
+      "spatial_gt_one_heatmaps": "reports\\grapevine_task_7d\\figures\\07_spatial_gt_one_fraction_heatmaps.png",
+      "spatial_zero_heatmaps": "reports\\grapevine_task_7d\\figures\\08_spatial_zero_fraction_heatmaps.png",
+      "spatial_std_heatmaps": "reports\\grapevine_task_7d\\figures\\09_spatial_spectral_std_heatmaps.png"
+    }
+  }
+}

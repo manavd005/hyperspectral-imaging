@@ -1,0 +1,14 @@
+scenario,status,details
+"1. Red internal holes (low NDVI, high NIR)",COVERED,"arr[13:18,19:24], checks [14:17,20:23] label==4 & excluded from cons_only"
+2. Chlorotic/red leaf margins,COVERED,"arr[10:15,11:14] attached margin checked via inclusive_leaf_extension"
+"3. Internal leaf-fold shadows (high NDVI, low NIR)",COVERED,"arr[20:25,19:24], checks [21:24,20:23] label==6 & not inclusive_leaf_total"
+4. External cast tray shadows adjacent to leaf,COVERED,Tests both NIR=0.09 & elevated-NIR=0.22 cast shadows -> strictly uncertain
+5. Tray background gradients & disconnected high-NIR patch,COVERED,"Tests NIR=0.24 gradient -> bg, disconnected red/NIR=0.50 -> uncertain"
+6. Calibration puck boundaries & holder adjacency,COVERED,Overlapping leaf corner next to dark holder row 35 -> puck wins Precedence 1
+7. Petiole-like narrow 1-px connections,COVERED,"arr[19,8:14] stripped by conservative opening(1) & recovered by inclusive propagation"
+8. Detached small fragments,COVERED,"arr[46:48,8:10] (< min_leaf_component_pixels) asserted uncertain"
+9. Broadband glare vs diffuse high-NIR leaf,COVERED,VIS=0.38/NIR=0.94 -> label 5; NIR=0.95/VIS=0.10 -> label 3
+10. Non-finite NaN/Inf pixels,PARTIAL_GAP,"Tests (0,0) tray & (12,10) margin -> uncertain, but NaN inside 1-px core hole closed by conservative closing(1)"
+11. Input cube immutability,COVERED,"writeable==False, raw bytes unchanged, R>1.0 unclipped"
+12. Determinism & precedence,COVERED,res1.label_map == res2.label_map; verifies exact precedence vs cons_only & puck
+13. 7-class exclusivity & completeness,COVERED,verify_exclusivity_and_coverage() checks sum==1 on all pixels

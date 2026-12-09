@@ -1,0 +1,9 @@
+image_id,conservative_px,cons_filled_px,recovered_total_px,attached_to_orig_cons_4conn_px,attached_to_orig_cons_8conn_px,enclosed_inside_sil_total_px,enclosed_touching_cons_4conn_px,enclosed_not_touching_cons_4conn_px,enclosed_touching_cons_8conn_px,enclosed_only_via_fill_8conn_px,exterior_attached_to_cons_4conn_px,exterior_only_via_fill_4conn_px,exterior_disconnected_both_4conn_px,exterior_attached_to_cons_8conn_px,exterior_only_via_fill_8conn_px,exterior_disconnected_both_8conn_px,cons_4conn_cc,cons_8conn_cc,sil_4conn_cc,sil_8conn_cc,inc_4conn_cc,inc_8conn_cc
+Fdga1,69052,69074,266,265,266,22,22,0,22,0,243,0,1,244,0,0,1,1,1,1,2,1
+Okga1,59948,60544,24,24,24,0,0,0,0,0,24,0,0,24,0,0,1,1,1,1,1,1
+Noga1,66966,68885,3006,3006,3006,1154,1154,0,1154,0,1852,0,0,1852,0,0,1,1,1,1,1,1
+Fdfe1,31482,31493,29,29,29,5,5,0,5,0,24,0,0,24,0,0,1,1,1,1,1,1
+Okfe1,33593,33621,2,2,2,0,0,0,0,0,2,0,0,2,0,0,1,1,1,1,1,1
+Nofe1,30374,30698,1089,1089,1089,322,322,0,322,0,767,0,0,767,0,0,1,1,1,1,1,1
+Fdga11,32296,32446,303,303,303,130,130,0,130,0,173,0,0,173,0,0,1,1,1,1,1,1
+Okga6,35203,35380,237,237,237,143,143,0,143,0,94,0,0,94,0,0,1,1,1,1,1,1
